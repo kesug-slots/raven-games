@@ -2,539 +2,103 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#10243a">
-<meta name="description" content="TEAVERSE — уютная чайная вселенная. Заваривай чай, открывай улучшения и собирай рекорды.">
-<meta name="application-name" content="TEAVERSE">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TEAVERSE">
-<meta name="mobile-web-app-capable" content="yes">
-<title>TEAVERSE — Чайная вселенная</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11151d">
+<meta name="description" content="GoldCoin — развивай свою монетную империю, прокачивай уровни и забирай ежедневные награды.">
+<meta name="application-name" content="GoldCoin">
+<title>GoldCoin — Coin Empire</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css?v=2.0.0">
+<link rel="stylesheet" href="css/components.css?v=2.0.0">
+<link rel="stylesheet" href="css/responsive.css?v=2.0.0">
+<link rel="stylesheet" href="css/privacy.css?v=2.0.0">
+<link rel="stylesheet" href="css/scroll.css?v=2.0.0">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles-floating-clear.css?v=20261208-launch-1-0">
 </head>
 <body>
-<div id="loadingScreen" role="status" aria-live="polite" aria-label="Загрузка TEAVERSE">
-  <div class="loading-card">
-    <div class="loading-brand"><span class="loading-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 7C15 9 7 22 12 40c15 3 28-10 26-33Z" fill="currentColor"/><path d="M12 39 34 14" fill="none" stroke="#17395b" stroke-width="2.8" stroke-linecap="round"/></svg></span><div><strong>TEAVERSE</strong><small>WINTER TEA UNIVERSE</small></div></div>
-    <div class="loading-cup" aria-hidden="true"><span class="cup-steam steam-one"></span><span class="cup-steam steam-two"></span><span class="cup-steam steam-three"></span><span class="cup-shape">✦</span></div>
-    <div class="loading-title">Завариваем твою чайную</div><div class="loading-status" id="loadingStatus">Подготавливаем игровой мир…</div>
-    <div class="loading-track"><span id="loadingProgress"></span></div><div class="loading-percent" id="loadingPercent">0%</div>
-  </div>
+<div class="app-shell">
+  <div class="brandline"><div class="brand-mark">G</div><div><b>GoldCoin</b><span>MODULAR EDITION</span></div><div class="brand-spacer"></div><div class="online-pill"><i></i> HTML5 GAME</div></div>
+
+  <main>
+    <section class="page active" id="page-home" aria-label="Главная">
+      <div class="home-layout">
+        <div class="home-main">
+          <div class="welcome-row"><div><div class="eyebrow">ТВОЯ МОНЕТНАЯ ИМПЕРИЯ</div><h1>Привет, <span id="welcomeName">Игрок</span></h1><p>Нажимай, развивайся и поднимайся по лигам.</p></div><button class="avatar-mini" id="avatarGo" type="button" aria-label="Открыть профиль">T</button></div>
+          <div class="privacy-disclosure" role="note"><img class="ui-icon" src="icons/shield.svg" alt="" aria-hidden="true"><span>GoldCoin хранит прогресс и игровой никнейм только в этом браузере на твоём устройстве. Для переноса прогресса используй экспорт сохранения в профиле. Не указывай личные данные в никнейме.</span><a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></div>
+          <div class="stat-cards">
+            <article class="stat-card"><span class="stat-icon icon-blue"><img class="ui-icon" src="icons/bolt.svg" alt="" aria-hidden="true"></span><div><small>Доход за тап</small><strong id="perTap">+1</strong></div></article>
+            <article class="stat-card"><span class="stat-icon icon-purple"><img class="ui-icon" src="icons/trend.svg" alt="" aria-hidden="true"></span><div><small>Доход в час</small><strong id="perHour">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon icon-gold"><img class="ui-icon" src="icons/star.svg" alt="" aria-hidden="true"></span><div><small>Уровень</small><strong id="levelStat">1</strong></div></article>
+          </div>
+          <section class="balance-panel">
+            <div class="balance-label"><span class="coin-small"></span> ТВОЙ БАЛАНС</div>
+            <div class="balance-value" id="balance">0</div>
+            <div class="balance-foot"><span>COIN BALANCE</span><span id="todayEarned">Сегодня +0</span></div>
+          </section>
+          <section class="level-panel">
+            <div class="level-top"><div><span class="league-chip" id="leagueName">BRONZE</span><strong>Уровень <span id="levelNumber">1</span></strong></div><span class="xp-label" id="xpLabel">0 / 100 XP</span></div>
+            <div class="xp-track"><i id="xpFill"></i></div>
+            <div class="level-bottom"><span id="levelHint">До следующего уровня</span><b id="xpRemaining">100 XP</b></div>
+          </section>
+          <section class="tap-card">
+            <div class="tap-card-head"><div><div class="eyebrow">COIN GENERATOR</div><h2>Зарабатывай монеты</h2></div><span class="tap-live"><i></i> ACTIVE</span></div>
+            <button class="hamster-stage" id="tapTarget" type="button" aria-label="Нажми на хомяка и получи монеты"><span class="stage-ring ring-one"></span><span class="stage-ring ring-two"></span><span class="stage-glow"></span><img src="assets/hamster.webp" id="hamster" alt="Хомяк GoldCoin" draggable="false"><span class="tap-burst" id="tapBurst" aria-hidden="true"></span></button>
+            <div class="tap-caption"><strong>Твой финансовый помощник</strong><span>Нажми на хомяка, чтобы заработать</span></div>
+            <button class="tap-button" id="tapButton" type="button"><img class="ui-icon" src="icons/coins.svg" alt="" aria-hidden="true"> Получить <b id="tapGain">+1</b></button>
+          </section>
+
+        </div>
+        <aside class="home-side">
+          <section class="side-card rank-card"><div class="side-card-head"><div><div class="eyebrow">ТВОЙ СТАТУС</div><h2>Путь к вершине</h2></div><span class="rank-emblem"><img class="ui-icon" src="icons/star.svg" alt="" aria-hidden="true"></span></div><div class="rank-main"><div class="rank-number" id="rankLevel">01</div><div><b id="rankTitle">Bronze League</b><span id="rankSubtitle">Начало большого пути</span></div></div><div class="rank-divider"></div><div class="rank-stats"><div><small>Всего заработано</small><b id="lifetimeEarned">0</b></div><div><small>Всего нажатий</small><b id="lifetimeTaps">0</b></div></div></section>
+          <div class="energy-panel"><div class="energy-top"><div class="energy-title"><img class="ui-icon" src="icons/bolt.svg" alt="" aria-hidden="true"><b>Энергия</b></div><strong id="energyText">1500 / 1500</strong></div><div class="energy-track"><i id="energyFill"></i></div><div class="energy-bottom"><span id="energyHint">Энергия восстанавливается автоматически</span><button id="boostButton" class="boost-button" type="button"><img class="ui-icon" src="icons/star.svg" alt="" aria-hidden="true"><span>Boost</span></button></div></div>
+          <section class="side-card daily-side"><div class="side-card-head"><div><div class="eyebrow">НОВЫЕ КАЖДЫЙ ДЕНЬ</div><h2>Ежедневные награды</h2></div><span class="daily-icon"><img class="ui-icon" src="icons/gift.svg" alt="" aria-hidden="true"></span></div><p id="dailySideText">Сегодня уже подготовлена твоя награда.</p><div class="daily-reward-preview"><span class="coin-small"></span><b id="dailyRewardPreview">+0</b><span>монет</span></div><button class="side-action" data-tab="earn" type="button">Открыть награды <img class="ui-icon" src="icons/arrow.svg" alt="" aria-hidden="true"></button></section>
+          <section class="side-card upgrade-side"><div class="side-card-head"><div><div class="eyebrow">БЫСТРАЯ ПРОКАЧКА</div><h2>Следующее улучшение</h2></div><span class="upgrade-icon"><img class="ui-icon" src="icons/trend.svg" alt="" aria-hidden="true"></span></div><div id="featuredUpgrade"></div><button class="side-action" data-tab="mine" type="button">Все улучшения <img class="ui-icon" src="icons/arrow.svg" alt="" aria-hidden="true"></button></section>
+          <section class="tip-card"><span class="tip-mark"><img class="ui-icon" src="icons/star.svg" alt="" aria-hidden="true"></span><p id="tipText">Покупай улучшения: они усиливают каждый следующий тап.</p></section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-mine" aria-label="Улучшения">
+      <div class="page-heading"><div class="eyebrow">РАЗВИВАЙ СВОЮ ИМПЕРИЮ</div><h1>Центр улучшений</h1><p>Пять направлений развития. У каждого нет максимального уровня — продолжай прокачку.</p></div>
+      <div class="mine-overview"><div><small>Текущий баланс</small><b><span class="coin-small"></span><span id="mineBalance">0</span></b></div><div><small>Общий уровень улучшений</small><b id="totalUpgradeLevels">0</b></div><div><small>Доход в секунду</small><b id="mineIncome">0</b></div></div>
+      <div class="upgrade-grid" id="upgradeGrid"></div>
+    </section>
+
+    <section class="page" id="page-friends" aria-label="Рейтинг">
+      <div class="page-heading"><div class="eyebrow">COIN EMPIRE COMMUNITY</div><h1>Лига игроков</h1><p>Локальный рейтинг для сравнения прогресса. Другие участники — игровые профили, не реальные аккаунты.</p></div>
+      <div class="leaderboard-card"><div class="leaderboard-head"><div><span class="eyebrow">СЕЗОН БЕЗ КОНЦА</span><h2>Таблица лидеров</h2></div><span class="local-badge">LOCAL</span></div><div id="leaderboardList" class="leaderboard-list"></div></div>
+      <div class="friends-note"><img class="ui-icon" src="icons/lock.svg" alt="" aria-hidden="true"><span>Рейтинг рассчитывается на этом устройстве и не передаёт игровые данные на сервер.</span></div>
+    </section>
+
+    <section class="page" id="page-earn" aria-label="Ежедневные награды">
+      <div class="page-heading"><div class="eyebrow">DAILY REWARD SYSTEM</div><h1>Награды и задания</h1><p>Каждый новый день игра генерирует новый комплект подарков и миссий. Таймер обновляется по местному времени устройства.</p></div>
+      <section class="daily-claim-card"><div class="daily-claim-left"><span class="daily-claim-icon"><img class="ui-icon" src="icons/gift.svg" alt="" aria-hidden="true"></span><div><div class="eyebrow">ЕЖЕДНЕВНЫЙ ПОДАРОК</div><h2 id="dailyTitle">Твой подарок готов</h2><p id="dailyDescription">Забирай монеты и возвращайся завтра за новой наградой.</p></div></div><div class="daily-claim-bottom"><div class="daily-prize"><span class="coin-small"></span><b id="dailyClaimAmount">+0</b><small>монет</small></div><button class="claim-button" id="claimDaily" type="button">Забрать подарок</button></div><div class="daily-next">Следующее обновление через <b id="dailyCountdown">00:00:00</b></div></section>
+      <div class="daily-section-title"><div><div class="eyebrow">НОВЫЕ МИССИИ</div><h2>Задания на сегодня</h2></div><span class="tasks-date" id="tasksDate">Сегодня</span></div>
+      <div class="daily-task-list" id="dailyTasks"></div>
+    </section>
+
+    <section class="page" id="page-profile" aria-label="Профиль">
+      <div class="page-heading"><div class="eyebrow">ТВОЙ АККАУНТ</div><h1>Профиль игрока</h1><p>Весь прогресс хранится локально в твоём браузере.</p></div>
+      <div class="profile-grid"><section class="profile-card"><div class="profile-avatar-wrap"><div class="profile-avatar" id="profileAvatar">T</div><div><b id="profileNickname">Игрок</b><span id="profileLeague">Bronze League · Уровень 1</span></div></div><label class="field-label" for="nicknameInput">ИМЯ ИГРОКА</label><input id="nicknameInput" class="text-input" maxlength="20" placeholder="Твой никнейм"><button class="primary-button full-button" id="saveNickname" type="button">Сохранить имя</button></section>
+      <section class="profile-card"><div class="side-card-head"><div><div class="eyebrow">ТВОЯ СТАТИСТИКА</div><h2>Результаты</h2></div><span class="profile-stat-icon"><img class="ui-icon" src="icons/trend.svg" alt="" aria-hidden="true"></span></div><div class="profile-stats"><div><small>Всего монет заработано</small><b id="profileEarned">0</b></div><div><small>Тапов выполнено</small><b id="profileTaps">0</b></div><div><small>Уровень игрока</small><b id="profileLevel">1</b></div><div><small>Куплено улучшений</small><b id="profileUpgrades">0</b></div></div><div class="profile-settings"><label class="toggle-row"><span>Звуки интерфейса</span><input id="soundToggle" type="checkbox"></label><label class="toggle-row"><span>Виброотклик</span><input id="vibeToggle" type="checkbox" checked></label></div><div class="profile-actions"><button class="secondary-button" id="exportSave" type="button"><img class="ui-icon" src="icons/download.svg" alt="" aria-hidden="true"> Экспорт сохранения</button><button class="secondary-button" id="importSave" type="button">Импорт сохранения</button><input id="importFile" type="file" accept="application/json" hidden></div><a class="privacy-profile-link" href="privacy.html" target="_blank" rel="noopener noreferrer"><img class="ui-icon" src="icons/shield.svg" alt="" aria-hidden="true"><span>Политика конфиденциальности</span><span aria-hidden="true">↗</span></a></section></div>
+    </section>
+  </main>
 </div>
-<div id="snowfall" aria-hidden="true"></div>
-<div class="app">
-<section class="hero"><div><div class="eyebrow">TEAVERSE / TEA LAB</div><h1 id="welcome">Привет, Игрок!</h1><p>Завари свой рекорд — тапай и улучшай чайную.</p></div><div class="hero-meta"><div class="rank-pill" id="rankPill">Новичок · уровень 1</div><button class="hero-avatar" id="avatarQuick" type="button" title="Открыть профиль" aria-label="Открыть профиль">K</button></div><div class="hero-garland" aria-hidden="true">
-  <svg viewBox="0 0 1600 54" preserveAspectRatio="none" role="presentation">
-    <defs>
-      <linearGradient id="garlandWire" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#eaf7ff" stop-opacity=".95"/>
-        <stop offset=".42" stop-color="#83a9c8" stop-opacity=".9"/>
-        <stop offset="1" stop-color="#263e57" stop-opacity=".95"/>
-      </linearGradient>
-      <radialGradient id="bulbIce" cx="29%" cy="22%" r="78%">
-        <stop offset="0" stop-color="#ffffff"/>
-        <stop offset=".22" stop-color="#e5f7ff"/>
-        <stop offset=".58" stop-color="#8fd6ff"/>
-        <stop offset="1" stop-color="#3476b8"/>
-      </radialGradient>
-      <radialGradient id="bulbLilac" cx="28%" cy="20%" r="80%">
-        <stop offset="0" stop-color="#fff"/>
-        <stop offset=".25" stop-color="#f3eaff"/>
-        <stop offset=".62" stop-color="#c6a9ff"/>
-        <stop offset="1" stop-color="#7054b2"/>
-      </radialGradient>
-      <radialGradient id="bulbMint" cx="30%" cy="22%" r="80%">
-        <stop offset="0" stop-color="#fff"/>
-        <stop offset=".25" stop-color="#e7fff8"/>
-        <stop offset=".62" stop-color="#8ee6d3"/>
-        <stop offset="1" stop-color="#328d90"/>
-      </radialGradient>
-      <radialGradient id="bulbPearl" cx="28%" cy="20%" r="80%">
-        <stop offset="0" stop-color="#fff"/>
-        <stop offset=".32" stop-color="#f3fbff"/>
-        <stop offset=".7" stop-color="#b9d7ef"/>
-        <stop offset="1" stop-color="#6587a7"/>
-      </radialGradient>
-      <radialGradient id="bulbGlow">
-        <stop offset="0" stop-color="#bdeaff" stop-opacity=".7"/>
-        <stop offset="1" stop-color="#8bcaff" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <path d="M-24 5 C145 35 270 34 420 15 S690 2 800 25 S1060 47 1218 20 S1450 1 1625 8"
-          fill="none" stroke="#0a1725" stroke-opacity=".68" stroke-width="4" stroke-linecap="round"/>
-    <path d="M-24 3 C145 33 270 32 420 13 S690 0 800 23 S1060 45 1218 18 S1450 -1 1625 6"
-          fill="none" stroke="url(#garlandWire)" stroke-width="2.1" stroke-linecap="round"/>
-    <g class="garland-lamp lamp-ice" transform="translate(100 19)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbIce)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-mint" transform="translate(285 31)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbMint)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-lilac" transform="translate(470 12)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbLilac)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-ice" transform="translate(655 11)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbIce)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-pearl" transform="translate(835 27)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbPearl)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-ice" transform="translate(1030 35)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbIce)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-lilac" transform="translate(1220 20)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbLilac)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-mint" transform="translate(1410 7)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbMint)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-    <g class="garland-lamp lamp-ice" transform="translate(1540 8)">
-      <path class="lamp-lead" d="M0 -7V-2"/><rect class="lamp-socket" x="-3.1" y="-3" width="6.2" height="4.8" rx="1.3"/>
-      <path class="lamp-body" fill="url(#bulbIce)" d="M-3.8 1 C-8 5-7.5 12-.9 19 Q0 20 1 19 C7.5 12 8 5 3.8 1Z"/>
-      <ellipse class="lamp-highlight" cx="-1.8" cy="7" rx="1.25" ry="4.2"/>
-    </g>
-  </svg>
-</div></section>
-<section class="page active" id="page-tap">
-  <div class="mini-stats">
-    <div class="mini-stat"><label>ПРИБЫЛЬ ЗА ТАП</label><strong id="perTap">+1 за тап</strong></div>
-    <div class="mini-stat"><label>АВТО-ЗАВАРКА</label><strong id="statAuto">0/с</strong></div>
-    <div class="mini-stat"><label>ТЕКУЩИЙ УРОВЕНЬ</label><strong id="tapLevel">УРОВЕНЬ 1</strong></div>
-  </div>
-  <div class="balance-card"><div class="balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 4C8 4 4 10 5 19c8 2 15-4 15-15Z"/><path d="M5 19c4-6 8-10 15-15M11 12l-1-4m1 4 4-1"/></svg></div><div class="balance-copy"><div class="balance-count" id="topScore">0</div><div class="balance-caption">ЧАЙНЫЕ ОЧКИ</div></div></div>
-  <div class="level-row"><span class="level-name">МАСТЕР</span><div class="level-track"><div class="level-fill"></div></div><span class="level-name">TEAVERSE</span></div>
-  <div class="main-grid">
-    <div class="panel tap-panel" id="tapPanel">
-      <div class="tap-top"><span class="chip">TEAVERSE TEA MASCOT</span><span class="chip">НАЖИМАЙ И СОБИРАЙ</span></div>
-      <div class="mascot-wrap" id="mascotWrap" role="button" tabindex="0" aria-label="Нажми на чайную кружку, чтобы заварить чай" title="Нажми, чтобы заварить чай"><div class="mascot-glow"></div><div class="mascot-orbit"></div><img class="mascot" id="mascot" alt="Зимняя фарфоровая кружка TEAVERSE" draggable="false" decoding="async" fetchpriority="high"></div>
-      <div class="tap-hint"><strong id="currentTeaName">Чайный маскот TEAVERSE</strong><span>Нажми, чтобы заварить чай</span><strong class="is-hidden">Нажми на заварку</strong><span>Каждое касание приносит чайные очки</span></div>
-      <div class="tap-actions"><button class="btn btn-primary" id="tapButton"><svg class="brew-button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h11v7.2A4.8 4.8 0 0 1 11.2 20h-1.4A4.8 4.8 0 0 1 5 15.2V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10h1.7a2.3 2.3 0 1 1 0 4.6H16M8 4.5c0 1 .8 1  .8 2M12 3.5c0 1 .8 1 .8 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 11.3h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg><span class="brew-button-label">ЗАВАРИТЬ</span> +<span id="tapGain">1</span></button><button class="btn btn-secondary" id="boostButton">ИМПУЛЬС ×2</button></div>
-    </div>
-  </div>
-  <div class="energy"><div class="energy-head"><span>⚡ ЭНЕРГИЯ</span><b id="energyText">120 / 120</b></div><div class="energy-track"><div class="energy-fill" id="energyFill"></div></div></div>
-  <div class="hidden-compat">
-    <div class="side-stack"><div class="panel side-panel"><div id="quickUpgrades"></div><small id="dailyDate"></small><div id="dailyPreview"></div></div></div>
-    <div class="stats-strip"><strong id="statBalance">0</strong><strong id="statTap">+1</strong><strong id="statTaps">0</strong></div>
-    
-  </div>
-</section>
-<section class="page" id="page-upgrades"><h2 class="section-title">Мастерская чайной</h2><p class="section-lead">Прокачивай заварку, автоматизацию и запас энергии. Все улучшения покупаются за виртуальные очки.</p><div class="upgrade-grid" id="upgradeGrid"></div></section>
-<section class="page" id="page-quests"><h2 class="section-title">Задания дня</h2><p class="section-lead">Небольшие цели для разнообразия. Пропущенные дни не отнимают прогресс.</p><div class="quest-grid" id="questGrid"></div><div class="panel side-panel spaced-panel"><div class="panel-head"><h2>Ежедневный подарок</h2><small>1 раз в день</small></div><p class="section-lead compact-bottom">Забери небольшую порцию чайных очков для новогоднего ивента.</p><button class="btn btn-primary" id="dailyClaim">Забрать подарок</button><span id="dailyStatus" class="chip daily-status">Доступен</span></div></section>
 
-<section class="page" id="page-event" aria-label="Новогодний ивент">
-  <div class="event-hero">
-    <div class="event-kicker">TEAVERSE · WINTER EVENT 2026</div>
-    <div class="event-spark event-spark-one" aria-hidden="true">✦</div>
-    <div class="event-spark event-spark-two" aria-hidden="true">❄</div>
-    <h2>Новогоднее<br><span>чудо начинается</span></h2>
-    <p>Собирай снежинки за каждое касание, открывай праздничные подарки и встречай 2027 год вместе с TEAVERSE.</p>
-    <div class="countdown-caption" id="countdownCaption">ДО НОВОГО ГОДА ОСТАЛОСЬ</div>
-    <div class="countdown-grid" aria-live="off">
-      <div class="countdown-unit"><strong id="nyDays">00</strong><span>ДНЕЙ</span></div>
-      <div class="countdown-unit"><strong id="nyHours">00</strong><span>ЧАСОВ</span></div>
-      <div class="countdown-unit"><strong id="nyMinutes">00</strong><span>МИНУТ</span></div>
-      <div class="countdown-unit"><strong id="nySeconds">00</strong><span>СЕКУНД</span></div>
-    </div>
-  </div>
-  <div class="event-progress-panel">
-    <div class="event-progress-top"><div><span class="event-label">ТВОЙ ПРАЗДНИЧНЫЙ ПРОГРЕСС</span><strong><span id="eventFlakes">0</span> <small>❄ снежинок</small></strong></div><span class="event-goal">Цель: 400</span></div>
-    <div class="event-progress-track"><i id="eventProgressBar"></i></div>
-    <div class="event-progress-label" id="eventProgressLabel">0 / 400 снежинок · начни собирать!</div>
-  </div>
-  <div class="event-section-head"><div><h2>Праздничные награды</h2><p>Каждая награда открывается отдельно — забирай её, когда соберёшь нужное количество снежинок.</p></div><span class="event-count-badge">5 ПОДАРКОВ</span></div>
-  <div class="event-rewards" id="eventRewards"></div>
-  <div class="event-footnote"><span>❄</span><p>Снежинки начисляются за касания маскота. Ежедневный подарок тоже приносит снежинки. Прогресс хранится на этом устройстве.</p></div>
-</section>
-
-<section class="page" id="page-fun" aria-label="Развлечения TEAVERSE">
-  <div class="fun-page-heading">
-    <div class="eyebrow">TEAVERSE · ARCADE ROOM</div>
-    <h2 class="section-title">Развлечения</h2>
-    <p class="section-lead">Короткие игровые испытания и виртуальные соперники. Без ставок и без списания твоих очков.</p>
-  </div>
-  <div class="fun-feature-grid">
-    <article class="panel freshness-card">
-      <div class="fun-card-kicker">СОСТОЯНИЕ ЗАВАРКИ</div>
-      <div class="freshness-main">
-        <div class="freshness-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 19h23v14a8 8 0 0 1-8 8h-7a8 8 0 0 1-8-8V19Zm23 4h4a5 5 0 0 1 0 10h-4M15 13c-2-3 3-4 1-8m8 8c-2-3 3-4 1-8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3 id="brewFreshTitle">Заварка свежая</h3><p id="brewFreshText">Всё в порядке. Чайные очки остаются твоими.</p></div>
-      </div>
-      <div class="freshness-meta"><span id="brewFreshTimer">До остывания: 24 ч</span><span class="freshness-safe">Баланс защищён</span></div>
-      <button class="btn btn-primary freshness-button" id="refreshBrewBtn" type="button">✦ Освежить заварку</button>
-      <p class="freshness-note">После долгого перерыва чай может остыть, но накопленные очки никогда не сгорают.</p>
-    </article>
-
-    <article class="panel crash-card">
-      <div class="crash-topline"><div><div class="fun-card-kicker">АРКАДНОЕ ИСПЫТАНИЕ</div><h3>TEA CRASH</h3></div><span class="crash-live"><i></i> ARCADE</span></div>
-      <p class="crash-description">Множитель растёт всё быстрее, а чайник может взорваться в любой момент. Нажми «Забрать» вовремя и получи награду по текущему множителю. Раунд бесплатный — накопленные очки не рискуют.</p>
-      <div class="crash-stage" id="crashStage">
-        <svg class="crash-graph" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true"><path class="crash-graph-grid" d="M8 30H412M8 72H412M8 114H412"/><path class="crash-graph-line" id="crashGraphLine" d="M8 132 C64 131 88 125 124 113 S190 83 230 62 S310 31 412 8"/></svg>
-        <div class="crash-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-        <strong class="crash-factor" id="crashFactor">1.00×</strong>
-        <span class="crash-meter-caption">ЧАЙНЫЙ ИМПУЛЬС</span>
-        <div class="crash-track"><i id="crashBar"></i></div>
-      </div>
-      <p class="crash-status" id="crashStatus" aria-live="polite">Запусти чайник. Когда множитель устроит тебя — забирай награду раньше взрыва!</p>
-      <button class="btn btn-primary crash-button" id="crashButton" type="button">Запустить чайник</button>
-      <div class="crash-foot"><span>Бесплатный раунд</span><span>Очки защищены</span><span id="crashBest">Лучший множитель: —</span><span><b id="crashRounds">0</b> раундов</span></div>
-    </article>
-  </div>
-
-  <article class="panel leaderboard-panel">
-    <div class="leaderboard-heading"><div><div class="fun-card-kicker">ВИРТУАЛЬНЫЙ РЕЙТИНГ</div><h3>Чайные боты</h3><p>Соперники генерируются самой игрой и постепенно набирают результаты.</p></div><span class="bot-count">16 БОТОВ</span></div>
-    <div class="leaderboard-controls" role="group" aria-label="Сортировка рейтинга">
-      <button class="leader-sort active" type="button" data-leader-sort="points">По очкам</button>
-      <button class="leader-sort" type="button" data-leader-sort="taps">По кликам</button>
-    </div>
-    <div class="leaderboard-list" id="botLeaderboard" aria-live="polite"></div>
-    <div class="leaderboard-foot"><span class="leader-dot"></span> Локальная симуляция · без онлайн-сервера</div>
-  </article>
-</section>
-
-<section class="page" id="page-stats"><h2 class="section-title">Профиль игрока</h2><p class="section-lead">Твои результаты и история чайной мастерской хранятся на этом устройстве.</p><div class="profile-grid"><div class="panel profile-card"><div><div class="profile-avatar" id="profileAvatar">K</div><button class="btn btn-secondary" id="uploadAvatar">Сменить аватар</button><input id="avatarInput" type="file" accept="image/*" hidden></div><div class="profile-form"><div class="field"><label for="nickname">НИКНЕЙМ</label><input id="nickname" maxlength="20" placeholder="Твой ник"></div><button class="btn btn-primary" id="saveProfile">Сохранить профиль</button></div></div><div class="panel profile-card profile-card-block"><div class="panel-head"><h2>Твоя статистика</h2><small id="playerRank">Новичок</small></div><div class="stats-strip no-margin"><div class="stat"><strong id="totalEarned">0</strong><span>Всего очков</span></div><div class="stat"><strong id="totalTaps">0</strong><span>Тапов</span></div><div class="stat"><strong id="totalTime">0м</strong><span>Время в игре</span></div><div class="stat"><strong id="upgradeCount">0</strong><span>Уровни улучшений</span></div></div><div class="sound-row"><span>Звуки интерфейса</span><input class="switch" id="soundToggle" type="checkbox"></div><div class="sound-row"><span>Виброотклик</span><input class="switch" id="vibeToggle" type="checkbox" checked></div><div class="profile-actions"><button class="btn btn-secondary" id="exportSave">Экспорт сохранения</button><button class="btn btn-secondary" id="importSave">Импорт</button><button class="btn btn-secondary install-app-btn" id="installAppBtn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Установить TEAVERSE</button><input id="importFile" type="file" accept="application/json" hidden></div></div></div><div class="panel side-panel spaced-panel"><div class="panel-head"><h2>Недавние события</h2><small>ИСТОРИЯ</small></div><div class="history-list" id="historyList"></div></div></section>
-<footer class="footer">TEAVERSE · виртуальные чайные очки · прогресс хранится локально</footer>
-<nav class="nav" aria-label="Разделы">
-  <div class="nav-snowfall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="nav-indicator" id="navIndicator" aria-hidden="true"><span></span></div>
-  <button class="active" type="button" data-tab="tap" aria-label="Чайная" aria-current="page">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 2.55 10.1a1.8 1.8 0 0 0 1.1 3.2h.75v6.15A1.95 1.95 0 0 0 6.35 21.4h3.4v-6.1h4.5v6.1h3.4a1.95 1.95 0 0 0 1.95-1.95V13.3h.75a1.8 1.8 0 0 0 1.1-3.2L12 2.6Z" fill="currentColor"/></svg>
-    <span>Чайная</span>
-  </button>
-  <button type="button" data-tab="upgrades" aria-label="Бусты">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.45 1.9 4.9 13.2a1.15 1.15 0 0 0 .92 1.84h5.12l-.92 7.07a.62.62 0 0 0 1.1.47l8.04-11.2a1.15 1.15 0 0 0-.93-1.82h-5.06l1.36-6.97a.62.62 0 0 0-1.08-.69Z" fill="currentColor"/></svg>
-    <span>Бусты</span>
-  </button>
-  <button type="button" data-tab="quests" aria-label="Задания">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.9 3.05 6.18 6.82.99-4.94 4.81 1.17 6.8L12 17.47l-6.1 3.21 1.17-6.8-4.94-4.81 6.82-.99L12 1.9Z" fill="currentColor"/></svg>
-    <span>Задания</span>
-  </button>
-  <button type="button" data-tab="event" aria-label="Ивент">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7v20.6M3.08 6.85l17.84 10.3M20.92 6.85 3.08 17.15M8.25 3.05 12 6.8l3.75-3.75M8.25 20.95 12 17.2l3.75 3.75M2.7 12h5.3m8 0h5.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Ивент</span>
-  </button>
-  <button type="button" data-tab="fun" aria-label="Развлечения">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.3 5.2h9.4a4.3 4.3 0 0 1 4.2 3.4l1.1 5.3a3 3 0 0 1-4.9 2.8l-2.1-1.8H9l-2.1 1.8A3 3 0 0 1 2 13.9l1.1-5.3a4.3 4.3 0 0 1 4.2-3.4Zm.2 3.1a.9.9 0 0 0-.9.9v.7h-.7a.9.9 0 1 0 0 1.8h.7v.7a.9.9 0 1 0 1.8 0v-.7h.7a.9.9 0 1 0 0-1.8h-.7v-.7a.9.9 0 0 0-.9-.9Zm8.8 1.2a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1Zm2.4 2.3a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1Z"/></svg>
-    <span>Развлечения</span>
-  </button>
-  <button type="button" data-tab="stats" aria-label="Профиль">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.1a5.1 5.1 0 1 0 0-10.2 5.1 5.1 0 0 0 0 10.2Zm0 2.05c-5.18 0-9.2 2.82-9.2 6.45 0 .83.67 1.5 1.5 1.5h15.4c.83 0 1.5-.67 1.5-1.5 0-3.63-4.02-6.45-9.2-6.45Z" fill="currentColor"/></svg>
-    <span>Профиль</span>
-  </button>
+<nav class="bottom-nav" aria-label="Основные разделы">
+ <button class="nav-item active" type="button" data-tab="home" aria-current="page"><img class="ui-icon" src="icons/home.svg" alt="" aria-hidden="true"><span>Exchange</span></button>
+ <button class="nav-item" type="button" data-tab="mine"><img class="ui-icon" src="icons/mine.svg" alt="" aria-hidden="true"><span>Mine</span></button>
+ <button class="nav-item" type="button" data-tab="friends"><img class="ui-icon" src="icons/friends.svg" alt="" aria-hidden="true"><span>Friends</span></button>
+ <button class="nav-item" type="button" data-tab="earn"><img class="ui-icon" src="icons/gift.svg" alt="" aria-hidden="true"><span>Earn</span><i class="nav-dot" id="earnDot"></i></button>
+ <button class="nav-item" type="button" data-tab="profile"><img class="ui-icon" src="icons/user.svg" alt="" aria-hidden="true"><span>Profile</span></button>
 </nav>
-</div>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle">Готово!</h3><p id="modalText"></p><div class="modal-actions"><button class="btn btn-primary" id="modalClose">Понятно</button></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="./js/bundle.js?v=goldcoin-modular-2.0.1"></script>
 <script>
-
-(()=>{'use strict';
-// Decorative snowfall only: lightweight CSS transforms, no canvas or external library.
-const snowLayer=document.getElementById('snowfall');
-if(snowLayer){for(let i=0;i<28;i++){const f=document.createElement('i');f.className='snowflake';const size=(i%5===0?4.2:1.8+(i%4)*.8);f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--s',size+'px');f.style.setProperty('--o',(0.24+(i%5)*.1).toFixed(2));f.style.setProperty('--d',(10+(i%13)*1.7)+'s');f.style.setProperty('--delay',(-((i*7)%29))+'s');f.style.setProperty('--drift',(((i*19)%90)-45)+'px');snowLayer.appendChild(f)}}
-const $=id=>document.getElementById(id),fmt=n=>Math.floor(Math.max(0,Number(n)||0)).toLocaleString('ru-RU'),dayKey=()=>new Date().toLocaleDateString('sv-SE'); function esc(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
-function applyProgressFills(root){if(!root)return;root.querySelectorAll('[data-fill]').forEach(el=>{const value=Math.max(0,Math.min(1,Number(el.dataset.fill)||0));el.style.transform='scaleX('+value+')'})} const STORAGE='kesug_tap_local_v1',OLD='kesug_multiplayer_arcade_offline_v1';
-const DEFAULT={profile:{nickname:'Игрок',avatar:'',createdAt:Date.now()},points:0,totalEarned:0,taps:0,winterFlakes:0,energy:120,energyMax:120,lastTick:Date.now(),lastBrewRefresh:Date.now(),brewRefreshes:0,funBest:0,funRounds:0,lastDaily:'',lastQuestDay:'',quests:{},upgrades:{hotWater:0,autoTea:0,leafPress:0,thermos:0,steamNozzle:0,autoFilter:0,herbalMix:0,porcelain:0,doubleInfuser:0,snowKettle:0,sugarCrystal:0,teaDrone:0,luckySpoon:0},daily:{day:'',taps:0,earned:0,upgrades:0,seconds:0},eventClaimed:[],impulseUntil:0,stats:{totalSeconds:0,bestSession:0,sessions:0},history:[],settings:{sound:false,vibe:true}};
-let data=load(),sessionStart=Date.now(),lastRender=0,mascotUrl='./assets/tea-mascot.webp';$('mascot').src=mascotUrl;delete data.collection;delete data.selectedTea;data.eventClaimed=Array.isArray(data.eventClaimed)?data.eventClaimed:[];
-function clone(x){return JSON.parse(JSON.stringify(x))}
-function load(){try{let d=JSON.parse(localStorage.getItem(STORAGE)||'null');if(!d){const old=JSON.parse(localStorage.getItem(OLD)||'null');if(old){d=clone(DEFAULT);d.profile.nickname=old.profile?.nickname||old.profile?.name||'Игрок';d.profile.avatar=old.profile?.avatar||'';d.points=Number(old.profile?.totalPoints)||0;d.totalEarned=d.points;d.taps=Number(old.profile?.gamesPlayed)||0;}}
-if(!d)return clone(DEFAULT);return {...clone(DEFAULT),...d,profile:{...DEFAULT.profile,...d.profile},upgrades:{...DEFAULT.upgrades,...d.upgrades},stats:{...DEFAULT.stats,...d.stats},settings:{...DEFAULT.settings,...d.settings},daily:{...DEFAULT.daily,...d.daily},history:Array.isArray(d.history)?d.history:[],eventClaimed:Array.isArray(d.eventClaimed)?d.eventClaimed:[]};}catch{return clone(DEFAULT)}}
-function save(){try{data.lastTick=Date.now();localStorage.setItem(STORAGE,JSON.stringify(data));}catch(e){toast('Не удалось сохранить. Освободи место в браузере.')}}
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2100)}
-function haptic(str='light'){if(data.settings.vibe&&navigator.vibrate)try{navigator.vibrate(str==='heavy'?25:10)}catch{}}
-function sound(freq=520){if(!data.settings.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.035,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.1);o.onended=()=>c.close()}catch{}}
-function perTap(){return Math.max(1,Math.floor((1+data.upgrades.hotWater*5+data.upgrades.leafPress*2+data.upgrades.sugarCrystal*3)*(1+data.upgrades.steamNozzle*.08+data.upgrades.porcelain*.12)))}
-function autoRate(){return (data.upgrades.autoTea+data.upgrades.autoFilter+data.upgrades.teaDrone*3+data.upgrades.doubleInfuser)*(1+Math.floor(data.upgrades.leafPress/3))}
-function energyRegen(){return 2+data.upgrades.herbalMix*.5+data.upgrades.snowKettle}
-function price(id){const n=data.upgrades[id]||0;return Math.floor(({hotWater:45,autoTea:120,leafPress:250,thermos:180,steamNozzle:420,autoFilter:330,herbalMix:210,porcelain:520,doubleInfuser:700,snowKettle:620,sugarCrystal:450,teaDrone:950,luckySpoon:1100}[id]||100)*Math.pow(({hotWater:1.62,autoTea:1.8,leafPress:2.05,thermos:1.75,steamNozzle:2.1,autoFilter:1.92,herbalMix:1.7,porcelain:1.95,doubleInfuser:2.0,snowKettle:1.9,sugarCrystal:1.8,teaDrone:2.1,luckySpoon:2.2}[id]||1.7),n))}
-function rank(){let p=data.totalEarned;return p>=100000?'Чайный магистр':p>=25000?'Мастер заварки':p>=5000?'Чайный эксперт':p>=1000?'Любитель чая':'Новичок'}
-function level(){return Math.max(1,Math.floor(Math.sqrt(data.totalEarned/90))+1)}
-function addPoints(n,reason='Заварка'){n=Math.max(0,Math.floor(n));if(!n)return;data.points+=n;data.totalEarned+=n;data.daily.earned+=n;addHistory(`+${fmt(n)} · ${reason}`);checkQuests();updateUI();if($('page-quests').classList.contains('active'))updateQuestCards()}
-function addHistory(s){data.history.unshift({text:s,time:Date.now()});data.history=data.history.slice(0,18)}
-function spend(n){if(data.points<n){toast('Пока не хватает чайных очков');haptic('heavy');$('topScore').classList.add('shake');setTimeout(()=>$('topScore').classList.remove('shake'),300);return false}data.points-=n;return true}
-function addFloat(x,y,text){const el=document.createElement('div');el.className='float-point';el.textContent=text;el.style.left=x+'px';el.style.top=y+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),850);for(let i=0;i<3;i++){const p=document.createElement('i');p.className='particle';p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--dx',(Math.random()*90-45)+'px');p.style.setProperty('--dy',(Math.random()*-85-10)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),750)}}
-function tap(ev){const now=Date.now();if(data.energy<1){toast('Энергия восстанавливается — загляни чуть позже');haptic('heavy');return}data.energy-=1;data.taps++;data.daily.taps++;data.winterFlakes=(data.winterFlakes||0)+1;let gain=perTap()*(now<data.impulseUntil?2:1);addPoints(gain,'Тап по заварке');haptic();sound(470+Math.random()*180);const rect=$('mascot').getBoundingClientRect();const x=ev?.clientX??rect.left+rect.width/2,y=ev?.clientY??rect.top+rect.height/2;addFloat(x,y,'+'+fmt(gain));$('mascotWrap').classList.add('hit');setTimeout(()=>$('mascotWrap').classList.remove('hit'),130);updateUI();if($('page-event').classList.contains('active'))renderEvent();save()}
-$('mascot').addEventListener('click',e=>tap(e));$('mascotWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(e)}});$('tapButton').addEventListener('click',e=>tap(e));$('avatarQuick').addEventListener('click',()=>go('stats'));
-const upgrades=[{id:'hotWater',name:'Кипяток',desc:'+5 очков за каждое касание',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 9h10l-1 11H8L7 9Z"/><path d="M9 6c-1-2 2-2 1-4m4 4c-1-2 2-2 1-4M17 11h3a2 2 0 0 1 0 4h-3"/></svg>',effect:'+5 к силе тапа'},{id:'autoTea',name:'Авто-заварка',desc:'Даёт очки каждую секунду',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6Zm13 2h2a2 2 0 0 1 0 4h-2M7 7c-1-2 2-2 1-4m4 4c-1-2 2-2 1-4"/></svg>',effect:'+1 очко/сек за уровень'},{id:'leafPress',name:'Листовой пресс',desc:'Усиливает касания и авто-заварку',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 4C8 4 4 10 5 19c8 2 15-4 15-15Z"/><path d="M5 19c4-6 8-10 15-15"/></svg>',effect:'+2 к тапу за уровень'},{id:'thermos',name:'Термокружка',desc:'+40 к максимальной энергии',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h10v16H7zM9 2h6M17 7h2a2 2 0 0 1 0 4h-2"/><path d="M10 8h4"/></svg>',effect:'+40 энергии за уровень'},{id:'steamNozzle',name:'Паровой усилитель',desc:'Усиливает каждое касание на 8%',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19h14M7 15c-3-3 3-4 0-8m5 8c-3-3 3-4 0-8m5 8c-3-3 3-4 0-8"/></svg>',effect:'+8% к силе тапа'},{id:'autoFilter',name:'Фильтр-капельница',desc:'Добавляет ещё +1 очко в секунду',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M6 9h12M7 9l-3 8h8L7 9Zm10 0-3 8h8l-3-8Z"/></svg>',effect:'+1 очко/сек'},{id:'herbalMix',name:'Травяной запас',desc:'Быстрее восстанавливает энергию',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 4C8 4 4 10 5 19c8 2 15-4 15-15Z"/><path d="M5 19c4-6 8-10 15-15M12 11l-1-4m1 4 5-1"/></svg>',effect:'+0,5 энергии/сек'},{id:'porcelain',name:'Фарфоровая кружка',desc:'Увеличивает силу каждого тапа на 12%',icon:'☕',effect:'+12% к тапу'},{id:'doubleInfuser',name:'Двойной инфузор',desc:'Удваивает эффективность авто-заварки',icon:'✧',effect:'+1 авто-очко/сек'},{id:'snowKettle',name:'Снежный чайник',desc:'Восстанавливает энергию быстрее',icon:'❄',effect:'+1 энергия/сек'},{id:'sugarCrystal',name:'Кристальный сахар',desc:'Добавляет бонус к каждому касанию',icon:'◇',effect:'+3 к тапу'},{id:'teaDrone',name:'Дрон-заварщик',desc:'Дополнительный автоматический доход',icon:'◈',effect:'+3 очка/сек'},{id:'luckySpoon',name:'Счастливая ложка',desc:'Шанс получить бонусные очки за тап',icon:'✦',effect:'+5% бонусного дохода'}];
-function buy(id){const u=upgrades.find(x=>x.id===id);if(!u)return;const cost=price(id);if(!spend(cost))return;data.upgrades[id]=(data.upgrades[id]||0)+1;data.daily.upgrades++;if(id==='thermos'){data.energyMax+=40;data.energy=Math.min(data.energyMax,data.energy+40)}addHistory('Улучшение · '+u.name);haptic('medium');sound(680);save();renderUpgrades();renderQuick();updateUI();if($('page-quests').classList.contains('active'))updateQuestCards();toast(u.name+' улучшено!')}
-function boost(){if(Date.now()<data.impulseUntil){toast('Импульс уже активен');return}if(!spend(80))return;data.impulseUntil=Date.now()+10000;addHistory('Импульс x2 активирован');save();updateUI();toast('Импульс x2 на 10 секунд!');haptic('medium');sound(760)}$('boostButton').onclick=boost;
-function renderQuick(){ $('quickUpgrades').innerHTML=upgrades.slice(0,3).map(u=>`<button class="upgrade" data-buy="${u.id}"><span class="upgrade-icon">${u.icon}</span><span class="upgrade-copy"><b>${u.name}</b><span>${u.effect} · ур. ${data.upgrades[u.id]}</span></span><span class="upgrade-cost">${fmt(price(u.id))}<small>очков</small></span></button>`).join('')}
-function renderUpgrades(){$('upgradeGrid').innerHTML=upgrades.map(u=>`<div class="upgrade-card"><span class="upgrade-icon">${u.icon}</span><div class="copy"><b>${u.name} · ур. ${data.upgrades[u.id]}</b><p>${u.desc}</p><div class="progress"><i data-fill="${Math.min(100,(data.upgrades[u.id]%10)*10)/100}"></i></div></div><button class="btn btn-primary" data-buy="${u.id}">${fmt(price(u.id))} ✦</button></div>`).join('');applyProgressFills($('upgradeGrid'))}
-function updateUI(){const p=perTap(),a=autoRate(),lv=level();if($('winterFlakes'))$('winterFlakes').textContent=fmt(data.winterFlakes||0);$('topScore').textContent=fmt(data.points);$('statBalance').textContent=fmt(data.points);$('statTap').textContent='+'+fmt(p);$('tapGain').textContent=fmt(p);$('perTap').textContent='+'+fmt(p)+' за тап';$('statAuto').textContent=fmt(a)+'/с';$('statTaps').textContent=fmt(data.taps);$('tapLevel').textContent='УРОВЕНЬ '+lv;$('rankPill').textContent=rank()+' · уровень '+lv;const levelFloor=Math.pow(lv-1,2)*90,levelCeil=Math.pow(lv,2)*90,levelProgress=Math.max(0,Math.min(100,(data.totalEarned-levelFloor)/Math.max(1,levelCeil-levelFloor)*100));const levelBar=document.querySelector('.level-fill');if(levelBar)levelBar.style.transform='scaleX('+Math.max(0,Math.min(1,levelProgress/100))+')';const levelLabel=document.querySelector('.level-row .level-name');if(levelLabel)levelLabel.textContent='LVL '+lv;$('welcome').textContent='Привет, '+(data.profile.nickname||'Игрок')+'!';if($('headerNickname'))$('headerNickname').textContent=data.profile.nickname||'Игрок';$('energyText').textContent=fmt(data.energy)+' / '+fmt(data.energyMax);$('energyFill').style.transform='scaleX('+Math.max(0,Math.min(1,data.energy/data.energyMax))+')';$('boostButton').textContent=Date.now()<data.impulseUntil?'✦ x2 · '+Math.ceil((data.impulseUntil-Date.now())/1000)+'с':'✦ Импульс x2';$('boostButton').classList.toggle('tap-disabled',Date.now()<data.impulseUntil);$('statBalance').textContent=fmt(data.points);if($('playerRank'))$('playerRank').textContent=rank();if($('totalEarned')){$('totalEarned').textContent=fmt(data.totalEarned);$('totalTaps').textContent=fmt(data.taps);$('totalTime').textContent=formatTime(data.stats.totalSeconds);$('upgradeCount').textContent=Object.values(data.upgrades).reduce((x,y)=>x+y,0)}if($('profileAvatar')){$('profileAvatar').innerHTML=data.profile.avatar?`<img src="${data.profile.avatar}" alt="Аватар">`:esc((data.profile.nickname||'K').slice(0,1).toUpperCase());$('avatarQuick').innerHTML=data.profile.avatar?`<img src="${data.profile.avatar}" alt="">`:esc((data.profile.nickname||'K').slice(0,1).toUpperCase())}if($('nickname')&&document.activeElement!==$('nickname'))$('nickname').value=data.profile.nickname;updateEventSummary();}
-function formatTime(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}ч ${m}м`:`${m}м`}
-const questPool=[{id:'taps',title:'Размять пальцы',desc:'Сделай 80 касаний',target:80,reward:90,icon:'✦',value:()=>data.daily.taps},{id:'earn',title:'Полная кружка',desc:'Набери 350 чайных очков',target:350,reward:110,icon:'☕',value:()=>data.daily.earned},{id:'upgrade',title:'Мастерская',desc:'Купи 1 улучшение',target:1,reward:100,icon:'⚙',value:()=>data.daily.upgrades},{id:'auto',title:'Автоматизация',desc:'Открой 1 уровень авто-заварки',target:1,reward:120,icon:'♨',value:()=>data.daily.upgrades},{id:'session',title:'Небольшой перерыв',desc:'Проведи в чайной 5 минут',target:300,reward:80,icon:'◷',value:()=>data.daily.seconds}];
-function initQuests(){if(data.lastQuestDay!==dayKey()){data.lastQuestDay=dayKey();data.daily={day:dayKey(),taps:0,earned:0,upgrades:0,seconds:0};const seed=Number(dayKey().replaceAll('-',''));const pool=[...questPool].sort((a,b)=>(((a.id.charCodeAt(0)*seed)%97)-((b.id.charCodeAt(0)*seed)%97)));data.quests={};pool.slice(0,3).forEach(q=>data.quests[q.id]={claimed:false});save()}}
-function questValue(id){const q=questPool.find(x=>x.id===id);return q?Math.min(q.target,q.value()):0}
-function checkQuests(){initQuests();for(const id of Object.keys(data.quests)){const q=questPool.find(x=>x.id===id);if(q&&questValue(id)>=q.target&&!data.quests[id].claimed)data.quests[id].ready=true}}
-function claimQuest(id){const q=questPool.find(x=>x.id===id),s=data.quests[id];if(!q||!s||s.claimed||questValue(id)<q.target){toast('Задание ещё не выполнено');return}s.claimed=true;data.points+=q.reward;data.totalEarned+=q.reward;data.daily.earned+=q.reward;addHistory('Награда · '+q.title);haptic('medium');sound(700);save();renderQuests();updateUI();toast('+'+q.reward+' чайных очков!')}
-function renderQuests(){
- initQuests();
- $('questGrid').innerHTML=Object.keys(data.quests).map(id=>{
-  const q=questPool.find(x=>x.id===id),st=data.quests[id],v=questValue(id),done=v>=q.target;
-  const action=st.claimed?'<b>Получено ✓</b>':done?`<button class="btn btn-primary btn-compact" data-claim="${id}">+${q.reward}</button>`:`<b>+${q.reward} ✦</b>`;
-  return `<article class="quest" data-quest-card="${id}"><div class="quest-icon">${q.icon}</div><b>${q.title}</b><p>${q.desc}</p><div class="progress"><i data-quest-progress data-fill="${v/q.target}"></i></div><div class="quest-foot quest-foot-spaced"><span class="quest-value">${fmt(v)} / ${fmt(q.target)}</span><span class="quest-action">${action}</span></div></article>`;
- }).join('');
- applyProgressFills($('questGrid'));
- $('questGrid').querySelectorAll('[data-quest-card]').forEach(card=>{const id=card.dataset.questCard,q=questPool.find(x=>x.id===id),st=data.quests[id];if(q&&st)card.querySelector('.quest-action').dataset.state=st.claimed?'claimed':questValue(id)>=q.target?'ready':'progress'});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), { once: true });
 }
-function updateQuestCards(){
- const grid=$('questGrid');if(!grid)return;
- for(const card of grid.querySelectorAll('[data-quest-card]')){
-  const id=card.dataset.questCard,q=questPool.find(x=>x.id===id),st=data.quests[id];if(!q||!st)continue;
-  const v=questValue(id),done=v>=q.target;
-  const bar=card.querySelector('[data-quest-progress]');if(bar)bar.style.transform='scaleX('+Math.max(0,Math.min(1,v/q.target))+')';
-  const value=card.querySelector('.quest-value');if(value)value.textContent=fmt(v)+' / '+fmt(q.target);
-  const state=st.claimed?'claimed':done?'ready':'progress';
-  const action=card.querySelector('.quest-action');
-  if(action&&action.dataset.state!==state){
-   action.dataset.state=state;
-   action.innerHTML=st.claimed?'<b>Получено ✓</b>':done?`<button class="btn btn-primary btn-compact" data-claim="${id}">+${q.reward}</button>`:`<b>+${q.reward} ✦</b>`;
-  }
- }
-}
-function renderDailyPreview(){initQuests();const unclaimed=Object.keys(data.quests).filter(id=>!data.quests[id].claimed).length;$('dailyDate').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'short'});$('dailyPreview').innerHTML=`<div class="daily-preview-row"><div class="upgrade-icon">✦</div><div><b class="daily-preview-title">${unclaimed} задания доступны</b><div class="muted daily-preview-copy">Выполняй в своём темпе</div></div></div>`;$('dailyStatus').textContent=data.lastDaily===dayKey()?'Уже получен':'Доступен';$('dailyClaim').disabled=data.lastDaily===dayKey();$('dailyClaim').classList.toggle('is-muted',data.lastDaily===dayKey())}
-$('dailyClaim').onclick=()=>{if(data.lastDaily===dayKey()){toast('Сегодня подарок уже получен');return}data.lastDaily=dayKey();data.winterFlakes=(data.winterFlakes||0)+10;addPoints(150,'Ежедневный подарок');haptic('medium');sound(660);renderDailyPreview();renderEvent();if($('page-quests').classList.contains('active'))updateQuestCards();toast('Ежедневный подарок: +150!')};
-const newYearRewards=[
-{id:'gift-1',need:20,title:'Тёплый подарок',description:'Небольшой запас чайных очков для начала праздника.',icon:'🎁',points:250,energy:0,bonus:'250 очков'},
-{id:'gift-2',need:60,title:'Снежная искра',description:'Снежный заряд для твоей чайной мастерской.',icon:'❄',points:750,energy:20,bonus:'750 очков + 20 энергии'},
-{id:'gift-3',need:120,title:'Звёздный набор',description:'Больше очков и дополнительная энергия.',icon:'✦',points:1800,energy:35,bonus:'1 800 очков + 35 энергии'},
-{id:'gift-4',need:220,title:'Праздничный чайник',description:'Большой набор для долгих чайных сессий.',icon:'☕',points:3500,energy:60,bonus:'3 500 очков + 60 энергии'},
-{id:'gift-5',need:400,title:'Коробка 2027',description:'Главный подарок новогоднего события.',icon:'👑',points:8000,energy:'max',bonus:'8 000 очков + полная энергия'}
-];
-function updateEventSummary(){const count=Math.max(0,Math.floor(Number(data.winterFlakes)||0)),goal=newYearRewards[newYearRewards.length-1].need;if($('eventFlakes'))$('eventFlakes').textContent=fmt(count);if($('eventProgressBar'))$('eventProgressBar').style.transform='scaleX('+Math.max(0,Math.min(1,count/goal))+')';if($('eventProgressLabel'))$('eventProgressLabel').textContent=count>=goal?'Все праздничные награды открыты!':fmt(count)+' / '+fmt(goal)+' снежинок · ещё '+fmt(goal-count)+' до главного подарка'}
-function renderEvent(){updateEventSummary();const grid=$('eventRewards');if(!grid)return;const claimed=Array.isArray(data.eventClaimed)?data.eventClaimed:[],count=Math.max(0,Number(data.winterFlakes)||0);grid.innerHTML=newYearRewards.map(r=>{const done=claimed.includes(r.id),ready=count>=r.need,progress=Math.min(100,count/r.need*100),button=done?'Получено ✓':ready?'Забрать подарок':'Ещё '+fmt(r.need-count)+' ❄';return '<article class="event-reward-card '+(done?'is-claimed':ready?'is-ready':'is-locked')+'"><div class="event-reward-icon">'+r.icon+'</div><div class="event-reward-copy"><div class="event-reward-meta"><span>ПОДАРОК '+String(newYearRewards.indexOf(r)+1).padStart(2,'0')+'</span><b>'+fmt(r.need)+' ❄</b></div><h3>'+r.title+'</h3><p>'+r.description+'</p><div class="event-card-progress"><i data-fill="'+(progress/100)+'"></i></div><div class="event-reward-bottom"><span>'+r.bonus+'</span><button class="btn '+(ready&&!done?'btn-primary':'btn-secondary')+'" data-event-claim="'+r.id+'" '+(ready&&!done?'':'disabled')+'>'+button+'</button></div></div></article>'}).join('');applyProgressFills(grid)}
-function claimEventReward(id){const reward=newYearRewards.find(r=>r.id===id);if(!reward)return;data.eventClaimed=Array.isArray(data.eventClaimed)?data.eventClaimed:[];if(data.eventClaimed.includes(id)){return}if((Number(data.winterFlakes)||0)<reward.need){toast('Собери ещё '+fmt(reward.need-(Number(data.winterFlakes)||0))+' снежинок');return}data.eventClaimed.push(id);if(reward.energy==='max')data.energy=data.energyMax;else if(reward.energy)data.energy=Math.min(data.energyMax,data.energy+reward.energy);addPoints(reward.points,'Новогодняя награда · '+reward.title);save();renderEvent();haptic('medium');sound(720);toast('Подарок получен: '+reward.title+'!')}
-function updateNewYearCountdown(){const target=new Date(2027,0,1,0,0,0,0).getTime(),left=Math.max(0,target-Date.now()),d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);if($('nyDays'))$('nyDays').textContent=String(d).padStart(2,'0');if($('nyHours'))$('nyHours').textContent=String(h).padStart(2,'0');if($('nyMinutes'))$('nyMinutes').textContent=String(m).padStart(2,'0');if($('nySeconds'))$('nySeconds').textContent=String(s).padStart(2,'0');if($('countdownCaption'))$('countdownCaption').textContent=left?'ДО НОВОГО ГОДА ОСТАЛОСЬ':'С НОВЫМ 2027 ГОДОМ!'}
-function moveNavIndicator(tab,animate=true){
- const nav=document.querySelector('.nav'),indicator=$('navIndicator'),button=nav?.querySelector('[data-tab="'+tab+'"]');
- if(!nav||!indicator||!button)return;
- const place=()=>{
-  const nr=nav.getBoundingClientRect(),br=button.getBoundingClientRect();
-  const x=br.left-nr.left-nav.clientLeft,y=br.top-nr.top-nav.clientTop;
-  indicator.style.width=Math.round(br.width*100)/100+'px';
-  indicator.style.height=Math.round(br.height*100)/100+'px';
-  indicator.style.transform='translate3d('+x+'px,'+y+'px,0)';
-  const bubble=indicator.querySelector('span');
-  if(bubble){bubble.classList.remove('landing');if(animate){void bubble.offsetWidth;bubble.classList.add('landing')}}
- };
- requestAnimationFrame(place);
-}
-
-// Entertainment: generated local bots, a no-stakes timing challenge, and a non-punitive tea freshness status.
-const botProfiles = [
- ['ЛунныйЛист', '✦', 52000, 84, 'легендарный'], ['MINT_404', '❄', 47000, 76, 'эпический'],
- ['УлунБайт', '◈', 41500, 68, 'эпический'], ['СнежныйЧай', '☃', 38800, 61, 'редкий'],
- ['МатчаМакс', '✧', 35400, 57, 'редкий'], ['ПуэрныйДрон', '◉', 32200, 52, 'редкий'],
- ['Жасминчик', '✿', 29600, 46, 'редкий'], ['TeaByte', '⌘', 26200, 43, 'обычный'],
- ['КотоЧай', '❋', 23800, 39, 'обычный'], ['BrewMaster', '♨', 21400, 35, 'обычный'],
- ['Ройбуш.exe', '⌁', 19200, 32, 'обычный'], ['Капля', '◌', 16700, 28, 'обычный'],
- ['IceTeaBot', '❄', 14300, 25, 'обычный'], ['ТихийУлун', '☾', 11800, 21, 'обычный'],
- ['СахарныйПик', '◇', 9100, 18, 'обычный'], ['ЧайныйПиксель', '▣', 6500, 15, 'обычный']
-];
-let leaderboardMode = 'points';
-let crashRound = { active:false, startedAt:0, peak:0, raf:0, factor:1 };
-function botSnapshot(){
- const epoch = new Date('2026-12-01T00:00:00Z').getTime();
- const hours = Math.max(0, Math.floor((Date.now()-epoch)/3600000));
- const bots = botProfiles.map((b,i)=>({name:b[0],icon:b[1],points:Math.floor(b[2]+hours*(16+i*7)+(hours*hours*(i+3))*.055),taps:Math.floor(b[2]*.42+hours*(21+i*9)+(hours*hours*(i+2))*.075),rarity:b[4],player:false}));
- bots.push({name:data.profile.nickname||'Ты',icon:'★',points:Math.floor(Number(data.totalEarned)||Number(data.points)||0),taps:Math.floor(Number(data.taps)||0),rarity:'ты',player:true});
- return bots.sort((a,b)=>leaderboardMode==='points'?(b.points-a.points):(b.taps-a.taps));
-}
-function renderBotLeaderboard(){
- const list=$('botLeaderboard'); if(!list)return;
- const all=botSnapshot(),top=all.slice(0,10),player=all.find(x=>x.player),playerInTop=top.some(x=>x.player);
- const valueKey=leaderboardMode==='points'?'points':'taps';
- const max=Math.max(1,...top.map(x=>x[valueKey]));
- const rows=top.map((b,i)=>'<div class="bot-row '+(b.player?'is-player':'')+'"><span class="bot-place">'+(i===0?'♛':String(i+1).padStart(2,'0'))+'</span><span class="bot-avatar">'+b.icon+'</span><span class="bot-name"><b>'+esc(b.name)+(b.player?' · ты':'')+'</b><small>'+(b.player?'Твой локальный профиль':('Ранг: '+b.rarity))+'</small></span><span class="bot-metric"><b>'+fmt(b[valueKey])+'</b><small>'+(leaderboardMode==='points'?'очков':'кликов')+'</small><i><em data-fill="'+(Math.max(3,b[valueKey]/max*100)/100)+'"></em></i></span></div>').join('');
- const selfRow=player&&!playerInTop?'<div class="leaderboard-self-note"><b>Твоё место: #'+(all.findIndex(x=>x.player)+1)+'</b><span>'+fmt(player[valueKey])+' '+(leaderboardMode==='points'?'очков':'кликов')+'</span></div>':'';
- list.innerHTML=rows+selfRow;
- applyProgressFills(list);
- document.querySelectorAll('[data-leader-sort]').forEach(btn=>btn.classList.toggle('active',btn.dataset.leaderSort===leaderboardMode));
-}
-function updateFreshness(){
- const title=$('brewFreshTitle'),copy=$('brewFreshText'),timer=$('brewFreshTimer'),button=$('refreshBrewBtn'); if(!title||!copy||!timer||!button)return;
- const now=Date.now(),stamp=Number(data.lastBrewRefresh)||now,elapsed=Math.max(0,now-stamp),left=Math.max(0,86400000-elapsed),cooled=left===0;
- title.textContent=cooled?'Чай немного остыл':'Заварка свежая';
- copy.textContent=cooled?'Пора освежить заварку. Твой баланс и все накопленные очки в безопасности.':'Всё в порядке. Чайные очки остаются твоими — даже если долго не заходить.';
- timer.textContent=cooled?'Последнее обновление: '+Math.floor(elapsed/3600000)+' ч назад':'До остывания: '+Math.floor(left/3600000)+' ч '+Math.floor(left%3600000/60000)+' мин';
- button.textContent=cooled?'✦ Освежить заварку':'✓ Заварка свежая';
- button.classList.toggle('is-fresh',!cooled);
-}
-function refreshBrew(){
- data.lastBrewRefresh=Date.now();data.brewRefreshes=(Number(data.brewRefreshes)||0)+1;save();updateFreshness();
- const status=$('brewFreshText');if(status)status.textContent='Готово! Чай снова свежий. Очки не списывались и не сгорали.';
- toast('Заварка освежена — твои очки в сохранности');haptic('medium');sound(620);
-}
-function paintCrash(){
- if(!crashRound.active)return;
- const elapsed=Math.max(0,(Date.now()-crashRound.startedAt)/1000);
- const factor=Math.exp(elapsed*.42);
- crashRound.factor=Math.min(crashRound.peak,factor);
- const progress=Math.max(0,Math.min(1,(Math.log(Math.max(1,crashRound.factor))/Math.log(Math.max(1.001,crashRound.peak)))));
- if($('crashFactor'))$('crashFactor').textContent=crashRound.factor.toFixed(2)+'×';
- if($('crashBar'))$('crashBar').style.transform='scaleX('+progress+')';
- if($('crashGraphLine'))$('crashGraphLine').style.transform='scaleX('+Math.max(.025,progress)+')';
- if(factor>=crashRound.peak){crashRound.factor=crashRound.peak;finishCrash(false);return}
- crashRound.raf=requestAnimationFrame(paintCrash);
-}
-function startCrash(){
- if(crashRound.active)return;
- crashRound.active=true;crashRound.startedAt=Date.now();crashRound.peak=2.2+Math.random()*4.6;crashRound.factor=1;
- if($('crashButton'))$('crashButton').textContent='ЗАБРАТЬ НАГРАДУ';
- if($('crashStatus'))$('crashStatus').textContent='Чайник набирает давление… следи за множителем!';
- if($('crashFactor'))$('crashFactor').textContent='1.00×';
- if($('crashBar'))$('crashBar').style.transform='scaleX(0)';
- if($('crashGraphLine'))$('crashGraphLine').style.transform='scaleX(.025)';
- if($('crashStage'))$('crashStage').classList.add('is-running');
- cancelAnimationFrame(crashRound.raf);crashRound.raf=requestAnimationFrame(paintCrash);
-}
-function finishCrash(success){
- if(!crashRound.active)return;
- cancelAnimationFrame(crashRound.raf);crashRound.raf=0;crashRound.active=false;
- const result=crashRound.factor;
- if($('crashStage'))$('crashStage').classList.remove('is-running');
- if($('crashButton'))$('crashButton').textContent='Новый раунд';
- data.funRounds=(Number(data.funRounds)||0)+1;
- if(success){
-  const reward=Math.max(18,Math.min(140,Math.round(12+result*18)));
-  data.funBest=Math.max(Number(data.funBest)||0,result);
-  addPoints(reward,'TEA CRASH · '+result.toFixed(2)+'×');save();
-  if($('crashStatus'))$('crashStatus').textContent='Успел! Ты забрал '+result.toFixed(2)+'× и получил +'+fmt(reward)+' чайных очков.';
-  if($('crashBest'))$('crashBest').textContent='Лучший множитель: '+Number(data.funBest).toFixed(2)+'×';
-  haptic('medium');sound(780);
- }else{
-  save();
-  if($('crashFactor'))$('crashFactor').textContent='💥 '+result.toFixed(2)+'×';
-  if($('crashStatus'))$('crashStatus').textContent='Чайник взорвался на '+result.toFixed(2)+'×. Раунд завершён — попробуй ещё раз. Твои накопленные очки не затронуты.';
-  haptic();sound(180);
- }
- if($('crashRounds'))$('crashRounds').textContent=String(data.funRounds);
-}
-function handleCrashButton(){if(crashRound.active){finishCrash(true)}else{startCrash()}}
-function renderFun(){
- updateFreshness();renderBotLeaderboard();
- if($('crashBest'))$('crashBest').textContent=(Number(data.funBest)||0)>0?'Лучший множитель: '+Number(data.funBest).toFixed(2)+'×':'Лучший множитель: —';
- if($('crashRounds'))$('crashRounds').textContent=String(Number(data.funRounds)||0);
-}
-
-function go(tab){const page=$('page-'+tab);if(!page)return;document.querySelectorAll('.nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active){b.setAttribute('aria-current','page')}else{b.removeAttribute('aria-current')}});moveNavIndicator(tab,true);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===page));if(tab==='upgrades')renderUpgrades();if(tab==='quests')renderQuests();if(tab==='event')renderEvent();if(tab==='fun')renderFun();if(tab==='stats'){renderHistory();updateUI()}page.scrollTop=0;document.querySelector('.app')?.classList.remove('is-scrolled')}
-function renderHistory(){$('historyList').innerHTML=data.history.length?data.history.slice(0,10).map(h=>`<div class="history-row"><b>${esc(h.text)}</b><span>${new Date(h.time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''):'<div class="muted">Пока нет событий</div>'}
-document.addEventListener('click',e=>{const sort=e.target.closest('[data-leader-sort]');if(sort){leaderboardMode=sort.dataset.leaderSort==='taps'?'taps':'points';renderBotLeaderboard();return}const tab=e.target.closest('[data-tab]');if(tab){go(tab.dataset.tab);return}const goto=e.target.closest('[data-goto]');if(goto){go(goto.dataset.goto);return}const buyBtn=e.target.closest('[data-buy]');if(buyBtn){buy(buyBtn.dataset.buy);return}const claim=e.target.closest('[data-claim]');if(claim){claimQuest(claim.dataset.claim);return}const eventClaim=e.target.closest('[data-event-claim]');if(eventClaim)claimEventReward(eventClaim.dataset.eventClaim)});
-$('refreshBrewBtn').addEventListener('click',refreshBrew);$('crashButton').addEventListener('click',handleCrashButton);
-$('saveProfile').onclick=()=>{const v=$('nickname').value.trim().slice(0,20);if(v)data.profile.nickname=v;else data.profile.nickname='Игрок';save();updateUI();toast('Профиль сохранён')};$('uploadAvatar').onclick=()=>$('avatarInput').click();$('avatarInput').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Выбери изображение');return}try{const img=await createImageBitmap(f),c=document.createElement('canvas'),s=180;c.width=s;c.height=s;const g=c.getContext('2d');const k=Math.max(s/img.width,s/img.height),w=img.width*k,h=img.height*k;g.drawImage(img,(s-w)/2,(s-h)/2,w,h);data.profile.avatar=c.toDataURL('image/webp',.78);save();updateUI();toast('Аватар обновлён')}catch{toast('Не получилось загрузить изображение')}};
-$('soundToggle').onchange=e=>{data.settings.sound=e.target.checked;save();sound(600)};$('vibeToggle').onchange=e=>{data.settings.vibe=e.target.checked;save();haptic()};$('exportSave').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kesug-tap-save.json';a.click();URL.revokeObjectURL(a.href);toast('Сохранение экспортировано')};$('importSave').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.profile||typeof d.points!=='number')throw 0;data={...clone(DEFAULT),...d,profile:{...DEFAULT.profile,...d.profile}};save();updateUI();go('tap');toast('Сохранение импортировано')}catch{toast('Файл сохранения не подходит')}};
-$('modalClose').onclick=()=>$('modalBackdrop').classList.remove('open');$('modalBackdrop').onclick=e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('open')};
-function offline(){const now=Date.now(),elapsed=Math.max(0,Math.min(6*3600,(now-(data.lastTick||now))/1000)),earned=Math.floor(elapsed*autoRate());if(earned>0){data.points+=earned;data.totalEarned+=earned;data.daily.earned+=earned;toast('Авто-заварка собрала за время отсутствия: +'+fmt(earned));addHistory('Авто-заварка · +'+fmt(earned))}const energyElapsed=Math.max(0,(now-(data.lastTick||now))/1000);data.energy=Math.min(data.energyMax,data.energy+energyElapsed*energyRegen());data.lastTick=now;save()}
-function tick(){const now=Date.now();if(document.visibilityState==='visible'){const dt=Math.min(3,Math.max(0,(now-(data.lastTick||now))/1000));if(dt>0){data.stats.totalSeconds+=dt;data.energy=Math.min(data.energyMax,data.energy+dt*energyRegen());data.daily.seconds+=dt;const passive=autoRate()*dt;if(passive>0){data.points+=passive;data.totalEarned+=passive;data.daily.earned+=passive}checkQuests();if(now-lastRender>500){updateUI();if($('page-quests').classList.contains('active'))updateQuestCards();lastRender=now}}}if(now>=data.impulseUntil&&data.impulseUntil){data.impulseUntil=0;updateUI()}data.lastTick=now;if(Math.floor(now/5000)!==Math.floor((now-1000)/5000))save()}
-window.addEventListener('beforeunload',()=>{data.lastTick=Date.now();save()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
-// First load: apply capped passive gain using previous timestamp before resetting it.
-offline();initQuests();renderQuick();renderDailyPreview();$('soundToggle').checked=data.settings.sound;$('vibeToggle').checked=data.settings.vibe;updateUI();renderUpgrades();renderQuests();renderEvent();renderHistory();renderFun();updateNewYearCountdown();requestAnimationFrame(()=>moveNavIndicator('tap',false));window.__moveTeaverseNav=moveNavIndicator;const appShell=document.querySelector('.app');document.querySelectorAll('.page').forEach(scroller=>scroller.addEventListener('scroll',()=>{if(appShell)appShell.classList.toggle('is-scrolled',scroller.classList.contains('active')&&scroller.scrollTop>12)},{passive:true}));window.addEventListener('scroll',()=>{if(appShell&&window.matchMedia('(max-width: 899px)').matches)appShell.classList.toggle('is-scrolled',window.scrollY>12)},{passive:true});window.addEventListener('resize',()=>{const active=document.querySelector('.nav button.active');if(active)moveNavIndicator(active.dataset.tab,false)},{passive:true});if(window.ResizeObserver){const navObserver=new ResizeObserver(()=>{const active=document.querySelector('.nav button.active');if(active)moveNavIndicator(active.dataset.tab,false)});document.querySelectorAll('.nav button').forEach(b=>navObserver.observe(b));window.__teaverseNavObserver=navObserver}setInterval(tick,1000);setInterval(updateNewYearCountdown,1000);setInterval(updateFreshness,60000);setInterval(renderBotLeaderboard,30000);window.__teaverseBootReady=true;
-})();
-
-</script>
-
-<script>
-(()=>{
- const screen=document.getElementById('loadingScreen');if(!screen)return;
- const bar=document.getElementById('loadingProgress'),percent=document.getElementById('loadingPercent'),status=document.getElementById('loadingStatus');
- let value=0,finished=false;
- const setProgress=(next,label)=>{value=Math.max(value,Math.min(100,next));if(bar)bar.style.transform='scaleX('+value/100+')';if(percent)percent.textContent=Math.round(value)+'%';if(label&&status)status.textContent=label};
- setProgress(12,'Загружаем интерфейс…');
- const bootWait=()=>new Promise(resolve=>{
-  if(window.__teaverseBootReady){resolve();return}
-  const started=Date.now();const poll=()=>{if(window.__teaverseBootReady||Date.now()-started>10000){resolve();return}setProgress(Math.min(42,18+(Date.now()-started)/450),'Запускаем игровую систему…');setTimeout(poll,90)};poll();
- });
- const imageWait=async()=>{
-  const images=[...document.images];if(!images.length){setProgress(82,'Готовим чайную…');return}
-  let done=0;const total=images.length;
-  await Promise.all(images.map(async img=>{try{if(img.decode)await img.decode();else if(!img.complete)await new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})})}catch{}finally{done++;setProgress(52+(done/total)*30,'Загружаем ресурсы '+done+'/'+total+'…')}}));
- };
- async function finish(){if(finished)return;finished=true;setProgress(45,'Подготавливаем сохранение…');await bootWait();setProgress(52,'Загружаем графику…');try{if(document.fonts?.ready)await document.fonts.ready}catch{}await imageWait();setProgress(92,'Проверяем готовность чайной…');await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));setProgress(100,'Всё готово. Приятной игры!');document.body.classList.add('teaverse-ready');await new Promise(resolve=>setTimeout(resolve,220));screen.classList.add('is-leaving');setTimeout(()=>screen.remove(),520);const active=document.querySelector('.nav button.active');if(active&&typeof window.__moveTeaverseNav==='function')window.__moveTeaverseNav(active.dataset.tab,false)}
- window.addEventListener('load',finish,{once:true});
- if(document.readyState==='complete')finish();
- setTimeout(()=>{if(!finished&&document.readyState!=='loading')finish()},12000);
-})();
-</script>
-
-
-<script>
-(() => {
-  const installButton = document.getElementById('installAppBtn');
-  let installPrompt = null;
-  const showHint = (message) => {
-    const toast = document.getElementById('toast');
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(showHint.timer);
-    showHint.timer = setTimeout(() => toast.classList.remove('show'), 2600);
-  };
-
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    installPrompt = event;
-    if (installButton) installButton.classList.add('is-install-ready');
-  });
-
-  if (installButton) {
-    installButton.addEventListener('click', async () => {
-      const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (standalone) {
-        showHint('TEAVERSE уже установлено на устройство');
-        return;
-      }
-      if (installPrompt) {
-        installPrompt.prompt();
-        try {
-          const choice = await installPrompt.userChoice;
-          showHint(choice && choice.outcome === 'accepted' ? 'TEAVERSE добавлено на устройство' : 'Установку можно выполнить позже');
-        } catch (_) {
-          showHint('Открой меню браузера и выбери «Установить приложение»');
-        }
-        installPrompt = null;
-        return;
-      }
-      const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      showHint(isAppleMobile
-        ? 'Нажми «Поделиться» в Safari → «На экран Домой»'
-        : 'Открой меню браузера → «Установить приложение» или «Добавить на главный экран»');
-    });
-  }
-
-  window.addEventListener('appinstalled', () => {
-    installPrompt = null;
-    if (installButton) {
-      installButton.classList.add('is-installed');
-      installButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Приложение установлено';
-    }
-    showHint('TEAVERSE установлено');
-  });
-
-  if ('serviceWorker' in navigator && window.isSecureContext) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' })
-        .catch((error) => console.warn('TEAVERSE: service worker registration failed', error));
-    }, { once: true });
-  }
-})();
 </script>
 </body>
 </html>
