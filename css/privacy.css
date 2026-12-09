@@ -1,0 +1,9 @@
+/* GoldCoin privacy notice: visible, compact and non-blocking for new players. */
+.privacy-disclosure{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:6px 9px;margin:-5px 0 2px;padding:10px 12px;border:1px solid rgba(133,165,207,.15);border-radius:13px;background:rgba(20,29,43,.62);color:#9eacc0;font-size:10px;line-height:1.45}
+.privacy-disclosure>img.ui-icon{width:16px;height:16px;margin-top:1px;stroke:#9bbce7;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.privacy-disclosure a{grid-column:2;justify-self:start;color:#9bc6ff;font-size:10px;font-weight:800;text-decoration:none}
+.privacy-disclosure a:hover,.privacy-profile-link:hover{color:#d9eaff;text-decoration:underline}
+.privacy-profile-link{display:flex;align-items:center;gap:9px;margin-top:13px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:#a9c9f3;font-size:11px;font-weight:700;text-decoration:none}
+.privacy-profile-link img.ui-icon{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.privacy-profile-link span:last-child{margin-left:auto;font-size:14px}
+@media(max-width:560px){.privacy-disclosure{font-size:9px;padding:9px 10px}.privacy-disclosure a{font-size:9px}}

@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{const lang=button.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('active',x===button));document.querySelectorAll('[data-copy]').forEach(x=>x.hidden=x.dataset.copy!==lang);document.documentElement.lang=lang}));

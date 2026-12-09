@@ -1,0 +1,21 @@
+GoldCoin Modular Edition 2.0.0
+RAVEN Games
+
+- Split the game runtime into focused ES modules: configuration, state, platform storage, persistence/migration, progression, daily generation, economy, feedback, UI and app startup.
+- Split interface CSS into base, components, responsive, privacy and scroll layers.
+- Moved the SVG icon sprite into assets/icons.svg.
+- Kept the hamster art, app icons, privacy page and PWA metadata as separate assets.
+- Preserved local save key kesug_tap_local_v1 and legacy upgrade migration.
+- Service worker precaches all CSS, JS and image assets for offline use.
+- No Node.js, bundler, backend or portal SDK is required.
+
+
+2.0.1 HOTFIX
+- Fixed direct launch by double-clicking index.html: the game now uses a classic-script bundle instead of ES module loading.
+- Original modular source files remain in js/ for editing and future development.
+- PWA installation still requires HTTPS hosting (for example GitHub Pages); local file launch is for offline play.
+
+GoldCoin 2.0.2
+- Replaced external SVG sprite references with standalone local SVG files in /icons.
+- Icons load from disk with file:// and are precached for offline/PWA use.
+- Game economy, save key, and gameplay logic are unchanged.

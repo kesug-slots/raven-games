@@ -1,0 +1,47 @@
+/* Browser Edition: hide scrollbar chrome only; never disable page scrolling. */
+html, body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.app-shell::-webkit-scrollbar,
+.page::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+html {
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  overflow-x: clip;
+  overflow-y: auto !important;
+  min-height: 100svh;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+.app-shell {
+  min-height: 100svh;
+  overflow: visible;
+}
+.page,
+.page.active,
+.home-layout,
+.home-main,
+.home-side {
+  overflow: visible;
+}
+:focus-visible {
+  outline: 2px solid rgba(139, 190, 255, .9);
+  outline-offset: 3px;
+}
+/* A swipe that starts on the dock must still be allowed to scroll the page. */
+.bottom-nav,
+.nav-item {
+  touch-action: pan-y !important;
+}
