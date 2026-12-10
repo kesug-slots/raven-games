@@ -1,0 +1,2 @@
+/* Shared layout primitives */
+.gc-stack{display:flex;flex-direction:column;gap:var(--gc-gap,14px);min-width:0}.gc-inline{display:flex;align-items:center;gap:var(--gc-gap,10px);min-width:0}.gc-grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}

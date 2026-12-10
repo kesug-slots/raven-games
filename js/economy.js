@@ -29,7 +29,7 @@ export function tap({ toast, haptic, sound, updateUI, updateDailyProgress }) {
   setTapLocked(true);
   const boostMultiplier = data.boost.until > Date.now() ? 2 : 1;
   const gain = perTap() * boostMultiplier;
-  data.energy = Math.max(0, data.energy - 1);
+  data.energy = Math.max(0, data.energy - 4);
   data.taps += 1;
   data.dayStats.taps += 1;
   grantCoins(gain, 'Нажатие');

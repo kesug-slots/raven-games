@@ -44,6 +44,6 @@ export function multiplier() { return Math.max(1, 1 + (data.upgradeLevels.coinMu
 export function perTap() { return Math.max(1, (1 + (data.upgradeLevels.tapPower || 0) * 2) * multiplier()); }
 export function autoRate() { return Math.max(0, (data.upgradeLevels.autoMiner || 0) * 0.45 * multiplier()); }
 export function energyMax() { return Math.max(1500, 1500 + (data.upgradeLevels.energyCapacity || 0) * 180); }
-export function energyRegen() { return Math.max(1, 3 + (data.upgradeLevels.energyRegen || 0) * 0.35); }
+export function energyRegen() { return Math.max(1, 2.5 + (data.upgradeLevels.energyRegen || 0) * 0.35); }
 export function todayLevel() { return levelInfo(data.xp).level; }
 export function dailyMultiplier() { return 1 + Math.pow(Math.max(1, todayLevel()), 0.72) * 0.12; }

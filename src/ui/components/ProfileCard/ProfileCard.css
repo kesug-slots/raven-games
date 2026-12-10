@@ -1,0 +1,2 @@
+/* Scoped visual layer: ProfileCard */
+.profile-card{border-color:var(--gc-border);background:linear-gradient(145deg,#202630,#171d27);box-shadow:var(--gc-shadow)}.profile-avatar{box-shadow:0 0 0 4px rgba(216,182,107,.10)}

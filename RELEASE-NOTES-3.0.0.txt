@@ -1,0 +1,8 @@
+GoldCoin 3.0.0 — RAVEN Games
+
+- Removed the top header strip with the GoldCoin wordmark and HTML5 GAME label.
+- Increased energy use from 1 to 4 units per tap.
+- Adjusted base energy regeneration from 3 to 2.5 units per second; the Fast Charge upgrade still adds its bonus.
+- Preserved the existing local save key and player progress.
+- Reduced src from 183 files to only the 36 files referenced by the running game.
+- Rebuilt the PWA cache list and bumped its cache version to goldcoin-3-0-0.

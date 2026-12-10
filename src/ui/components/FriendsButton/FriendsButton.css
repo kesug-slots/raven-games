@@ -1,0 +1,2 @@
+/* Scoped visual layer: FriendsButton */
+.friend-card,.friends-card{border-color:var(--gc-border);background:linear-gradient(145deg,#202630,#171d27)}

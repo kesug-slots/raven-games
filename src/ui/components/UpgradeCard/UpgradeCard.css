@@ -1,0 +1,2 @@
+/* Scoped visual layer: UpgradeCard */
+.upgrade-card{border-color:var(--gc-border);background:linear-gradient(145deg,#202630,#171d27);box-shadow:0 12px 28px rgba(0,0,0,.16)}.buy-button{background:linear-gradient(105deg,#a97a2e,#d8b66b);color:#21190d}

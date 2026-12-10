@@ -1,0 +1,2 @@
+/* Scoped visual layer: DailyRewardCard */
+.daily-reward-card,.task-card{border-color:var(--gc-border);background:linear-gradient(145deg,#202630,#171d27)}

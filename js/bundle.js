@@ -340,7 +340,7 @@ function multiplier() { return Math.max(1, 1 + (data.upgradeLevels.coinMult || 0
 function perTap() { return Math.max(1, (1 + (data.upgradeLevels.tapPower || 0) * 2) * multiplier()); }
 function autoRate() { return Math.max(0, (data.upgradeLevels.autoMiner || 0) * 0.45 * multiplier()); }
 function energyMax() { return Math.max(1500, 1500 + (data.upgradeLevels.energyCapacity || 0) * 180); }
-function energyRegen() { return Math.max(1, 3 + (data.upgradeLevels.energyRegen || 0) * 0.35); }
+function energyRegen() { return Math.max(1, 2.5 + (data.upgradeLevels.energyRegen || 0) * 0.35); }
 function todayLevel() { return levelInfo(data.xp).level; }
 function dailyMultiplier() { return 1 + Math.pow(Math.max(1, todayLevel()), 0.72) * 0.12; }
 
@@ -511,7 +511,7 @@ function tap({ toast, haptic, sound, updateUI, updateDailyProgress }) {
   setTapLocked(true);
   const boostMultiplier = data.boost.until > Date.now() ? 2 : 1;
   const gain = perTap() * boostMultiplier;
-  data.energy = Math.max(0, data.energy - 1);
+  data.energy = Math.max(0, data.energy - 4);
   data.taps += 1;
   data.dayStats.taps += 1;
   grantCoins(gain, 'Нажатие');
