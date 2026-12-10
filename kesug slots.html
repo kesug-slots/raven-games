@@ -4,22 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11151d">
-<meta name="description" content="GoldCoin — развивай свою монетную империю, прокачивай уровни и забирай ежедневные награды.">
+<meta name="description" content="GoldCoin — нажимай, улучшай генератор монет, выполняй задания и поднимайся в рейтинге.">
 <meta name="application-name" content="GoldCoin">
-<title>GoldCoin — Coin Empire</title>
+<title>GoldCoin — Coin Clicker · 3.0.0</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/base.css?v=2.0.0">
-<link rel="stylesheet" href="css/components.css?v=2.0.0">
-<link rel="stylesheet" href="css/responsive.css?v=2.0.0">
-<link rel="stylesheet" href="css/privacy.css?v=2.0.0">
-<link rel="stylesheet" href="css/scroll.css?v=2.0.0">
+<link rel="stylesheet" href="css/base.css?v=2.4.0">
+<link rel="stylesheet" href="css/components.css?v=2.4.0">
+<link rel="stylesheet" href="css/responsive.css?v=2.4.0">
+<link rel="stylesheet" href="css/privacy.css?v=2.4.0">
+<link rel="stylesheet" href="css/scroll.css?v=2.4.0">
+<link rel="stylesheet" href="assets/fonts/font-packs.css?v=2.4.0">
+<link rel="stylesheet" href="css/themes/seasons.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/Header/Header.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/AvatarButton/AvatarButton.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/TapButton/TapButton.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/TapTarget/TapTarget.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/BoostButton/BoostButton.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/FriendsButton/FriendsButton.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/BottomNavigation/BottomNavigation.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/NavigationItem/NavigationItem.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/StatCard/StatCard.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/BalancePanel/BalancePanel.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/LevelPanel/LevelPanel.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/UpgradeCard/UpgradeCard.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/DailyRewardCard/DailyRewardCard.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/ProfileCard/ProfileCard.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/Toast/Toast.css?v=2.4.0">
+<link rel="stylesheet" href="src/ui/components/NewsPanel/NewsPanel.css?v=2.4.0">
+<link rel="stylesheet" href="css/visual-polish.css?v=2.6.0">
+<link rel="stylesheet" href="css/navigation-redesign.css?v=2.8.2">
+<link rel="stylesheet" href="css/news-updates.css?v=2.9.0">
+<link rel="stylesheet" href="css/themes/winter.css?v=2.6.0">
+<link rel="stylesheet" href="css/themes/spring.css?v=2.6.0">
+<link rel="stylesheet" href="css/themes/summer.css?v=2.6.0">
+<link rel="stylesheet" href="css/themes/autumn.css?v=2.6.0">
+<link rel="stylesheet" href="src/ui/layout/grid.css?v=2.6.0">
+<link rel="stylesheet" href="src/ui/shell/shell.css?v=2.6.0">
+<link rel="stylesheet" href="css/themes/seasonal-complete.css?v=2.8.1">
+<link rel="stylesheet" href="css/navigation-final.css?v=2.8.4">
+<link rel="stylesheet" href="css/navigation-surface.css?v=2.8.4">
+<link rel="stylesheet" href="css/animations/entrance/pages.css?v=2.8.9">
+<link rel="stylesheet" href="css/animations/entrance/cards.css?v=2.8.9">
+<link rel="stylesheet" href="css/animations/interactions/buttons.css?v=2.8.9">
+<link rel="stylesheet" href="css/animations/navigation/floating-nav.css?v=2.8.9">
+<link rel="stylesheet" href="css/animations/feedback/toasts.css?v=2.8.9">
+<link rel="stylesheet" href="css/animations/seasonal/ambient.css?v=2.8.9">
+<link rel="stylesheet" href="css/animations/accessibility.css?v=2.8.9">
+<link rel="stylesheet" href="css/navigation-clean.css?v=2.8.9">
 <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/keybinds.css?v=2.8.9">
+<link rel="stylesheet" href="css/interface-motion.css?v=2.8.9">
+<link rel="stylesheet" href="css/tap-area-upsize.css?v=3.0.0">
 </head>
 <body>
 <div class="app-shell">
-  <div class="brandline"><div class="brand-mark">G</div><div><b>GoldCoin</b><span>MODULAR EDITION</span></div><div class="brand-spacer"></div><div class="online-pill"><i></i> HTML5 GAME</div></div>
-
   <main>
     <section class="page active" id="page-home" aria-label="Главная">
       <div class="home-layout">
@@ -78,23 +117,111 @@
       <div class="daily-task-list" id="dailyTasks"></div>
     </section>
 
+    <section class="page" id="page-news" aria-label="Новости и обновления GoldCoin">
+      <div class="page-heading"><div class="eyebrow">RAVEN GAMES · CHANGELOG</div><h1>Новости и обновления</h1><p>Здесь публикуются изменения GoldCoin: новые возможности, улучшения интерфейса и исправления.</p></div>
+      <section class="updates-feed" aria-label="История обновлений">
+        <article class="update-card update-card-latest">
+          <div class="update-card-top"><span class="update-version">VERSION 3.0.0</span><time datetime="2026-12-10">10 декабря 2026</time><span class="update-latest">ПОСЛЕДНЕЕ</span></div>
+          <h2>Чистый интерфейс и обновлённая энергия</h2>
+          <p class="update-summary">Убрали лишнюю верхнюю плашку и сделали расход энергии заметнее.</p>
+          <ul><li>Удалена верхняя строка с названием GoldCoin и отметкой HTML5 GAME.</li><li>Одно нажатие теперь расходует 4 единицы энергии вместо 1.</li><li>Базовое восстановление настроено на 2,5 единицы в секунду.</li><li>Старые сохранения и прогресс игроков остаются совместимыми.</li><li>Сокращено количество лишних файлов в src без удаления ресурсов, нужных игре.</li></ul>
+        </article>
+        <article class="update-card update-card-latest">
+          <div class="update-card-top"><span class="update-version">VERSION 2.9.0</span><time datetime="2026-12-10">10 декабря 2026</time><span class="update-latest">ПОСЛЕДНЕЕ</span></div>
+          <h2>Большая зона нажатия</h2>
+          <p class="update-summary">Главный экран стал удобнее: центральная область тапалки заметно увеличена.</p>
+          <ul><li>Увеличена сама интерактивная зона вокруг персонажа.</li><li>Хомяк стал крупнее и заметнее.</li><li>Размеры адаптируются под телефон, планшет и компьютер.</li><li>Сохранены прежние управление, баланс и игровой прогресс.</li></ul>
+        </article>
+        <article class="update-card">
+          <div class="update-card-top"><span class="update-version">VERSION 2.8.9</span><time datetime="2026-12-10">10 декабря 2026</time></div>
+          <h2>Обновлённая навигация</h2>
+          <p class="update-summary">Упростили управление и сделали переходы между разделами плавнее.</p>
+          <ul><li>Кнопка поиска заменена кнопкой «Главная».</li><li>Навигационные панели плавно выезжают, а пункты меню появляются последовательно.</li><li>Добавлены лёгкие эффекты интерфейса без прежней перегруженности анимациями.</li></ul>
+        </article>
+        <article class="update-card">
+          <div class="update-card-top"><span class="update-version">VERSION 2.8.0</span><time datetime="2026-12-10">10 декабря 2026</time></div>
+          <h2>Локальная база данных</h2>
+          <p class="update-summary">Игровые конфигурации разложены по отдельным файлам.</p>
+          <ul><li>Добавлены отдельные записи предметов и улучшений.</li><li>Подготовлены конфигурации всех 100 уровней.</li><li>Ежедневные задания вынесены в отдельные данные.</li><li>Сохранён запуск напрямую через index.html без сервера.</li></ul>
+        </article>
+        <article class="update-card">
+          <div class="update-card-top"><span class="update-version">VERSION 2.7.0</span><time datetime="2026-12-10">10 декабря 2026</time></div>
+          <h2>Исправления наград и улучшений</h2>
+          <p class="update-summary">Обновлены связи обработчиков покупок, прокачки и получения наград.</p>
+          <ul><li>Добавлены недостающие callback-контракты.</li><li>После получения награды обновляются баланс и данные интерфейса.</li></ul>
+        </article>
+        <article class="update-card">
+          <div class="update-card-top"><span class="update-version">VERSION 2.6.0</span><time datetime="2026-12-10">10 декабря 2026</time></div>
+          <h2>Полное сезонное оформление</h2>
+          <p class="update-summary">Четыре самостоятельных визуальных темы для всего интерфейса.</p>
+          <ul><li>Зимнее, весеннее, летнее и осеннее оформление.</li><li>Сезонные стили затрагивают карточки, панели, кнопки и акценты, а не только фон.</li><li>Сохранено автоматическое переключение по календарю.</li></ul>
+        </article>
+        <article class="update-card">
+          <div class="update-card-top"><span class="update-version">VERSION 2.5.0</span><time datetime="2026-12-10">10 декабря 2026</time></div>
+          <h2>Расширение архитектуры</h2>
+          <p class="update-summary">Добавлен структурированный слой исходных модулей и визуальная полировка.</p>
+          <ul><li>Разделены вспомогательные функции экономики, прогрессии и интерфейса.</li><li>Добавлены отдельные стили компонентов и сезонные ресурсы.</li><li>Существующий игровой runtime и формат сохранений сохранены.</li></ul>
+        </article>
+      </section>
+      <div class="updates-footer"><span class="updates-live-dot"></span> Новости обновляются вместе с релизами GoldCoin.</div>
+    </section>
+
     <section class="page" id="page-profile" aria-label="Профиль">
       <div class="page-heading"><div class="eyebrow">ТВОЙ АККАУНТ</div><h1>Профиль игрока</h1><p>Весь прогресс хранится локально в твоём браузере.</p></div>
-      <div class="profile-grid"><section class="profile-card"><div class="profile-avatar-wrap"><div class="profile-avatar" id="profileAvatar">T</div><div><b id="profileNickname">Игрок</b><span id="profileLeague">Bronze League · Уровень 1</span></div></div><label class="field-label" for="nicknameInput">ИМЯ ИГРОКА</label><input id="nicknameInput" class="text-input" maxlength="20" placeholder="Твой никнейм"><button class="primary-button full-button" id="saveNickname" type="button">Сохранить имя</button></section>
-      <section class="profile-card"><div class="side-card-head"><div><div class="eyebrow">ТВОЯ СТАТИСТИКА</div><h2>Результаты</h2></div><span class="profile-stat-icon"><img class="ui-icon" src="icons/trend.svg" alt="" aria-hidden="true"></span></div><div class="profile-stats"><div><small>Всего монет заработано</small><b id="profileEarned">0</b></div><div><small>Тапов выполнено</small><b id="profileTaps">0</b></div><div><small>Уровень игрока</small><b id="profileLevel">1</b></div><div><small>Куплено улучшений</small><b id="profileUpgrades">0</b></div></div><div class="profile-settings"><label class="toggle-row"><span>Звуки интерфейса</span><input id="soundToggle" type="checkbox"></label><label class="toggle-row"><span>Виброотклик</span><input id="vibeToggle" type="checkbox" checked></label></div><div class="profile-actions"><button class="secondary-button" id="exportSave" type="button"><img class="ui-icon" src="icons/download.svg" alt="" aria-hidden="true"> Экспорт сохранения</button><button class="secondary-button" id="importSave" type="button">Импорт сохранения</button><input id="importFile" type="file" accept="application/json" hidden></div><a class="privacy-profile-link" href="privacy.html" target="_blank" rel="noopener noreferrer"><img class="ui-icon" src="icons/shield.svg" alt="" aria-hidden="true"><span>Политика конфиденциальности</span><span aria-hidden="true">↗</span></a></section></div>
+      <div class="profile-grid"><section class="profile-card"><div class="profile-avatar-wrap"><div class="profile-avatar" id="profileAvatar">T</div><div class="profile-identity"><b id="profileNickname">Игрок</b><span id="profileLeague">Bronze League · Уровень 1</span><div class="avatar-actions"><button class="avatar-action" id="chooseAvatar" type="button"><img class="ui-icon" src="icons/image.svg" alt="" aria-hidden="true"> Изменить фото</button><button class="avatar-action muted" id="removeAvatar" type="button">Убрать</button></div></div></div><input id="avatarFile" type="file" accept="image/*" hidden><label class="field-label" for="nicknameInput">ИМЯ ИГРОКА</label><input id="nicknameInput" class="text-input" maxlength="20" placeholder="Твой никнейм"><button class="primary-button full-button" id="saveNickname" type="button">Сохранить имя</button></section>
+      <section class="profile-card"><div class="side-card-head"><div><div class="eyebrow">ТВОЯ СТАТИСТИКА</div><h2>Результаты</h2></div><span class="profile-stat-icon"><img class="ui-icon" src="icons/trend.svg" alt="" aria-hidden="true"></span></div><div class="profile-stats"><div><small>Всего монет заработано</small><b id="profileEarned">0</b></div><div><small>Тапов выполнено</small><b id="profileTaps">0</b></div><div><small>Уровень игрока</small><b id="profileLevel">1</b></div><div><small>Куплено улучшений</small><b id="profileUpgrades">0</b></div></div><div class="profile-settings"><label class="toggle-row"><span>Кнопка «⋯» открывает</span><select id="quickButtonAction" class="text-input quick-action-select"><option value="upgrades">Быстрые улучшения</option><option value="tab:home">Главная / Exchange</option><option value="tab:mine">Улучшения / Mine</option><option value="tab:news">Новости / News</option><option value="tab:friends">Друзья / Friends</option><option value="tab:earn">Задания / Earn</option><option value="tab:profile">Профиль</option><option value="sections">Окно со всеми разделами</option><option value="search">Поиск по разделам</option></select></label><label class="toggle-row"><span>Звуки интерфейса</span><input id="soundToggle" type="checkbox"></label><label class="toggle-row"><span>Виброотклик</span><input id="vibeToggle" type="checkbox" checked></label></div><div class="profile-actions"><button class="secondary-button" id="exportSave" type="button"><img class="ui-icon" src="icons/download.svg" alt="" aria-hidden="true"> Экспорт сохранения</button><button class="secondary-button" id="importSave" type="button">Импорт сохранения</button><input id="importFile" type="file" accept="application/json" hidden></div><a class="privacy-profile-link" href="privacy.html" target="_blank" rel="noopener noreferrer"><img class="ui-icon" src="icons/shield.svg" alt="" aria-hidden="true"><span>Политика конфиденциальности</span><span aria-hidden="true">↗</span></a></section></div>
     </section>
   </main>
 </div>
 
-<nav class="bottom-nav" aria-label="Основные разделы">
- <button class="nav-item active" type="button" data-tab="home" aria-current="page"><img class="ui-icon" src="icons/home.svg" alt="" aria-hidden="true"><span>Exchange</span></button>
- <button class="nav-item" type="button" data-tab="mine"><img class="ui-icon" src="icons/mine.svg" alt="" aria-hidden="true"><span>Mine</span></button>
- <button class="nav-item" type="button" data-tab="friends"><img class="ui-icon" src="icons/friends.svg" alt="" aria-hidden="true"><span>Friends</span></button>
- <button class="nav-item" type="button" data-tab="earn"><img class="ui-icon" src="icons/gift.svg" alt="" aria-hidden="true"><span>Earn</span><i class="nav-dot" id="earnDot"></i></button>
- <button class="nav-item" type="button" data-tab="profile"><img class="ui-icon" src="icons/user.svg" alt="" aria-hidden="true"><span>Profile</span></button>
+<div class="quick-access-backdrop" id="quickAccessBackdrop" aria-hidden="true"></div>
+<aside class="quick-access-panel" id="quickAccessPanel" aria-label="Быстрый доступ" aria-hidden="true">
+  <div class="quick-access-head"><div><span class="eyebrow">GOLDCOIN QUICK ACCESS</span><h2 id="quickAccessTitle">Быстрые улучшения</h2></div><button class="quick-access-close" id="quickAccessClose" type="button" aria-label="Закрыть">×</button></div>
+  <div class="quick-access-content" id="quickAccessContent"></div>
+</aside>
+<nav class="bottom-nav" aria-label="Основная навигация">
+  <div class="bottom-nav-menu" id="bottomNavMenu">
+    <button class="nav-menu-item active" type="button" data-tab="home"><img src="icons/home.svg" alt=""><span>Exchange</span></button>
+    <button class="nav-menu-item" type="button" data-tab="mine"><img src="icons/mine.svg" alt=""><span>Mine</span></button>
+    <button class="nav-menu-item" type="button" data-tab="news"><img src="icons/news.svg" alt=""><span>News</span></button>
+    <button class="nav-menu-item" type="button" data-tab="friends"><img src="icons/friends.svg" alt=""><span>Friends</span></button>
+    <button class="nav-menu-item" type="button" data-tab="earn"><img src="icons/gift.svg" alt=""><span>Earn</span><i class="nav-dot" id="earnDot"></i></button>
+    <button class="nav-menu-item" type="button" data-tab="profile"><img src="icons/user.svg" alt=""><span>Profile</span></button>
+  </div>
+  <div class="bottom-nav-search" id="bottomNavSearch">
+    <form id="bottomNavSearchForm"><input id="bottomNavSearchInput" type="search" placeholder="Поиск по разделам…" aria-label="Поиск по разделам"><button type="submit" aria-label="Найти">Найти</button></form>
+  </div>
+  <div class="bottom-nav-bar">
+    <button class="nav-round-button nav-grid-button" type="button" data-nav-menu aria-label="Открыть разделы" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    <div class="bottom-nav-title" id="bottomNavTitle">Exchange</div>
+    <div class="nav-actions-pill">
+      <button class="nav-action-button nav-home-button" type="button" data-nav-home aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg></button>
+      <button class="nav-action-button" type="button" data-nav-menu aria-label="Дополнительные разделы" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+    </div>
+  </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script defer src="./js/bundle.js?v=goldcoin-modular-2.0.1"></script>
+<script defer src="./src/database/database.js?v=2.8.0"></script>
+<script defer src="./src/ui/components/registry.js?v=2.4.0"></script>
+<script defer src="./js/season-manager.js?v=2.4.0"></script>
+<script defer src="./js/audio-manager.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/Header/Header.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/AvatarButton/AvatarButton.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/TapButton/TapButton.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/TapTarget/TapTarget.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/BoostButton/BoostButton.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/FriendsButton/FriendsButton.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/BottomNavigation/BottomNavigation.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/NavigationItem/NavigationItem.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/StatCard/StatCard.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/BalancePanel/BalancePanel.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/LevelPanel/LevelPanel.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/UpgradeCard/UpgradeCard.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/DailyRewardCard/DailyRewardCard.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/ProfileCard/ProfileCard.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/Toast/Toast.js?v=2.4.0"></script>
+<script defer src="./src/ui/components/NewsPanel/NewsPanel.js?v=2.4.0"></script>
+<script defer src="./js/bundle.js?v=3.0.0"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), { once: true });
