@@ -1,0 +1,7 @@
+/* Visible cascading entrances, restarted on every tab change. */
+@keyframes gcCardEnter{0%{opacity:0;transform:translate3d(0,28px,0) scale(.975)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.page.gc-enter .stat-card,.page.gc-enter .balance-panel,.page.gc-enter .level-panel,.page.gc-enter .tap-card,.page.gc-enter .side-card,.page.gc-enter .energy-panel,.page.gc-enter .daily-claim-card,.page.gc-enter .upgrade-card,.page.gc-enter .news-card,.page.gc-enter .profile-card,.page.gc-enter .quest-card{animation:gcCardEnter .68s cubic-bezier(.16,1,.3,1) both}
+.page.gc-enter .stat-card:nth-child(1){animation-delay:.08s}.page.gc-enter .stat-card:nth-child(2){animation-delay:.16s}.page.gc-enter .stat-card:nth-child(3){animation-delay:.24s}
+.page.gc-enter .balance-panel{animation-delay:.14s}.page.gc-enter .level-panel{animation-delay:.22s}.page.gc-enter .tap-card{animation-delay:.30s}
+.page.gc-enter .home-side .side-card:nth-of-type(1){animation-delay:.18s}.page.gc-enter .home-side .side-card:nth-of-type(2){animation-delay:.27s}.page.gc-enter .home-side .side-card:nth-of-type(3){animation-delay:.36s}
+@media(prefers-reduced-motion:reduce){.page.gc-enter .stat-card,.page.gc-enter .balance-panel,.page.gc-enter .level-panel,.page.gc-enter .tap-card,.page.gc-enter .side-card,.page.gc-enter .energy-panel,.page.gc-enter .daily-claim-card,.page.gc-enter .upgrade-card,.page.gc-enter .news-card,.page.gc-enter .profile-card,.page.gc-enter .quest-card{animation:none!important}}

@@ -1,0 +1,5 @@
+/* Reward, toast and tap feedback. */
+.toast{transition:opacity .24s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.toast.show{animation:gcToastIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gcToastIn{from{opacity:0;transform:translate(-50%,14px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.tap-burst.pop{animation:coinBurst .68s cubic-bezier(.15,.75,.25,1) forwards}

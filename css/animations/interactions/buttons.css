@@ -1,0 +1,4 @@
+/* Micro-interactions for buttons and interactive cards. */
+button,.buy-button,.side-action{transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s ease,box-shadow .2s ease,background-color .2s ease}
+@media(hover:hover){button:hover,.buy-button:hover,.side-action:hover{filter:brightness(1.08)}.stat-card:hover,.upgrade-card:hover,.side-card:hover{transform:translateY(-2px);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}}
+button:active,.buy-button:active,.side-action:active{transform:scale(.975)}

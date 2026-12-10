@@ -1,0 +1,15 @@
+/* GoldCoin 2.8.2 — release notes feed */
+.updates-feed{display:grid;gap:13px;margin:20px 0 16px}
+.update-card{position:relative;min-width:0;padding:clamp(17px,3vw,23px);border:1px solid var(--line,rgba(190,205,225,.13));border-radius:18px;background:linear-gradient(145deg,rgba(28,37,50,.92),rgba(17,24,34,.92));}
+.update-card-latest{border-color:rgba(115,169,226,.32);background:linear-gradient(145deg,rgba(34,54,75,.94),rgba(18,27,39,.94))}
+.update-card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.update-version{color:#a9cbed;font-size:9px;font-weight:900;letter-spacing:.14em}
+.update-card time{color:#8291a4;font-size:10px}
+.update-latest{margin-left:auto;padding:5px 8px;border-radius:7px;background:rgba(94,158,220,.16);color:#b8d9f8;font-size:8px;font-weight:900;letter-spacing:.1em}
+.update-card h2{margin:0 0 7px;font-size:clamp(18px,3vw,23px);letter-spacing:-.035em}
+.update-summary{margin:0 0 13px;color:#aeb9c8;font-size:12px;line-height:1.65}
+.update-card ul{display:grid;gap:7px;margin:0;padding-left:18px;color:#c4cedb;font-size:11px;line-height:1.65}
+.update-card li::marker{color:#82b9e9}
+.updates-footer{display:flex;align-items:center;gap:9px;margin:20px 0 8px;color:#8493a7;font-size:10px}
+.updates-live-dot{width:7px;height:7px;border-radius:50%;background:#76bd91;box-shadow:0 0 0 4px rgba(118,189,145,.10)}
+@media(max-width:560px){.update-card{border-radius:15px}.update-card-top{gap:8px}.update-card ul{font-size:10px}}

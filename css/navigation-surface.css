@@ -1,0 +1,9 @@
+/* GoldCoin 2.8.4 — softened see-through surface: more privacy for text beneath, no blur. */
+.bottom-nav{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bottom-nav-bar{background:rgba(17,27,41,.72)!important;border:1px solid rgba(190,207,231,.10)!important;outline:0!important;box-shadow:0 10px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav-round-button,.nav-actions-pill{background:rgba(31,47,67,.78)!important;border:1px solid rgba(190,207,231,.09)!important;outline:0!important;box-shadow:0 5px 15px rgba(0,0,0,.14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bottom-nav-title{text-shadow:0 2px 8px rgba(0,0,0,.68)!important}
+.bottom-nav-menu,.bottom-nav-search{background:rgba(17,27,41,.91)!important;border:1px solid rgba(190,207,231,.12)!important;box-shadow:0 14px 36px rgba(0,0,0,.30)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bottom-nav-search input{background:rgba(8,14,22,.72)!important}
+.nav-action-button,.nav-round-button{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s ease,color .22s ease}
+.nav-action-button:active,.nav-round-button:active{transform:scale(.92)!important}

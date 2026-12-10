@@ -1,0 +1,7 @@
+/* Calendar-driven seasonal palettes. Keeps GoldCoin's graphite base. */
+:root{--season-accent:#d7bd83;--season-glow:rgba(215,189,131,.12);--season-line:rgba(215,189,131,.18)}
+:root[data-season="winter"]{--season-accent:#b8d8ef;--season-glow:rgba(134,190,230,.14);--season-line:rgba(172,211,239,.2)}
+:root[data-season="spring"]{--season-accent:#a8d6b3;--season-glow:rgba(133,198,151,.12);--season-line:rgba(163,218,174,.18)}
+:root[data-season="summer"]{--season-accent:#e6c27d;--season-glow:rgba(225,176,88,.12);--season-line:rgba(231,193,119,.2)}
+:root[data-season="autumn"]{--season-accent:#d69b72;--season-glow:rgba(194,117,73,.13);--season-line:rgba(220,153,108,.2)}
+.eyebrow{color:var(--season-accent)}.balance-panel,.tap-card,.level-panel{border-color:var(--season-line)}.tap-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,var(--season-glow),transparent 58%)}.league-chip{border-color:var(--season-line)}

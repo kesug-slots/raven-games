@@ -1,0 +1,2 @@
+/* Component style entrypoint; canonical scoped styles live beside the component source. */
+@import url("../../../src/ui/components/BoostButton/BoostButton.css");

@@ -1,0 +1,11 @@
+/* GoldCoin 2.8.7 — keyboard binding manager */
+.keybind-manager{grid-column:1/-1;margin-top:18px;padding:22px!important}
+.keybind-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.keybind-head h2{margin:5px 0 4px;font-size:20px}.keybind-head p{margin:0;color:var(--muted,#8993a3);font-size:13px}
+.keybind-reset,.keybind-row button{border:1px solid rgba(255,255,255,.1);background:#252d39;color:#f4f6fa;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.keybind-list{display:grid;gap:8px}.keybind-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.025)}
+.keybind-name{font-size:13px;color:var(--text,#eef1f5);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keybind-row kbd{min-width:76px;text-align:center;padding:6px 9px;border-radius:8px;background:#111821;border:1px solid #394454;color:#f4c96b;font:600 12px ui-monospace,monospace}
+.keybind-row button{font-size:12px;white-space:nowrap}.keybind-row button.listening{background:#9b6b19;border-color:#d7a443}
+.keybind-hint{margin-top:12px;color:var(--muted,#8993a3);font-size:12px;line-height:1.5}
+@media(max-width:600px){.keybind-manager{padding:16px!important}.keybind-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.keybind-row button{grid-column:1/-1;width:100%}.keybind-head{align-items:center}}
