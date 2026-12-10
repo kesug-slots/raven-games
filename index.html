@@ -125,6 +125,7 @@
     .all-projects:hover { color:white; border-color:var(--line-hot); }
     .project-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; }
     .project-card {
+      color:inherit; text-decoration:none;
       position:relative; display:flex; min-width:0; min-height:132px; flex-direction:column; justify-content:flex-end; overflow:hidden;
       padding:0 10px 9px; border:1px solid rgba(255,255,255,.13); border-radius:16px; text-align:left;
       background:#121318; cursor:pointer; transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
@@ -143,6 +144,9 @@
     .card-arrow { position:absolute; z-index:3; right:8px; bottom:9px; width:27px; height:27px; display:grid; place-items:center; border-radius:50%; color:#dddde2; border:1px solid rgba(255,255,255,.15); background:rgba(10,11,14,.62); font-size:16px; transition:.2s ease; }
     .project-card:hover .card-arrow { background:var(--orange); color:#180e05; border-color:var(--orange); transform:translateX(2px); }
     .art-kesug { background:radial-gradient(ellipse at 50% 40%,#53133b 0%,#201023 44%,#101016 100%); }
+    .art-goldcoin { background:radial-gradient(ellipse at 50% 48%,#75400c 0%,#30200d 44%,#111116 100%); }
+    .art-goldcoin svg { filter:drop-shadow(0 0 12px rgba(255,166,35,.48)); }
+    .goldcoin-card { border-color:rgba(255,163,49,.35); box-shadow:inset 0 0 22px rgba(255,142,18,.055); }
     .neon-seven { position:absolute; top:0; left:50%; transform:translateX(-50%) rotate(-7deg); font-family:Georgia,serif; font-size:92px; line-height:1; font-style:italic; font-weight:900; color:#ff4fa6; text-shadow:0 0 4px #fff,0 0 11px #ff3699,0 0 25px #ff007b,0 0 42px #f0c; }
     .gem { position:absolute; color:#47d7ff; font-size:29px; text-shadow:0 0 12px #00aaff,0 0 22px #00aaff; top:25px; }
     .gem.left { left:12%; color:#ff4ec0; text-shadow:0 0 12px #ff2d9d; }
@@ -356,7 +360,8 @@
           <p class="hero-lead">Игры. Технологии. Бесконечные возможности.</p>
           <p class="hero-desc">Мы создаём игровые миры, развиваем собственные проекты и экспериментируем с технологиями. Наша цель — превращать идеи в продукты, в которые хочется возвращаться.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects"><svg class="icon"><use href="#i-game"/></svg>Наши игры <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="https://kesug-slots.github.io/raven-games/kesug%20slots.html" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-game"/></svg>Играть в GoldCoin <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-glass" href="#projects"><svg class="icon"><use href="#i-game"/></svg>Все проекты <svg class="icon"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-glass" href="#studio"><svg class="icon"><use href="#i-briefcase"/></svg>О компании <svg class="icon"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
@@ -369,11 +374,16 @@
             <button class="all-projects" id="allProjects">Все игры <svg class="icon" style="width:12px;height:12px;vertical-align:-3px"><use href="#i-arrow"/></svg></button>
           </div>
           <div class="project-grid" id="projectGrid">
-            <button class="project-card" data-project="kesug" data-search="kesug slots казино слоты">
+            <a class="project-card goldcoin-card" href="https://kesug-slots.github.io/raven-games/kesug%20slots.html" target="_blank" rel="noopener noreferrer" data-project="goldcoin" data-search="goldcoin gold coin idle tap кликер игра релиз" aria-label="Играть в GoldCoin">
+              <div class="project-art art-goldcoin"><svg viewBox="0 0 240 130" aria-hidden="true"><defs><radialGradient id="coinGlow"><stop stop-color="#FFF1A8"/><stop offset=".58" stop-color="#FFB52D"/><stop offset="1" stop-color="#A94B08"/></radialGradient><linearGradient id="coinEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0A0"/><stop offset=".45" stop-color="#F69A16"/><stop offset="1" stop-color="#713009"/></linearGradient></defs><circle cx="120" cy="66" r="47" fill="#FF9A12" opacity=".17"/><circle cx="120" cy="63" r="39" fill="url(#coinEdge)" stroke="#FFE6A0" stroke-width="2"/><circle cx="120" cy="63" r="31" fill="url(#coinGlow)" stroke="#9B4A09" stroke-width="2"/><circle cx="120" cy="63" r="25" fill="none" stroke="#FFF0B2" stroke-width="1.5" opacity=".8"/><path d="M133 45h-18c-8 0-13 5-13 12s5 11 13 11h10c4 0 6 2 6 5s-2 5-6 5h-21m16-40v-7m0 54v-7" fill="none" stroke="#7B3908" stroke-width="5" stroke-linecap="round"/><path d="m52 35 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1zM187 22l3 7 8 1-6 5 2 8-7-5-7 5 2-8-6-5 8-1z" fill="#FFD36A" opacity=".9"/></svg></div>
+              <span class="status orange">НОВЫЙ РЕЛИЗ</span>
+              <h3>GoldCoin</h3><span class="card-caption">Idle Tap Game · Уже доступна</span><span class="card-arrow">›</span>
+            </a>
+            <a class="project-card" href="https://kesug-slots.github.io/raven-games/kesug%20slots.html" data-project="kesug" data-search="teaverse tea tap аркада тапалка приложение pwa" aria-label="Открыть TEAVERSE">
               <div class="project-art art-kesug"><span class="gem left">◇</span><span class="neon-seven">7</span><span class="gem right">◇</span></div>
-              <span class="status gray">Закрыт на обновление</span>
-              <h3>Kesug Slots</h3><span class="card-caption">Слот-проект студии</span><span class="card-arrow">›</span>
-            </button>
+              <span class="status orange">ЗИМНЕЕ ОБНОВЛЕНИЕ</span>
+              <h3>TEAVERSE</h3><span class="card-caption">Tea Clicker · Зимний сезон</span><span class="card-arrow">›</span>
+            </a>
             <button class="project-card" data-project="whale" data-search="whale markets биржа рынок инвестиции симулятор">
               <div class="project-art art-market"><svg viewBox="0 0 240 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="chartline" x1="0" x2="1"><stop stop-color="#27C6FF"/><stop offset="1" stop-color="#77F3FF"/></linearGradient></defs><g stroke="#58C9F7" opacity=".17"><path d="M0 26H240M0 58H240M0 90H240M45 0V130M90 0V130M135 0V130M180 0V130"/></g><path d="M0 112 26 96 48 102 73 70 95 83 120 46 145 61 170 22 194 43 218 9 240 17V130H0Z" fill="#16A9FF" opacity=".17"/><path d="M0 112 26 96 48 102 73 70 95 83 120 46 145 61 170 22 194 43 218 9 240 17" fill="none" stroke="url(#chartline)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#76E9FF"><circle cx="73" cy="70" r="3"/><circle cx="120" cy="46" r="3"/><circle cx="170" cy="22" r="3"/><circle cx="218" cy="9" r="3"/></g></svg></div>
               <span class="status blue">В разработке</span>
@@ -399,7 +409,7 @@
         </div>
         <aside class="stats-side" aria-label="О студии">
           <div class="stats-panel">
-            <div class="stat"><span class="stat-icon"><svg><use href="#i-game"/></svg></span><span><strong>5+</strong><small>Проектов</small></span></div>
+            <div class="stat"><span class="stat-icon"><svg><use href="#i-game"/></svg></span><span><strong>6+</strong><small>Проектов</small></span></div>
             <div class="stat"><span class="stat-icon"><svg><use href="#i-users"/></svg></span><span><strong>3</strong><small>Игровых направления в работе и планах</small></span></div>
             <div class="stat"><span class="stat-icon"><svg><use href="#i-rocket"/></svg></span><span><strong>2026</strong><small>Новый этап студии</small></span></div>
           </div>
@@ -443,7 +453,8 @@
         </div>
         <article class="info-panel" id="news" style="min-height:0;margin-top:14px;padding:18px 22px">
           <h2 class="section-label" style="margin-bottom:8px">Новости и обновления</h2>
-          <div class="news-line"><span class="news-dot"></span><span><strong style="color:#e8e7eb">RAVEN Games</strong> — официальный сайт студии и её проектное портфолио. Новые анонсы появятся в этом разделе.</span></div>
+          <div class="news-line"><span class="news-dot"></span><span><strong style="color:#e8e7eb">GoldCoin — официальный релиз</strong> Игра уже вышла! Запускай GoldCoin, собирай монеты, развивай прогресс и открывай новые возможности. <a href="https://kesug-slots.github.io/raven-games/kesug%20slots.html" target="_blank" rel="noopener noreferrer" style="color:#ff9a36;font-weight:800">Играть сейчас →</a></span></div>
+          <div class="news-line"><span class="news-dot"></span><span><strong style="color:#e8e7eb">TEAVERSE — зимнее обновление</strong> Чайная аркада продолжает развиваться: зимнее оформление, коллекция чаёв и обновлённый игровой процесс. Заходи, собирай чайные очки и развивай свою коллекцию.</span></div>
         </article>
 <div class="contact-panel" id="contacts">
           <div class="contact-copy">
@@ -489,7 +500,8 @@
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const projects = {
-        kesug: { title: 'Kesug Slots', status: 'Закрыт на обновление', text: 'Kesug Slots — слот-проект, который прошёл путь от раннего HTML-прототипа до Remastered-версии. Сейчас проект полностью закрыт для игроков на время подготовки обновления. Он не представлен как доступная или работающая игра.' },
+        goldcoin: { title: 'GoldCoin', status: 'Релиз — доступна', text: 'GoldCoin — idle tap game от RAVEN Games. Игра уже вышла: собирай виртуальные монеты, развивай свой прогресс и возвращайся за новыми улучшениями. Запусти игру: <a href="https://kesug-slots.github.io/raven-games/kesug%20slots.html" target="_blank" rel="noopener noreferrer" style="color:#ff9a36;font-weight:800">Открыть GoldCoin →</a>' },
+        kesug: { title: 'TEAVERSE', status: 'Доступно зимнее обновление', text: 'TEAVERSE — чайная аркада RAVEN Games. Собирай чайные очки, открывай сорта чая и улучшения, участвуй в зимнем сезоне. Запусти игру: https://kesug-slots.github.io/raven-games/kesug%20slots.html' },
         whale: { title: 'Whale Markets', status: 'В разработке', text: 'Симулятор виртуальной биржи и рыночной экономики. Проект задуман как самостоятельная игра о движении рынка, торговых решениях и изменении стоимости активов. Разработка продолжается; публичный релиз пока не объявлен.' },
         cases: { title: 'Case Simulator', status: 'Концепция', text: 'Игровой симулятор открытия кейсов с коллекцией предметов и визуальной системой инвентаря. Проект находится на стадии концепции: состав контента и механики ещё могут меняться.' },
         source: { title: 'RAVEN SOURCE', status: 'В разработке', text: 'Новый шутер RAVEN Games на движке Source. Это отдельное игровое направление студии. Проект ещё не вышел; детали игрового процесса, название сборки и дата релиза пока не объявлены.' },
@@ -527,14 +539,15 @@
         backdrop.classList.remove('open');
         document.body.style.overflow = '';
       }
-      $$('.project-card').forEach(card => card.addEventListener('click', () => {
+      $$('.project-card').forEach(card => card.addEventListener('click', event => {
+        if (card.dataset.project === 'kesug' || card.dataset.project === 'goldcoin') return;
         const project = projects[card.dataset.project];
         if (project) openModal({ kicker: 'RAVEN GAMES / PROJECT', ...project });
       }));
       $('#allProjects').addEventListener('click', () => {
         openModal({
           kicker: 'RAVEN GAMES / PORTFOLIO', title: 'Проекты студии', status: 'Портфолио',
-          text: 'Основные проекты RAVEN Games: Kesug Slots — закрыт на обновление; Whale Markets — в разработке; Case Simulator — концепция; RAVEN SOURCE — шутер на движке Source, в разработке; Business Empire Infinity — архив. Project Titan остаётся внутренним проектом.'
+          text: 'Основные проекты RAVEN Games: GoldCoin — выпущенная idle tap game; TEAVERSE — чайная аркада; Whale Markets — в разработке; Case Simulator — концепция; RAVEN SOURCE — шутер на движке Source, в разработке; Business Empire Infinity — архив. Project Titan остаётся внутренним проектом.'
         });
       });
       $('#modalClose').addEventListener('click', closeModal);
