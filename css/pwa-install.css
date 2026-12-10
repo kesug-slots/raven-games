@@ -1,0 +1,9 @@
+/* GoldCoin quick-access scroll containment and PWA profile action */
+.quick-access-panel{display:flex!important;flex-direction:column!important;overflow:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
+.quick-access-head{flex:0 0 auto!important}
+.quick-access-content{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:none!important}
+.quick-access-content::-webkit-scrollbar{display:none!important}
+.quick-access-panel,.quick-access-content{overscroll-behavior:contain!important}
+.gc-install-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px}
+.gc-install-button[hidden]{display:none!important}
+.gc-install-button.is-installed{opacity:.72}

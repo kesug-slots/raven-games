@@ -1,0 +1,11 @@
+GOLDCOIN 3.1.0 — PWA + QUICK ACCESS SCROLL FIX
+
+- Added a profile button to install GoldCoin as a Progressive Web App.
+- Uses the native browser install prompt where available; includes Safari/iOS guidance.
+- Detects standalone/installed mode and changes the button state.
+- Kept the existing manifest and offline Service Worker architecture.
+- Updated the Service Worker cache namespace and precache list.
+- Fixed quick-access panel scroll chaining: scrolling inside the panel no longer scrolls the game page behind it.
+- Existing local saves and game progression are unchanged.
+
+PWA installation and Service Worker require HTTPS (or localhost).

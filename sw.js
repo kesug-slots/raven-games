@@ -1,8 +1,10 @@
-const CACHE_NAME = 'goldcoin-3-0-0';
+const CACHE_NAME = 'goldcoin-3-1-0';
 const APP_SHELL = [
   './index.html',
   './privacy.html',
   './manifest.webmanifest',
+  './js/pwa-install.js',
+  './css/pwa-install.css',
   './css/animations/README.md',
   './css/animations/accessibility.css',
   './css/animations/entrance/cards.css',
