@@ -1,0 +1,6 @@
+GoldCoin 2.9.0
+
+- Increased the central tap target and hamster artwork.
+- Adjusted the tap area for desktop, tablet, and mobile screens.
+- Updated the in-game News feed with the 2.8.9 and 2.9.0 release notes.
+- Preserved local save data and the existing tap handlers.

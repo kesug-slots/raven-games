@@ -31,6 +31,19 @@ export function normaliseData(raw) {
   next.lastTick = safeNumber(next.lastTick, Date.now());
   next.dayStats = raw.dayStats && typeof raw.dayStats === 'object' ? raw.dayStats : clone(DEFAULT_DATA.dayStats);
   next.boost = { ...DEFAULT_DATA.boost, ...(raw.boost || {}) };
+  const empire = raw.empire && typeof raw.empire === 'object' ? raw.empire : {};
+  next.empire = { ...clone(DEFAULT_DATA.empire), ...empire };
+  next.empire.buildings = { ...DEFAULT_DATA.empire.buildings, ...(empire.buildings || {}) };
+  for (const key of Object.keys(DEFAULT_DATA.empire.buildings)) next.empire.buildings[key] = Math.max(0, Math.floor(safeNumber(next.empire.buildings[key])));
+  next.empire.helper = Math.max(0, Math.floor(safeNumber(next.empire.helper)));
+  next.empire.lab = Math.max(0, Math.floor(safeNumber(next.empire.lab)));
+  next.empire.ore = safeNumber(next.empire.ore);
+  next.empire.vault = { ...DEFAULT_DATA.empire.vault, ...(empire.vault || {}) };
+  next.empire.vault.balance = safeNumber(next.empire.vault.balance);
+  next.empire.expedition = { ...DEFAULT_DATA.empire.expedition, ...(empire.expedition || {}) };
+  next.empire.mini = { ...DEFAULT_DATA.empire.mini, ...(empire.mini || {}) };
+  next.empire.achievements = Array.isArray(empire.achievements) ? empire.achievements : [];
+  next.empire.marketRate = Math.max(1, safeNumber(next.empire.marketRate, 12));
   next.history = Array.isArray(raw.history) ? raw.history.slice(0, 40) : [];
   return next;
 }

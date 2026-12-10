@@ -1,4 +1,4 @@
-/* GoldCoin 2.0.1: classic-script bundle for direct file:// launch. */
+/* GoldCoin 2.4.0: modular classic-script bundle for direct file:// launch. */
 (function () {
 'use strict';
 
@@ -77,7 +77,7 @@ function byId(id) {
 // ---- config.js ----
 
 const STORAGE_KEY = 'kesug_tap_local_v1';
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.4.0';
 
 const DEFAULT_DATA = {
   profile: { nickname: 'Игрок', avatar: '', createdAt: Date.now() },
@@ -96,61 +96,25 @@ const DEFAULT_DATA = {
   lastLoginClaim: '',
   stats: { totalSeconds: 0, sessions: 0 },
   history: [],
-  settings: { sound: false, vibe: true }
+  schemaVersion: 2,
+  settings: { sound: false, vibe: true },
+  empire: { buildings: { mine: 0, factory: 0, bank: 0 }, helper: 0, lab: 0, prestige: 0, coinSkin: 'classic', ore: 0, vault: { balance: 0, lastAt: Date.now() }, chestDay: '', expedition: { sentAt: 0, completed: false }, marketDay: '', marketRate: 12, mini: { until: 0, taps: 0, best: 0, attemptsDay: '' }, achievements: [] }
 };
 
-const UPGRADE_DEFS = [
-  {
-    id: 'tapPower',
-    name: 'Сила нажатия',
-    desc: 'Каждое нажатие приносит больше монет.',
-    icon: 'bolt',
-    base: 35,
-    growth: 1.19,
-    accent: 'blue',
-    effect: (level) => `+${formatNumber(2 * level)} монет за тап`
-  },
-  {
-    id: 'autoMiner',
-    name: 'Автоматический майнинг',
-    desc: 'Генератор добывает монеты, пока ты занимаешься своими делами.',
-    icon: 'trend',
-    base: 90,
-    growth: 1.205,
-    accent: 'purple',
-    effect: (level) => `+${formatNumber(level * 0.45)} монет в секунду`
-  },
-  {
-    id: 'coinMult',
-    name: 'Множитель дохода',
-    desc: 'Увеличивает доход от нажатий и автоматического майнинга.',
-    icon: 'coins',
-    base: 260,
-    growth: 1.235,
-    accent: 'gold',
-    effect: (level) => `+${(level * 3).toFixed(0)}% к доходу`
-  },
-  {
-    id: 'energyCapacity',
-    name: 'Энергобанк',
-    desc: 'Увеличивает запас энергии для длинных игровых сессий.',
-    icon: 'battery',
-    base: 130,
-    growth: 1.19,
-    accent: 'green',
-    effect: (level) => `+${formatNumber(level * 180)} к максимуму энергии`
-  },
-  {
-    id: 'energyRegen',
-    name: 'Быстрая зарядка',
-    desc: 'Энергия восстанавливается заметно быстрее.',
-    icon: 'star',
-    base: 180,
-    growth: 1.215,
-    accent: 'pink',
-    effect: (level) => `+${(level * 0.35).toFixed(2)} энергии в секунду`
+const UPGRADE_DEFS = (window.GoldCoinDatabase && window.GoldCoinDatabase.items || []).map((item) => ({
+  id: item.id, name: item.name, desc: item.description, icon: item.icon,
+  base: item.baseCost, growth: item.growth, accent: item.accent,
+  effect: (level) => {
+    switch (item.effectType) {
+      case 'tap_bonus': return `+${formatNumber(item.effectPerLevel * level)} монет за тап`;
+      case 'coins_per_second': return `+${formatNumber(item.effectPerLevel * level)} монет в секунду`;
+      case 'income_percent': return `+${(item.effectPerLevel * level).toFixed(0)}% к доходу`;
+      case 'energy_capacity': return `+${formatNumber(item.effectPerLevel * level)} к максимуму энергии`;
+      case 'energy_regen': return `+${(item.effectPerLevel * level).toFixed(2)} энергии в секунду`;
+      default: return '';
+    }
   }
-];
+}));
 
 const OLD_UPGRADE_MAP = {
   tapPower: ['hotWater', 'leafPress', 'sugarCrystal'],
@@ -161,6 +125,39 @@ const OLD_UPGRADE_MAP = {
 };
 
 const ICON = (name) => `<img class="ui-icon" src="./icons/${name}.svg" alt="" aria-hidden="true">`;
+
+function paintAvatar(element, avatar, fallback) {
+  if (!element) return;
+  element.replaceChildren();
+  if (typeof avatar === 'string' && avatar.length <= 220000 && /^data:image\/(?:webp|png|jpeg);base64,/i.test(avatar)) {
+    const image = document.createElement('img');
+    image.src = avatar; image.alt = 'Аватар игрока'; image.draggable = false;
+    element.appendChild(image); element.classList.add('has-avatar');
+  } else {
+    element.classList.remove('has-avatar'); element.textContent = fallback || 'И';
+  }
+}
+
+async function compressAvatar(file) {
+  if (!file || !file.type || !file.type.startsWith('image/')) throw new Error('Выбери изображение.');
+  if (file.size > 8 * 1024 * 1024) throw new Error('Файл слишком большой. Максимум 8 МБ.');
+  const sourceUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image(); image.src = sourceUrl;
+    await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+    const maxSide = 320, scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(image.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext('2d', { alpha: false });
+    if (!context) throw new Error('Не удалось обработать изображение.');
+    context.fillStyle = '#182334'; context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', .82));
+    if (!blob) throw new Error('Не удалось сжать изображение.');
+    if (blob.size > 180 * 1024) throw new Error('Изображение не удалось достаточно сжать. Попробуй другое фото.');
+    return await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(blob); });
+  } finally { URL.revokeObjectURL(sourceUrl); }
+}
+
 
 
 // ---- platform.js ----
@@ -233,7 +230,16 @@ function normaliseData(raw) {
   next.lastTick = safeNumber(next.lastTick, Date.now());
   next.dayStats = raw.dayStats && typeof raw.dayStats === 'object' ? raw.dayStats : clone(DEFAULT_DATA.dayStats);
   next.boost = { ...DEFAULT_DATA.boost, ...(raw.boost || {}) };
+  const empire = raw.empire && typeof raw.empire === 'object' ? raw.empire : {};
+  next.empire = { ...clone(DEFAULT_DATA.empire), ...empire };
+  next.empire.buildings = { ...DEFAULT_DATA.empire.buildings, ...(empire.buildings || {}) };
+  for (const key of Object.keys(DEFAULT_DATA.empire.buildings)) next.empire.buildings[key] = Math.max(0, Math.floor(safeNumber(next.empire.buildings[key])));
+  next.empire.helper = Math.max(0, Math.floor(safeNumber(next.empire.helper))); next.empire.lab = Math.max(0, Math.floor(safeNumber(next.empire.lab))); next.empire.prestige = Math.max(0,Math.floor(safeNumber(next.empire.prestige))); next.empire.coinSkin=['classic','copper','silver','gold','diamond'].includes(empire.coinSkin)?empire.coinSkin:'classic'; next.empire.ore = safeNumber(next.empire.ore);
+  next.empire.vault = { ...DEFAULT_DATA.empire.vault, ...(empire.vault || {}) }; next.empire.vault.balance = safeNumber(next.empire.vault.balance);
+  next.empire.expedition = { ...DEFAULT_DATA.empire.expedition, ...(empire.expedition || {}) }; next.empire.mini = { ...DEFAULT_DATA.empire.mini, ...(empire.mini || {}) };
+  next.empire.achievements = Array.isArray(empire.achievements) ? empire.achievements : []; next.empire.marketRate = Math.max(1, safeNumber(next.empire.marketRate, 12));
   next.history = Array.isArray(raw.history) ? raw.history.slice(0, 40) : [];
+  next.schemaVersion = 2; // v1 -> v2: additive defaults only; preserve all existing progress
   return next;
 }
 
@@ -243,12 +249,23 @@ function loadData() {
   return normaliseData(raw);
 }
 
+
+function preserveRollingBackup() {
+  try {
+    const last = Number(platformStorage.getItem(STORAGE_KEY + '_backup_time') || 0);
+    if (Date.now() - last < 60000) return;
+    const previous = platformStorage.getItem(STORAGE_KEY);
+    if (previous) { platformStorage.setItem(STORAGE_KEY + '_backup', previous); platformStorage.setItem(STORAGE_KEY + '_backup_time', String(Date.now())); }
+  } catch (_) { /* A backup must never prevent the main save. */ }
+}
+
 function saveNow() {
   if (!data) return;
   clearTimeout(saveTimer);
   setSaveTimer(0);
   data.lastTick = Date.now();
   try {
+    preserveRollingBackup();
     platformStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (error) {
     console.warn('GoldCoin could not save progress:', error);
@@ -262,6 +279,7 @@ function save() {
     if (!data) return;
     data.lastTick = Date.now();
     try {
+      preserveRollingBackup();
       platformStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (error) {
       console.warn('GoldCoin could not save progress:', error);
@@ -280,7 +298,8 @@ function replaceData(nextData) { setData(nextData); }
 
 
 function xpTotalForLevel(level) {
-  return Math.floor(100 * Math.pow(Math.max(0, level - 1), 1.58));
+  const record = window.GoldCoinDatabase && window.GoldCoinDatabase.level(level);
+  return record ? record.xpRequiredTotal : Math.floor(100 * Math.pow(Math.max(0, level - 1), 1.58));
 }
 
 function levelInfo(xp = data.xp) {
@@ -339,23 +358,20 @@ function makeDaily(day) {
   const tapTarget = Math.floor((55 + random() * 56) * Math.pow(level, 0.12));
   const earnTarget = Math.floor((Math.max(250, perTap() * tapTarget * 7) + random() * 350) * Math.pow(level, 0.15));
   const upgradeTarget = 1 + Math.floor(random() * 3);
+  const questDB = window.GoldCoinDatabase;
+  const taskFrom = (id, target, reward) => {
+    const q = questDB && questDB.quest(id);
+    if (!q) return null;
+    const plural = target === 1 ? 'улучшение' : 'улучшения';
+    return { id:q.id, type:q.type, title:q.title,
+      description:q.descriptionTemplate.replace('{target}', formatNumber(target)).replace('{plural}', plural),
+      target, reward, icon:q.icon };
+  };
   const tasks = [
-    {
-      id: 'tap', type: 'taps', title: 'Активный старт',
-      description: `Сделай ${formatNumber(tapTarget)} нажатий на хомяка.`,
-      target: tapTarget, reward: Math.floor((110 + random() * 90) * scale), icon: 'bolt'
-    },
-    {
-      id: 'earn', type: 'earned', title: 'Монетный поток',
-      description: `Заработай ${formatNumber(earnTarget)} монет за сегодня.`,
-      target: earnTarget, reward: Math.floor((160 + random() * 140) * scale), icon: 'coins'
-    },
-    {
-      id: 'upgrade', type: 'upgrades', title: 'Инвестор',
-      description: `Купи ${upgradeTarget} ${upgradeTarget === 1 ? 'улучшение' : 'улучшения'} в центре прокачки.`,
-      target: upgradeTarget, reward: Math.floor((190 + random() * 150) * scale), icon: 'trend'
-    }
-  ];
+    taskFrom('tap', tapTarget, Math.floor((110 + random() * 90) * scale)),
+    taskFrom('earn', earnTarget, Math.floor((160 + random() * 140) * scale)),
+    taskFrom('upgrade', upgradeTarget, Math.floor((190 + random() * 150) * scale))
+  ].filter(Boolean);
   return {
     date: day,
     loginReward: Math.floor((280 + random() * 260) * scale),
@@ -445,23 +461,18 @@ function haptic() {
 
 function sound() {
   if (!data.settings.sound) return;
+  if (window.GoldCoinAudio && window.GoldCoinAudio.enabled) {
+    if (window.GoldCoinAudio.play('tap')) return;
+  }
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
     let context = audioContext;
-    if (!context || context.state === 'closed') {
-      context = new AudioContextClass();
-      setAudioContext(context);
-    }
+    if (!context || context.state === 'closed') { context = new AudioContextClass(); setAudioContext(context); }
     if (context.state === 'suspended') context.resume();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = 'sine';
-    oscillator.frequency.value = 620;
-    gain.gain.value = 0.025;
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-    oscillator.start();
+    const oscillator = context.createOscillator(), gain = context.createGain();
+    oscillator.type = 'sine'; oscillator.frequency.value = 620; gain.gain.value = 0.025;
+    oscillator.connect(gain); gain.connect(context.destination); oscillator.start();
     gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.08);
     oscillator.stop(context.currentTime + 0.09);
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
@@ -709,6 +720,7 @@ function renderLeaderboard() {
     </div>`).join('');
 }
 
+let upgradeButtonCache = null;
 function updateUI() {
   const level = levelInfo();
   const totalUpgrades = Object.values(data.upgradeLevels).reduce((sum, value) => sum + value, 0);
@@ -744,7 +756,8 @@ function updateUI() {
 
   const nickname = data.profile.nickname || 'Игрок';
   byId('welcomeName').textContent = nickname;
-  byId('avatarGo').textContent = (nickname || 'T')[0].toUpperCase();
+  paintAvatar(byId('avatarGo'), data.profile.avatar, (nickname || 'T')[0].toUpperCase());
+  paintAvatar(byId('profileAvatar'), data.profile.avatar, (nickname || 'T')[0].toUpperCase());
   byId('mineBalance').textContent = formatNumber(data.points);
   byId('mineIncome').textContent = `${formatNumber(autoRate())}/с`;
   byId('totalUpgradeLevels').textContent = formatNumber(totalUpgrades);
@@ -756,7 +769,8 @@ function updateUI() {
   byId('profileUpgrades').textContent = formatNumber(totalUpgrades);
   byId('tapTarget').setAttribute('aria-label', `Нажми на хомяка и получи ${formatNumber(perTap())} монет`);
 
-  document.querySelectorAll('[data-buy]').forEach((button) => {
+  if (!upgradeButtonCache) upgradeButtonCache = Array.from(document.querySelectorAll('[data-buy]'));
+  upgradeButtonCache.forEach((button) => {
     const definition = UPGRADE_DEFS.find((item) => item.id === button.dataset.buy);
     if (definition) button.disabled = data.points < costFor(definition.id);
   });
@@ -775,7 +789,7 @@ function go(tab) {
   if (!page) return;
   setCurrentTab(tab);
   document.querySelectorAll('.page').forEach((item) => item.classList.toggle('active', item === page));
-  document.querySelectorAll('.nav-item').forEach((button) => {
+  document.querySelectorAll('.nav-item, .nav-menu-item').forEach((button) => {
     const active = button.dataset.tab === tab;
     button.classList.toggle('active', active);
     if (active) button.setAttribute('aria-current', 'page');
@@ -788,52 +802,253 @@ function go(tab) {
   if (tab === 'profile') {
     updateUI();
     byId('nicknameInput').value = data.profile.nickname || '';
+    renderKeybindManager();
   }
+  const titles = { home: 'Exchange', mine: 'Mine', news: 'News', friends: 'Friends', earn: 'Earn', profile: 'Профиль' };
+  const navTitle = byId('bottomNavTitle');
+  if (navTitle) navTitle.textContent = titles[tab] || 'GoldCoin';
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
 
-// ---- app.js ----
-
-
-
-
-
-
-
-
-
-
-const refreshAfterReward = { grantCoins, renderDaily, updateUI, toast, haptic };
-const upgradeCallbacks = { toast, haptic, sound, updateUI, renderMine, renderHomeSide, renderDaily };
 const tapCallbacks = { toast, haptic, sound, updateUI, updateDailyProgress };
 
+// Explicit callback contracts used by purchases and reward claims.
+const upgradeCallbacks = { toast, haptic, sound, updateUI, renderMine, renderHomeSide, renderDaily };
+const refreshAfterReward = { grantCoins, renderDaily, updateUI, toast, haptic };
+
+function quickActionPreference() {
+  try { return localStorage.getItem('goldcoin.quickButtonAction') || 'upgrades'; } catch (_) { return 'upgrades'; }
+}
+function setQuickActionPreference(value) {
+  const allowed = ['upgrades', 'sections', 'search', 'profile', 'tab:home', 'tab:mine', 'tab:news', 'tab:friends', 'tab:earn', 'tab:profile'];
+  const safe = allowed.includes(value) ? value : 'upgrades';
+  try { localStorage.setItem('goldcoin.quickButtonAction', safe); } catch (_) {}
+  const select = byId('quickButtonAction'); if (select) select.value = safe;
+}
+function closeQuickAccess() {
+  byId('quickAccessPanel')?.classList.remove('open');
+  byId('quickAccessBackdrop')?.classList.remove('open');
+  byId('quickAccessPanel')?.setAttribute('aria-hidden', 'true');
+  byId('quickAccessBackdrop')?.setAttribute('aria-hidden', 'true');
+}
+function openQuickAccess() {
+  const action = quickActionPreference();
+  const panel = byId('quickAccessPanel'); const content = byId('quickAccessContent');
+  const title = byId('quickAccessTitle');
+  if (!panel || !content) return;
+  if (action === 'profile' || action.startsWith('tab:')) { closeQuickAccess(); go(action === 'profile' ? 'profile' : action.slice(4)); return; }
+  if (action === 'search') { closeQuickAccess(); byId('bottomNavSearch')?.classList.add('open'); byId('bottomNavSearchInput')?.focus(); return; }
+  if (action === 'sections') {
+    title.textContent = 'Разделы игры';
+    const tabs = [['home','Exchange'],['mine','Mine'],['news','News'],['friends','Friends'],['earn','Earn'],['profile','Профиль']];
+    content.innerHTML = '<div class="quick-section-list">' + tabs.map(([id,label]) => `<button type="button" data-quick-tab="${id}"><span>›</span>${label}</button>`).join('') + '</div>';
+  } else {
+    title.textContent = 'Быстрые улучшения';
+    renderMine();
+    content.innerHTML = '<div class="upgrade-grid">' + byId('upgradeGrid').innerHTML + '</div>';
+  }
+  panel.classList.add('open'); byId('quickAccessBackdrop')?.classList.add('open');
+  panel.setAttribute('aria-hidden','false'); byId('quickAccessBackdrop')?.setAttribute('aria-hidden','false');
+}
+
+const KEYBIND_STORAGE_KEY = 'goldcoin.keybinds.v1';
+let keybindCaptureId = null;
+function readKeybinds() {
+  try { const value = JSON.parse(localStorage.getItem(KEYBIND_STORAGE_KEY) || '{}'); return value && typeof value === 'object' ? value : {}; }
+  catch (_) { return {}; }
+}
+function writeKeybinds(value) {
+  try { localStorage.setItem(KEYBIND_STORAGE_KEY, JSON.stringify(value)); } catch (_) {}
+}
+function keybindCombo(event) {
+  const parts = [];
+  if (event.ctrlKey) parts.push('Ctrl');
+  if (event.altKey) parts.push('Alt');
+  if (event.shiftKey) parts.push('Shift');
+  parts.push(event.code || event.key);
+  return parts.join('+');
+}
+function keybindLabel(combo) {
+  if (!combo) return 'Не назначена';
+  return combo.replace(/^Key/, '').replace(/^Digit/, '').replace('Space', 'Пробел').replace('ArrowUp','↑').replace('ArrowDown','↓').replace('ArrowLeft','←').replace('ArrowRight','→');
+}
+function keybindEscape(value) { return String(value).replace(/[&<>\"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char])); }
+function keybindButtonName(button) {
+  const explicit = button.getAttribute('aria-label') || button.title;
+  const text = (explicit || button.innerText || button.textContent || '').replace(/\s+/g, ' ').trim();
+  return (text || button.id || 'Кнопка').slice(0, 54);
+}
+function collectKeybindButtons() {
+  const buttons = [...document.querySelectorAll('button')].filter(button =>
+    !button.closest('[data-kb-ui]') &&
+    !button.disabled && button.type !== 'submit' && button.id !== 'quickAccessClose'
+  );
+  const seen = new Set();
+  return buttons.filter((button, index) => {
+    let id = button.id ? `id:${button.id}` : '';
+    if (!id && button.dataset.tab) id = `tab:${button.dataset.tab}`;
+    if (!id && button.dataset.buy) id = `buy:${button.dataset.buy}`;
+    if (!id && button.dataset.claimTask) id = `task:${button.dataset.claimTask}`;
+    if (!id && button.dataset.navSearch !== undefined) id = 'nav:search';
+    if (!id && button.dataset.navMenu !== undefined) id = button.classList.contains('nav-action-button') ? 'nav:quick' : 'nav:sections';
+    if (!id) id = `button:${index}:${keybindButtonName(button).toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-').slice(0,24)}`;
+    button.dataset.gcKeybindId = id;
+    if (seen.has(id)) return false;
+    seen.add(id); return true;
+  });
+}
+function renderKeybindManager() {
+  const profile = byId('page-profile');
+  if (!profile) return;
+  let host = byId('keybindManager');
+  if (!host) {
+    host = document.createElement('section'); host.className = 'keybind-manager profile-card'; host.id = 'keybindManager'; host.dataset.kbUi = 'true';
+    host.innerHTML = `<div class="keybind-head"><div><div class="eyebrow">PERSONAL CONTROLS</div><h2>Управление клавишами</h2><p>Назначай клавиши на любые кнопки игры.</p></div><button type="button" class="keybind-reset" data-kb-reset>Сбросить</button></div><div class="keybind-list" id="keybindList"></div><div class="keybind-hint" id="keybindHint">Нажми «Назначить» рядом с действием, затем нажми нужную клавишу.</div>`;
+    profile.querySelector('.profile-grid')?.appendChild(host);
+  }
+  const list = byId('keybindList'); if (!list) return;
+  const binds = readKeybinds();
+  const buttons = collectKeybindButtons();
+  list.innerHTML = buttons.map(button => {
+    const id = button.dataset.gcKeybindId;
+    return `<div class="keybind-row"><span class="keybind-name">${keybindEscape(keybindButtonName(button))}</span><kbd>${keybindEscape(keybindLabel(binds[id]))}</kbd><button type="button" data-kb-assign="${keybindEscape(id)}">Назначить</button></div>`;
+  }).join('');
+}
+function assignKeybind(id, combo) {
+  const binds = readKeybinds();
+  for (const [otherId, otherCombo] of Object.entries(binds)) if (otherCombo === combo && otherId !== id) delete binds[otherId];
+  binds[id] = combo; writeKeybinds(binds); keybindCaptureId = null; renderKeybindManager();
+  const hint = byId('keybindHint'); if (hint) hint.textContent = `Назначено: ${keybindLabel(combo)}. Если клавиша была занята, прежнее назначение снято.`;
+}
+function handleKeybindKeydown(event) {
+  if (keybindCaptureId) {
+    event.preventDefault(); event.stopPropagation();
+    if (event.key === 'Escape') { keybindCaptureId = null; renderKeybindManager(); return; }
+    if (['Control','Alt','Shift','Meta'].includes(event.key)) return;
+    assignKeybind(keybindCaptureId, keybindCombo(event)); return;
+  }
+  if (event.repeat || event.isComposing || event.metaKey) return;
+  const target = event.target;
+  if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+  const combo = keybindCombo(event), binds = readKeybinds();
+  const entry = Object.entries(binds).find(([, value]) => value === combo);
+  if (!entry) return;
+  collectKeybindButtons();
+  const candidates = [...document.querySelectorAll('button[data-gc-keybind-id]')].filter(item => item.dataset.gcKeybindId === entry[0] && !item.disabled && item.getClientRects().length);
+  const button = candidates[candidates.length - 1];
+  if (!button) return;
+  event.preventDefault(); button.click();
+}
+
 function bindEvents() {
+  document.addEventListener('keydown', handleKeybindKeydown, true);
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!target) return;
+    const assign = target.closest('[data-kb-assign]');
+    if (assign) {
+      keybindCaptureId = assign.dataset.kbAssign;
+      const hint = byId('keybindHint'); if (hint) hint.textContent = 'Ожидаю клавишу… Нажми Escape для отмены.';
+      assign.textContent = 'Нажми клавишу'; assign.classList.add('listening'); return;
+    }
+    if (target.closest('[data-kb-reset]')) {
+      try { localStorage.removeItem(KEYBIND_STORAGE_KEY); } catch (_) {}
+      keybindCaptureId = null; renderKeybindManager();
+      const hint = byId('keybindHint'); if (hint) hint.textContent = 'Все назначения сброшены.';
+    }
+  });
+  renderKeybindManager();
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : event.target?.parentElement;
     if (!target) return;
 
+    const homeToggle = target.closest('[data-nav-home]');
+    if (homeToggle) {
+      go('home');
+      byId('bottomNavMenu')?.classList.remove('open');
+      document.querySelectorAll('[data-nav-menu]').forEach((item) => item.setAttribute('aria-expanded', 'false'));
+      closeQuickAccess();
+      return;
+    }
+
+    const menuToggle = target.closest('[data-nav-menu]');
+    if (menuToggle) {
+      if (menuToggle.classList.contains('nav-action-button')) openQuickAccess();
+      else {
+        const menu = byId('bottomNavMenu');
+        const open = menu && !menu.classList.contains('open');
+        menu?.classList.toggle('open', !!open);
+      }
+      menuToggle.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    const quickTab = target.closest('[data-quick-tab]');
+    if (quickTab) { go(quickTab.dataset.quickTab); closeQuickAccess(); return; }
+    if (target.closest('#quickAccessClose') || target.closest('#quickAccessBackdrop')) { closeQuickAccess(); return; }
+
+    const searchToggle = target.closest('[data-nav-search]');
+    if (searchToggle) {
+      const panel = byId('bottomNavSearch');
+      panel?.classList.toggle('open');
+      if (panel?.classList.contains('open')) byId('bottomNavSearchInput')?.focus();
+      return;
+    }
+
     const tabButton = target.closest('[data-tab]');
     if (tabButton) {
+      if (data.settings.sound && window.GoldCoinAudio) window.GoldCoinAudio.play('button');
       go(tabButton.dataset.tab);
+      byId('bottomNavMenu')?.classList.remove('open');
+      document.querySelectorAll('[data-nav-menu]').forEach((item) => item.setAttribute('aria-expanded', 'false'));
       return;
     }
 
     const upgradeButton = target.closest('[data-buy]');
     if (upgradeButton) {
       buyUpgrade(upgradeButton.dataset.buy, upgradeCallbacks);
+      if (byId('quickAccessPanel')?.classList.contains('open') && quickActionPreference() === 'upgrades') {
+        renderMine(); byId('quickAccessContent').innerHTML = '<div class="upgrade-grid">' + byId('upgradeGrid').innerHTML + '</div>';
+      }
       return;
     }
 
     const taskButton = target.closest('[data-claim-task]');
-    if (taskButton) claimTask(taskButton.dataset.claimTask, refreshAfterReward);
+    if (taskButton) { if (data.settings.sound && window.GoldCoinAudio) window.GoldCoinAudio.play('reward'); claimTask(taskButton.dataset.claimTask, refreshAfterReward); return; }
+  });
+
+  const quickActionSelect = byId('quickButtonAction');
+  if (quickActionSelect) { setQuickActionPreference(quickActionPreference()); quickActionSelect.addEventListener('change', () => setQuickActionPreference(quickActionSelect.value)); }
+  byId('quickAccessClose')?.addEventListener('click', closeQuickAccess);
+  byId('quickAccessBackdrop')?.addEventListener('click', closeQuickAccess);
+  byId('bottomNavSearchForm')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const query = (byId('bottomNavSearchInput')?.value || '').trim().toLocaleLowerCase('ru');
+    if (!query) return;
+    const pages = [...document.querySelectorAll('.page')];
+    const match = pages.find((page) => page.innerText.toLocaleLowerCase('ru').includes(query));
+    if (match) { go(match.id.replace('page-', '')); byId('bottomNavSearch')?.classList.remove('open'); }
+    else toast('Ничего не найдено.');
   });
 
   byId('tapTarget').addEventListener('click', () => tap(tapCallbacks));
   byId('tapButton').addEventListener('click', () => tap(tapCallbacks));
-  byId('boostButton').addEventListener('click', () => triggerBoost({ toast, updateUI, save }));
-  byId('claimDaily').addEventListener('click', () => claimLogin(refreshAfterReward));
+  byId('boostButton').addEventListener('click', () => { if (data.settings.sound && window.GoldCoinAudio) window.GoldCoinAudio.play('boost'); triggerBoost({ toast, updateUI, save }); });
+  byId('claimDaily').addEventListener('click', () => { if (data.settings.sound && window.GoldCoinAudio) window.GoldCoinAudio.play('reward'); claimLogin(refreshAfterReward); });
   byId('avatarGo').addEventListener('click', () => go('profile'));
+  byId('chooseAvatar').addEventListener('click', () => byId('avatarFile').click());
+  byId('avatarFile').addEventListener('change', async (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      data.profile.avatar = await compressAvatar(file);
+      saveNow(); updateUI(); toast('Аватар обновлён');
+    } catch (error) { toast(error && error.message ? error.message : 'Не удалось загрузить фото'); }
+    event.target.value = '';
+  });
+  byId('removeAvatar').addEventListener('click', () => {
+    data.profile.avatar = ''; saveNow(); updateUI(); toast('Аватар удалён');
+  });
 
   byId('saveNickname').addEventListener('click', () => {
     data.profile.nickname = byId('nicknameInput').value.trim().slice(0, 20) || 'Игрок';
@@ -887,6 +1102,7 @@ function importSave(file) {
     try {
       const raw = JSON.parse(reader.result);
       if (!raw || typeof raw.points !== 'number' || !raw.profile) throw new Error('Invalid save');
+      saveNow();
       replaceData(normaliseData(raw));
       ensureDaily();
       updateUI();
@@ -902,6 +1118,7 @@ function importSave(file) {
   reader.readAsText(file);
 }
 
+let lastUiRefresh = 0;
 function tick() {
   const now = Date.now();
   const delta = Math.min(3, Math.max(0, (now - lastFrame) / 1000));
@@ -920,12 +1137,102 @@ function tick() {
     data.energy = Math.min(energyMax(), data.energy + energyRegen() * delta);
     if (data.stats) data.stats.totalSeconds += delta;
     updateDailyProgress();
-    updateUI();
+    if (now - lastUiRefresh >= 2000) { updateUI(); lastUiRefresh = now; }
   }
 
   updateDailyClock();
-  if (now - data.lastTick > 5000) save();
+  if (now - data.lastTick > 15000) save();
 }
+
+// ---- GoldCoin 2.1 performance & maintenance tools ----
+const GC_DIAG = { frames: [], errors: [], started: performance.now(), lastFrame: performance.now(), monitor: false, timer: 0, lastDisplay: 0 };
+function gcLog(type, message) {
+  GC_DIAG.errors.unshift({ type, message: String(message).slice(0, 220), time: new Date().toLocaleTimeString() });
+  GC_DIAG.errors.length = Math.min(GC_DIAG.errors.length, 60);
+  const log = byId('gcDebugLog');
+  if (log) log.textContent = GC_DIAG.errors.slice(0, 12).map(x => `[${x.time}] ${x.type}: ${x.message}`).join('\n') || 'Ошибок пока нет.';
+}
+function gcSetStatus(id, value) { const el = byId(id); if (el) el.textContent = value; }
+function gcUpdateMonitor() {
+  if (!GC_DIAG.monitor) return;
+  const now = performance.now();
+  const elapsed = now - GC_DIAG.lastFrame;
+  GC_DIAG.lastFrame = now;
+  if (elapsed > 0 && elapsed < 250) GC_DIAG.frames.push(elapsed);
+  if (GC_DIAG.frames.length > 60) GC_DIAG.frames.shift();
+  if (now - GC_DIAG.lastDisplay >= 700) {
+    const avg = GC_DIAG.frames.reduce((a,b)=>a+b,0) / Math.max(1, GC_DIAG.frames.length);
+    gcSetStatus('gcFps', `${Math.round(1000 / Math.max(1, avg))} FPS`);
+    gcSetStatus('gcFrame', `${avg.toFixed(1)} ms`);
+    const mem = performance.memory;
+    gcSetStatus('gcMemory', mem ? `${(mem.usedJSHeapSize/1048576).toFixed(1)} / ${(mem.jsHeapSizeLimit/1048576).toFixed(0)} MB` : 'Недоступно в этом браузере');
+    gcSetStatus('gcDevice', `${navigator.hardwareConcurrency || '?'} поток(а) · ${navigator.deviceMemory || '?'} GB RAM`);
+    GC_DIAG.lastDisplay = now;
+  }
+  GC_DIAG.timer = requestAnimationFrame(gcUpdateMonitor);
+}
+function gcInstallTools() {
+  const profile = byId('page-profile');
+  if (!profile || byId('gcTools')) return;
+  const card = document.createElement('section');
+  card.className = 'profile-card gc-tools'; card.id = 'gcTools';
+  card.innerHTML = `<div class="side-card-head"><div><div class="eyebrow">RAVEN GAMES · SYSTEM</div><h2>Технический центр</h2></div><span class="local-badge">2.4.0</span></div>
+  <div class="gc-metrics"><div><small>Частота кадров</small><b id="gcFps">—</b></div><div><small>Время кадра</small><b id="gcFrame">—</b></div><div><small>Память JS</small><b id="gcMemory">—</b></div><div><small>Устройство</small><b id="gcDevice">—</b></div></div>
+  <div class="gc-actions"><button class="secondary-button" id="gcMonitor">Запустить монитор</button><button class="secondary-button" id="gcBenchmark">Benchmark</button><button class="secondary-button" id="gcIntegrity">Проверить файлы</button><button class="secondary-button" id="gcBackup">Создать backup</button><button class="secondary-button" id="gcRestore">Восстановить backup</button><button class="secondary-button" id="gcOffline">Проверить offline</button></div>
+  <p class="gc-result" id="gcResult" role="status">Инструменты готовы. Монитор включается только по запросу.</p>
+  <details class="gc-debug"><summary>Debug Console · журнал ошибок</summary><pre id="gcDebugLog">Ошибок пока нет.</pre></details>`;
+  profile.appendChild(card);
+  byId('gcMonitor').addEventListener('click', () => {
+    GC_DIAG.monitor = !GC_DIAG.monitor;
+    byId('gcMonitor').textContent = GC_DIAG.monitor ? 'Остановить монитор' : 'Запустить монитор';
+    if (GC_DIAG.monitor) { GC_DIAG.frames.length = 0; GC_DIAG.lastFrame = performance.now(); GC_DIAG.lastDisplay = 0; gcUpdateMonitor(); }
+    else { cancelAnimationFrame(GC_DIAG.timer); GC_DIAG.timer = 0; }
+  });
+  byId('gcBenchmark').addEventListener('click', () => {
+    const start = performance.now(); let checksum = 0;
+    for (let i=0;i<120000;i++) checksum += Math.sqrt(i) * Math.sin(i % 100);
+    const calc = performance.now() - start;
+    const domStart = performance.now();
+    for (let i=0;i<3000;i++) document.getElementById('balance');
+    const dom = performance.now() - domStart;
+    gcSetStatus('gcResult', `Benchmark завершён: вычисления ${calc.toFixed(1)} ms · DOM ${dom.toFixed(1)} ms · ${checksum.toFixed(0)}.`);
+  });
+  byId('gcIntegrity').addEventListener('click', async () => {
+    const required = ['balance','tapTarget','tapButton','upgradeGrid','dailyTasks','profileNickname','page-news','page-profile'];
+    const missing = required.filter(id => !byId(id));
+    const paths = ['icons/home.svg','icons/coins.svg','icons/mine.svg','assets/hamster.webp','css/base.css','css/components.css','js/bundle.js','sw.js'];
+    let missingFiles = [];
+    if (location.protocol !== 'file:') {
+      const checks = await Promise.all(paths.map(async path => { try { const r=await fetch(path,{cache:'no-store'}); return r.ok ? null : path; } catch (_) { return path; } }));
+      missingFiles = checks.filter(Boolean);
+    }
+    gcSetStatus('gcResult', missing.length || missingFiles.length ? `Проблемы: ${missing.concat(missingFiles).join(', ')}` : `Проверка пройдена: ${required.length} элементов интерфейса на месте${location.protocol==='file:' ? '; проверка файлов пропущена для file://.' : ', ресурсы доступны.'}`);
+  });
+  byId('gcBackup').addEventListener('click', () => {
+    saveNow();
+    try { platformStorage.setItem(STORAGE_KEY+'_manual_backup', JSON.stringify(data)); gcSetStatus('gcResult','Резервная копия создана на этом устройстве.'); }
+    catch(e) { gcSetStatus('gcResult','Не удалось создать копию: недостаточно места в хранилище.'); gcLog('SAVE',e.message); }
+  });
+  byId('gcRestore').addEventListener('click', () => {
+    try {
+      const raw = platformStorage.getItem(STORAGE_KEY+'_manual_backup');
+      if (!raw) { gcSetStatus('gcResult','Резервная копия ещё не создана.'); return; }
+      const restored = JSON.parse(raw);
+      if (!restored || typeof restored.points !== 'number' || !restored.profile) throw new Error('Неверный формат резервной копии');
+      replaceData(normaliseData(restored)); updateUI(); renderMine(); renderDaily(); renderHomeSide(); renderLeaderboard(); saveNow();
+      gcSetStatus('gcResult','Резервная копия восстановлена.');
+    } catch(e) { gcSetStatus('gcResult','Восстановление не удалось: '+e.message); gcLog('BACKUP',e.message); }
+  });
+  byId('gcOffline').addEventListener('click', () => {
+    const sw = 'serviceWorker' in navigator;
+    gcSetStatus('gcResult', `Сеть: ${navigator.onLine ? 'онлайн' : 'офлайн'} · Service Worker: ${sw ? 'поддерживается' : 'не поддерживается'} · PWA-кэш работает на HTTPS/localhost; file:// использует локальные файлы без SW.`);
+  });
+}
+window.addEventListener('error', e => gcLog('JS', e.message || 'Неизвестная ошибка'));
+window.addEventListener('unhandledrejection', e => gcLog('PROMISE', e.reason?.message || e.reason || 'Отклонённый Promise'));
+window.addEventListener('goldcoin:storage-error', e => gcLog('STORAGE', e.detail?.message || 'Ошибка сохранения'));
+if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('gc-low-power');
+
 
 async function boot() {
   await platformReady;
@@ -946,9 +1253,10 @@ async function boot() {
   byId('soundToggle').checked = data.settings.sound;
   byId('vibeToggle').checked = data.settings.vibe;
   updateDailyClock();
+  gcInstallTools();
 
   setInterval(tick, 1000);
-  setInterval(save, 10_000);
+  setInterval(save, 30_000);
   saveNow();
   markPlayable();
   document.documentElement.dataset.goldcoinVersion = APP_VERSION;

@@ -31,7 +31,7 @@ function bindEvents() {
     }
 
     const taskButton = target.closest('[data-claim-task]');
-    if (taskButton) claimTask(taskButton.dataset.claimTask, refreshAfterReward);
+    if (taskButton) { claimTask(taskButton.dataset.claimTask, refreshAfterReward); return; }
   });
 
   byId('tapTarget').addEventListener('click', () => tap(tapCallbacks));

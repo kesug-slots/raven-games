@@ -1,59 +1,21 @@
-GOLDCOIN — MODULAR EDITION 2.0.0
-RAVEN Games
+GoldCoin 2.3.0 — Coin Clicker / RAVEN Games
 
-WHAT CHANGED
-- Split game logic into ES modules in ./js/.
-- Kept the HTML page, stylesheet, images, icons, manifest and privacy page as separate files.
-- Preserved the legacy local save key: kesug_tap_local_v1.
-- Kept endless levels, upgrades, daily generated reward and daily tasks.
-- Updated the service worker to precache all modules for offline use.
-- No Node.js, build step, backend or portal SDK is required.
+GoldCoin is an offline-first browser idle/tap game. Open index.html directly in a modern browser; no Node.js or local server is required. PWA installation and offline app-shell caching are available when hosted over HTTPS.
 
-PROJECT STRUCTURE
-index.html                 Main page structure
-icons/*.svg                Standalone local SVG icons
-css/base.css               Theme, reset and base layout
-css/components.css         Cards, panels, controls and navigation
-css/responsive.css         Mobile, tablet and desktop breakpoints
-css/privacy.css            Privacy notice and profile privacy link
-css/privacy-page.css       Standalone privacy page styles
-css/scroll.css             Hidden scrollbar chrome with normal scrolling
-js/config.js               Game defaults, upgrades and constants
-js/utils.js                Formatting, dates, seeded random and DOM helpers
-js/state.js                Shared runtime state
-js/platform.js             Browser storage adapter
-js/storage.js              Save loading, migration and persistence
-js/progression.js          Levels, leagues, upgrade prices and income formulas
-js/daily.js                Daily reward and daily mission generation
-js/feedback.js             Toasts, sound and haptic feedback
-js/economy.js              Taps, coins, purchases, boost and offline progress
-js/ui.js                   Rendering, navigation and screen updates
-js/app.js                  Startup, event wiring, timers and save import/export
-js/privacy.js              Privacy page language switcher
-assets/hamster.webp        Main mascot
-icons/                     PWA icons
-privacy.html               Privacy information
-manifest.webmanifest       PWA metadata
-sw.js                      Offline cache
+2.3.0 changes:
+- Removed the Empire section and its gameplay systems from the active game.
+- Removed the Empire navigation entry and replaced it with a detailed announcement page for the next RAVEN Games project.
+- Rebuilt the bottom navigation as a fixed, full-width bar anchored to the bottom edge. The bar uses a dark dimmed solid surface with no blur and no floating-pill effect.
+- Kept legacy Empire save fields in the save migration for compatibility; they are no longer used by the game.
+- Preserved the existing GoldCoin save key and the regular tap, upgrades, daily rewards, leaderboard, profile and import/export systems.
 
-RUN LOCALLY
-ES modules and Service Worker require an HTTP(S) origin. Do not open index.html as file://.
-For local testing, use any static local server or VS Code Live Server. No Node.js build tooling is needed.
-
-PUBLISH
-1. Upload the complete folder structure to the root of a GitHub Pages repository.
-2. Enable GitHub Pages for the chosen branch and folder.
-3. Open the public HTTPS address once while online. The service worker will cache the page, styles, assets and JS modules.
-4. Install GoldCoin from the browser menu if you want the PWA experience.
-
-SAVE COMPATIBILITY
-The previous key kesug_tap_local_v1 is retained. The app migrates existing profile, balance, tap count, upgrades, daily state and settings into the modular runtime. Saves are local to the browser/device. Export a save from Profile before clearing browser data or moving to a different device.
-
-NOTES
-- Game coins are virtual points and have no cash value.
-- There is no game backend or cross-device cloud sync.
-- All JS modules are loaded directly by the browser; no bundler is required.
+Launch: double-click index.html. For PWA installation, publish the folder to an HTTPS static host such as GitHub Pages.
 
 
-DIRECT PC LAUNCH
-Double-click index.html. The game logic is loaded from js/bundle.js, so ES module restrictions on file:// no longer stop the buttons and balance. Keep the js/ folder beside index.html. For PWA installation, publish the folder to HTTPS hosting such as GitHub Pages.
+GoldCoin 2.4.0 Modular Architecture
+See ARCHITECTURE.txt for the expanded folder map, component boundaries, local audio and seasonal themes. Direct file:// launch is retained through the classic-script runtime bundle.
+
+Seasonal appearance: the app automatically selects a complete winter, spring, summer or autumn visual system using the device calendar. The theme covers the full interface, not only the page background.
+
+
+Motion styles are organized in css/animations/ by purpose. The navigation remains translucent without backdrop blur; its tint is stronger so page text does not dominate through it.

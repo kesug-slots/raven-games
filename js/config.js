@@ -1,7 +1,7 @@
 import { formatNumber } from './utils.js';
 
 export const STORAGE_KEY = 'kesug_tap_local_v1';
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.4.0';
 
 export const DEFAULT_DATA = {
   profile: { nickname: 'Игрок', avatar: '', createdAt: Date.now() },
@@ -20,7 +20,8 @@ export const DEFAULT_DATA = {
   lastLoginClaim: '',
   stats: { totalSeconds: 0, sessions: 0 },
   history: [],
-  settings: { sound: false, vibe: true }
+  settings: { sound: false, vibe: true },
+  empire: { buildings: { mine: 0, factory: 0, bank: 0 }, helper: 0, lab: 0, prestige: 0, coinSkin: 'classic', ore: 0, vault: { balance: 0, lastAt: Date.now() }, chestDay: '', expedition: { sentAt: 0, completed: false }, marketDay: '', marketRate: 12, mini: { until: 0, taps: 0, best: 0, attemptsDay: '' }, achievements: [] }
 };
 
 export const UPGRADE_DEFS = [

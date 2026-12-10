@@ -1,0 +1,7 @@
+GoldCoin 2.8.9
+
+- The former search control in the floating navigation is now a Home button. It returns directly to the main Exchange screen.
+- Removed the previous large set of competing animations and the old Web Animations API page/card effects.
+- Added a restrained page transition, smooth sliding navigation drawers with staggered menu items, and a smooth quick-access panel.
+- Kept only subtle button/card interaction feedback.
+- Preserved local saves and existing gameplay data.

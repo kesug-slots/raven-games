@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "GoldCoin — Modular Edition",
+  "name": "GoldCoin — Coin Clicker",
   "short_name": "GoldCoin",
-  "description": "GoldCoin: бесконечная прокачка, монетная империя и ежедневные награды.",
+  "description": "GoldCoin: нажимай, улучшай генератор монет, выполняй задания и поднимайся в рейтинге.",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
