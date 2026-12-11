@@ -1,5 +1,5 @@
-/* GoldCoin root-scoped worker 3.3.2. It deliberately ignores unrelated RAVEN Games pages. */
-const CACHE_NAME = 'raven-goldcoin-root-3-3-2-studio-webgl-diagnostics';
+/* GoldCoin root-scoped worker 3.3.3. It deliberately ignores unrelated RAVEN Games pages. */
+const CACHE_NAME = 'raven-goldcoin-root-3-3-3-studio-renderer-guard';
 const APP_SHELL = [
   "./kesug%20slots.html",
   "./index.html",

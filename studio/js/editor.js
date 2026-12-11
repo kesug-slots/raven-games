@@ -23,7 +23,7 @@ let runtimeConfig = mergeDeep(structuredClone(defaults), window.GoldCoinStudioPr
 runtimeConfig = mergeDeep(runtimeConfig, loadJson(RUNTIME_KEY, {}));
 let scene, camera, renderer, orbit, transform, world, grid, raycaster, pointer;
 let selected = null, sceneObjects = new Map(), undoStack = [], redoStack = [], saveTimer = 0;
-let gridVisible = true, rendererReady = false;
+let gridVisible = true, rendererReady = false, resizeObserver = null;
 
 function loadJson(key, fallback){ try { return JSON.parse(localStorage.getItem(key) || 'null') || structuredClone(fallback); } catch { return structuredClone(fallback); } }
 function mergeDeep(target, source){ for(const [k,v] of Object.entries(source||{})){ if(v && typeof v==='object' && !Array.isArray(v)){ target[k]=mergeDeep(target[k]||{},v); } else target[k]=v; } return target; }
@@ -92,9 +92,18 @@ function inspectWebGL2(){
   const canvas=document.createElement('canvas');
   try{
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
-    if(gl){const version=gl.getParameter(gl.VERSION);const rendererName=gl.getParameter(gl.RENDERER);return {available:true,version:String(version||'WebGL 2'),renderer:String(rendererName||'unknown')};}
+    if(gl){
+      const version=gl.getParameter(gl.VERSION), rendererName=gl.getParameter(gl.RENDERER);
+      const result={available:true,version:String(version||'WebGL 2'),renderer:String(rendererName||'unknown')};
+      // The diagnostic probe must release its context; otherwise it can consume one
+      // of the browser's limited WebGL context slots before the real renderer starts.
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return result;
+    }
     const gl1=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
-    return {available:false,webgl1:!!gl1,version:gl1?'WebGL 1 only':'WebGL unavailable'};
+    const result={available:false,webgl1:!!gl1,version:gl1?'WebGL 1 only':'WebGL unavailable'};
+    gl1?.getExtension('WEBGL_lose_context')?.loseContext();
+    return result;
   }catch(error){return {available:false,webgl1:false,version:'WebGL probe failed: '+(error?.message||error)};}
 }
 function showEngineFailure(error, diagnostic){
@@ -116,39 +125,78 @@ function showEngineFailure(error, diagnostic){
 }
 function init3D(){
   const host=$('#viewport');
+  let engineCanvas=null, engineContext=null;
   try{
-    // Probe and reuse a WebGL2 context. Request the discrete/high-performance adapter
-    // rather than low-power, which can select a limited integrated GPU on desktop PCs.
-    const engineCanvas=document.createElement('canvas');
-    const engineContext=engineCanvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false,preserveDrawingBuffer:false});
+    // Build the whole scene before registering asynchronous resize callbacks.
+    engineCanvas=document.createElement('canvas');
+    engineContext=engineCanvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false,preserveDrawingBuffer:false});
     if(!engineContext) throw new Error('WEBGL2_CONTEXT_UNAVAILABLE');
     scene=new THREE.Scene(); scene.background=new THREE.Color('#161d27');
     camera=new THREE.PerspectiveCamera(42,1,.1,100); camera.position.set(5.3,4.1,8.2);
     renderer=new THREE.WebGLRenderer({canvas:engineCanvas,context:engineContext,antialias:false,alpha:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25)); renderer.setSize(Math.max(1,host.clientWidth),Math.max(1,host.clientHeight)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
+    renderer.setSize(Math.max(1,host.clientWidth),Math.max(1,host.clientHeight));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.12;
     host.appendChild(renderer.domElement);
-    renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();rendererReady=false;showEngineFailure(new Error('WebGL context lost. Close other 3D tabs and reload Studio.'),inspectWebGL2());});
-    orbit=new OrbitControls(camera,renderer.domElement); orbit.enableDamping=false; orbit.target.set(0,1.45,0); orbit.maxDistance=18; orbit.minDistance=2.2; orbit.addEventListener('change',render);
-    transform=new TransformControls(camera,renderer.domElement); transform.setSize(.75); scene.add(transform.getHelper());
-    transform.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value; if(e.value)checkpoint();});
+    renderer.domElement.addEventListener('webglcontextlost',event=>{
+      event.preventDefault();
+      rendererReady=false;
+      resizeObserver?.disconnect(); resizeObserver=null;
+      showEngineFailure(new Error('WebGL context lost. Close other 3D tabs and reload Studio.'),inspectWebGL2());
+    });
+    orbit=new OrbitControls(camera,renderer.domElement);
+    orbit.enableDamping=false; orbit.target.set(0,1.45,0); orbit.maxDistance=18; orbit.minDistance=2.2;
+    orbit.addEventListener('change',render);
+    transform=new TransformControls(camera,renderer.domElement);
+    if(typeof transform.setSize==='function') transform.setSize(.75);
+    scene.add(transform.getHelper());
+    transform.addEventListener('dragging-changed',e=>{if(orbit)orbit.enabled=!e.value;if(e.value)checkpoint();});
     transform.addEventListener('objectChange',()=>{refreshInspector();scheduleSave();});
     grid=new THREE.GridHelper(16,32,'#637180','#394451'); grid.position.y=-.23; scene.add(grid);
     const axes=new THREE.AxesHelper(1.5); axes.position.set(-3.1,0,-2.8); scene.add(axes);
     raycaster=new THREE.Raycaster(); pointer=new THREE.Vector2();
     host.addEventListener('pointerdown',onViewportPointer);
-    const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);render();}); resize.observe(host);
-    rendererReady=true; $('#engineStatus').textContent='Three.js r187 · WebGL2 · готов'; $('#engineStatus').classList.add('ready');
-    buildDefaultScene(); restoreScene(); renderTree(); renderInspector();
-    render();
+
+    buildDefaultScene();
+    restoreScene();
+    renderTree();
+    renderInspector();
+
+    rendererReady=true;
+    $('#engineStatus').textContent='Three.js r187 · WebGL2 · готов';
+    $('#engineStatus').classList.add('ready');
+    resizeObserver?.disconnect();
+    resizeObserver=new ResizeObserver(()=>fitRendererToHost());
+    resizeObserver.observe(host);
+    fitRendererToHost();
   }catch(err){
     console.error('GoldCoin Studio 3D startup failed:',err);
-    try{renderer?.dispose();}catch{}
-    renderer=null; rendererReady=false;
+    rendererReady=false;
+    resizeObserver?.disconnect(); resizeObserver=null;
+    host?.removeEventListener('pointerdown',onViewportPointer);
+    try{transform?.detach?.();transform?.dispose?.();}catch{}
+    try{orbit?.dispose?.();}catch{}
+    try{renderer?.dispose?.();}catch{}
+    renderer?.domElement?.remove?.();
+    if(!renderer && engineContext) engineContext.getExtension('WEBGL_lose_context')?.loseContext();
+    transform=null; orbit=null; renderer=null; scene=null; camera=null; world=null; grid=null; raycaster=null; pointer=null;
     showEngineFailure(err,inspectWebGL2());
     toast('3D-среда недоступна. Смотри диагностику в окне сцены.');
   }
 }
-function render(){ if(rendererReady) renderer.render(scene,camera); }
+function fitRendererToHost(){
+  const host=$('#viewport');
+  if(!rendererReady || !renderer || !camera || !host) return;
+  const w=host.clientWidth, h=host.clientHeight;
+  if(!w || !h || !renderer.domElement) return;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h);
+  render();
+}
+function render(){ if(rendererReady && renderer && scene && camera) renderer.render(scene,camera); }
 function allEditorObjects(){const out=[];world.traverse(o=>{if(o.userData?.editorId)out.push(o)});return out;}
 function renderTree(){
   const host=$('#outliner'); if(!world){host.textContent='Сцена ещё загружается';return;}
@@ -168,7 +216,7 @@ function renderTree(){
   const q=$('#treeSearch').value.trim().toLowerCase();host.querySelectorAll('.tree-row').forEach(r=>r.classList.toggle('hidden',q&&!r.textContent.toLowerCase().includes(q)));
 }
 function selectObject(obj){selected=obj||null;if(selected)transform.attach(selected);else transform.detach();renderTree();renderInspector();$('#selectionStatus').textContent=selected?selected.name:'Ничего не выбрано';render();}
-function onViewportPointer(event){if(transform.dragging||event.button!==0)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(world.children,true);let hit=hits.find(h=>h.object.userData?.editorId);if(hit){let obj=hit.object;while(obj.parent&&obj.parent!==world&&!obj.userData?.editorId)obj=obj.parent;selectObject(obj);} }
+function onViewportPointer(event){if(!rendererReady||!renderer?.domElement||!transform||!raycaster||!camera||!world||transform.dragging||event.button!==0)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(world.children,true);let hit=hits.find(h=>h.object.userData?.editorId);if(hit){let obj=hit.object;while(obj.parent&&obj.parent!==world&&!obj.userData?.editorId)obj=obj.parent;selectObject(obj);} }
 function findMaterial(obj){let found=null;obj?.traverse(o=>{if(!found&&o.isMesh)found=Array.isArray(o.material)?o.material[0]:o.material;});return found;}
 function refreshInspector(){if(!selected)return;const fields=$$('#inspector [data-prop]');for(const input of fields){const [group,axis]=input.dataset.prop.split('.');let value=group==='position'?selected.position[axis]:group==='rotation'?THREE.MathUtils.radToDeg(selected.rotation[axis]):selected.scale[axis];input.value=Number(value).toFixed(3);} }
 function renderInspector(){
@@ -255,7 +303,7 @@ function bindSettings(){
 async function loadSourceFile(){const path=$('#sourceFileSelect').value;const label=$('#sourceFileSelect').selectedOptions[0]?.textContent||path;$('#sourceFileStatus').textContent='Загрузка…';try{const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);$('#sourceEditor').value=await response.text();$('#sourceEditor').dataset.path=path;$('#sourceEditor').dataset.filename=path.split('/').pop();$('#sourceFileStatus').textContent='Загружен: '+label;}catch(e){$('#sourceFileStatus').textContent='Не удалось загрузить. Проверь публикацию по HTTPS.';toast('Не удалось открыть исходный файл');}}
 function downloadEditedSource(){const text=$('#sourceEditor').value;const name=$('#sourceEditor').dataset.filename;if(!name){toast('Сначала открой исходный файл');return;}download(name,new Blob([text],{type:name.endsWith('.css')?'text/css':name.endsWith('.html')?'text/html':'text/javascript'}));toast('Изменённый файл скачан');}
 
-function switchTab(tab){$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$$('[data-workspace]').forEach(w=>w.classList.toggle('active',w.dataset.workspace===tab));if(tab==='scene'&&rendererReady){setTimeout(()=>{const host=$('#viewport');camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);render();},50);}}
+function switchTab(tab){$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$$('[data-workspace]').forEach(w=>w.classList.toggle('active',w.dataset.workspace===tab));if(tab==='scene'&&rendererReady){requestAnimationFrame(()=>fitRendererToHost());setTimeout(()=>fitRendererToHost(),80);}}
 function focusSelected(){if(!selected)return;const box=new THREE.Box3().setFromObject(selected);const size=box.getSize(new THREE.Vector3()).length();const center=box.getCenter(new THREE.Vector3());orbit.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(size*.7,size*.5,size*1.6));orbit.update();}
 function resetView(){camera.position.set(5.3,4.1,8.2);orbit.target.set(0,1.45,0);orbit.update();}
 function bindToolbar(){
