@@ -1,0 +1,10 @@
+{
+  "id": "audio.music-state",
+  "group": "audio",
+  "title": "Music state",
+  "description": "Toggles music playback state.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

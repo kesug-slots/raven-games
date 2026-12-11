@@ -1,0 +1,10 @@
+{
+  "id": "progression.season-xp",
+  "group": "progression",
+  "title": "Season XP",
+  "description": "Aggregates seasonal experience.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "energy.drain-curves",
+  "group": "energy",
+  "title": "Drain curves",
+  "description": "Calculates energy drain over a sequence.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

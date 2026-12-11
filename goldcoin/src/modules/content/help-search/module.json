@@ -1,0 +1,10 @@
+{
+  "id": "content.help-search",
+  "group": "content",
+  "title": "Help search",
+  "description": "Normalizes a help search phrase.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

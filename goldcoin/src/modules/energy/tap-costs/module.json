@@ -1,0 +1,10 @@
+{
+  "id": "energy.tap-costs",
+  "group": "energy",
+  "title": "Tap costs",
+  "description": "Calculates total energy cost for a number of taps.",
+  "action": "multiply",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

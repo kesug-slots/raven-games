@@ -1,0 +1,10 @@
+{
+  "id": "economy.coin-conversion",
+  "group": "economy",
+  "title": "Coin conversion",
+  "description": "Converts a quantity using a configured rate.",
+  "action": "multiply",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

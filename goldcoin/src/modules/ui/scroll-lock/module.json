@@ -1,0 +1,10 @@
+{
+  "id": "ui.scroll-lock",
+  "group": "ui",
+  "title": "Scroll lock",
+  "description": "Calculates whether page scrolling should be locked.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

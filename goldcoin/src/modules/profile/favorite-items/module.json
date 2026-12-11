@@ -1,0 +1,10 @@
+{
+  "id": "profile.favorite-items",
+  "group": "profile",
+  "title": "Favorite items",
+  "description": "Removes duplicate favorite identifiers.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

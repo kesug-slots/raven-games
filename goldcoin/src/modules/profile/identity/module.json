@@ -1,0 +1,10 @@
+{
+  "id": "profile.identity",
+  "group": "profile",
+  "title": "Player identity",
+  "description": "Normalizes a player nickname.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

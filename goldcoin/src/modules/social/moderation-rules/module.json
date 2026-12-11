@@ -1,0 +1,10 @@
+{
+  "id": "social.moderation-rules",
+  "group": "social",
+  "title": "Moderation rules",
+  "description": "Checks required moderation fields.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

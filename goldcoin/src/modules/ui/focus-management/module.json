@@ -1,0 +1,10 @@
+{
+  "id": "ui.focus-management",
+  "group": "ui",
+  "title": "Focus management",
+  "description": "Selects the next valid focus index.",
+  "action": "increment",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,66 @@
+{
+  "gsap": {
+    "version": "3.15.1",
+    "kind": "script",
+    "url": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js",
+    "global": "gsap",
+    "license": "GSAP Standard No-Charge License"
+  },
+  "animejs": {
+    "version": "5.0.1",
+    "kind": "module",
+    "url": "https://esm.sh/animejs@5.0.1?bundle",
+    "exports": [
+      "animate",
+      "stagger"
+    ],
+    "license": "MIT"
+  },
+  "popmotion": {
+    "version": "11.0.5",
+    "kind": "module",
+    "url": "https://esm.sh/popmotion@11.0.5?bundle",
+    "exports": [
+      "animate",
+      "spring",
+      "tween"
+    ],
+    "license": "MIT"
+  },
+  "motion": {
+    "version": "15.0.2",
+    "kind": "module",
+    "url": "https://esm.sh/motion@15.0.2?bundle",
+    "exports": [
+      "animate",
+      "spring",
+      "inView"
+    ],
+    "license": "MIT",
+    "alias": "Framer Motion successor"
+  },
+  "motionThree": {
+    "version": "15.0.2",
+    "kind": "module",
+    "url": "https://esm.sh/motion@15.0.2/three?external=three",
+    "exports": [
+      "threeEffect"
+    ],
+    "license": "MIT",
+    "note": "Requires Three.js objects; optional, lazy loaded."
+  },
+  "mojs": {
+    "version": "1.7.1",
+    "kind": "script",
+    "url": "https://cdn.jsdelivr.net/npm/@mojs/core@1.7.1/dist/mo.umd.js",
+    "global": "mojs",
+    "license": "MIT"
+  },
+  "vivus": {
+    "version": "0.4.6",
+    "kind": "script",
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/vivus/0.4.6/vivus.min.js",
+    "global": "Vivus",
+    "license": "MIT"
+  }
+}

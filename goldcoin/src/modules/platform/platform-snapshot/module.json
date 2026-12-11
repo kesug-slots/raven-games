@@ -1,0 +1,10 @@
+{
+  "id": "platform.platform-snapshot",
+  "group": "platform",
+  "title": "Platform snapshot",
+  "description": "Creates a platform capability snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

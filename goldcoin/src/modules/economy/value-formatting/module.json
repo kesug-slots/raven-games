@@ -1,0 +1,10 @@
+{
+  "id": "economy.value-formatting",
+  "group": "economy",
+  "title": "Value formatting",
+  "description": "Rounds numeric values for display.",
+  "action": "round",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

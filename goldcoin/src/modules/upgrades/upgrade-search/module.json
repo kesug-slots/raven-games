@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-search",
+  "group": "upgrades",
+  "title": "Upgrade search",
+  "description": "Normalizes a search term.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

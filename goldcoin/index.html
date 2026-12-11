@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#11151d"><title>GoldCoin</title></head>
+<body><p>Открываем GoldCoin… <a href="../kesug%20slots.html">Продолжить</a></p>
+<script>
+(async function () {
+  try {
+    if ('serviceWorker' in navigator) {
+      const base = new URL('./', location.href).href;
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.filter((r) => r.scope === base).map((r) => r.unregister()));
+    }
+  } catch (_) {}
+  location.replace('../kesug%20slots.html' + location.search + location.hash);
+})();
+</script></body></html>

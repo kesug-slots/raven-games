@@ -1,0 +1,10 @@
+{
+  "id": "social.profile-cards",
+  "group": "social",
+  "title": "Profile cards",
+  "description": "Merges profile card data.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

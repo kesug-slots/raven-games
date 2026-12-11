@@ -1,0 +1,12 @@
+GoldCoin 3.1.8 — Clean Home Screen & Stable Hamster
+
+- Removed the long scroll-driven scene from the Home page.
+- Removed the separate /intro/ redirect page and its offline-cache entries.
+- Disabled pointer parallax, 3D transforms, WebGL references and third-party tap animations on the hamster target.
+- Kept the local transparent hamster WebP and a tiny CSS-only press response.
+- Kept optional animation libraries for navigation, buttons and upgrade feedback.
+- Bumped the Service Worker cache to 3.1.8 so old scroll-scene assets are no longer used.
+- No changes to balance, energy rules, upgrades, save format, Telegram URL, or canonical PWA start URL.
+
+Canonical game/PWA/Telegram URL:
+https://kesug-slots.github.io/raven-games/kesug%20slots.html

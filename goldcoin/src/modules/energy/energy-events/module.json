@@ -1,0 +1,10 @@
+{
+  "id": "energy.energy-events",
+  "group": "energy",
+  "title": "Energy events",
+  "description": "Combines energy changes into a final value.",
+  "action": "add",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

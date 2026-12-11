@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.stat-modifiers",
+  "group": "upgrades",
+  "title": "Stat modifiers",
+  "description": "Totals numeric stat modifiers.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

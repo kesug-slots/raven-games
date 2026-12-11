@@ -1,0 +1,10 @@
+{
+  "id": "performance.list-chunking",
+  "group": "performance",
+  "title": "List chunking",
+  "description": "Calculates a bounded chunk window.",
+  "action": "window",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

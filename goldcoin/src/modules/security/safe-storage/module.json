@@ -1,0 +1,10 @@
+{
+  "id": "security.safe-storage",
+  "group": "security",
+  "title": "Safe storage",
+  "description": "Selects an allowed storage strategy.",
+  "action": "selectFirst",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

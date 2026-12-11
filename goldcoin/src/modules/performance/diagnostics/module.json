@@ -1,0 +1,10 @@
+{
+  "id": "performance.diagnostics",
+  "group": "performance",
+  "title": "Diagnostics",
+  "description": "Builds a diagnostic summary record.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

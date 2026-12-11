@@ -1,0 +1,10 @@
+{
+  "id": "social.team-bonus",
+  "group": "social",
+  "title": "Team bonus",
+  "description": "Calculates a team bonus.",
+  "action": "percentOf",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

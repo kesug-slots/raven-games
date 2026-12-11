@@ -1,0 +1,20 @@
+name: Validate GoldCoin
+on:
+  push:
+    paths:
+      - 'goldcoin/**'
+      - 'kesug slots.html'
+  pull_request:
+    paths:
+      - 'goldcoin/**'
+      - 'kesug slots.html'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate manifest, icons and offline cache
+        run: python goldcoin/tools/verify_project.py

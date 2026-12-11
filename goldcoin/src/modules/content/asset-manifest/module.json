@@ -1,0 +1,10 @@
+{
+  "id": "content.asset-manifest",
+  "group": "content",
+  "title": "Asset manifest",
+  "description": "Deduplicates asset paths.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "social.social-snapshot",
+  "group": "social",
+  "title": "Social snapshot",
+  "description": "Creates a social state snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

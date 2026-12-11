@@ -1,0 +1,10 @@
+{
+  "id": "security.rate-limits",
+  "group": "security",
+  "title": "Rate limits",
+  "description": "Calculates remaining request capacity.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

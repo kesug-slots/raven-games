@@ -1,0 +1,10 @@
+{
+  "id": "economy.coin-ledger",
+  "group": "economy",
+  "title": "Coin ledger",
+  "description": "Totals ledger entries and validates affordability.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "performance.event-batching",
+  "group": "performance",
+  "title": "Event batching",
+  "description": "Counts batched events.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

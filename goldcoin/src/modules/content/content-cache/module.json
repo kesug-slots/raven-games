@@ -1,0 +1,10 @@
+{
+  "id": "content.content-cache",
+  "group": "content",
+  "title": "Content cache",
+  "description": "Calculates cache expiry remaining.",
+  "action": "cooldown",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

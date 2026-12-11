@@ -1,0 +1,10 @@
+{
+  "id": "progression.prestige-rules",
+  "group": "progression",
+  "title": "Prestige rules",
+  "description": "Validates a prestige requirement.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

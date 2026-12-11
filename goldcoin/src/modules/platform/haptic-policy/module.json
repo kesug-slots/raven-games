@@ -1,0 +1,10 @@
+{
+  "id": "platform.haptic-policy",
+  "group": "platform",
+  "title": "Haptic policy",
+  "description": "Resolves whether haptic feedback is allowed.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

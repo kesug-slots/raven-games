@@ -1,0 +1,10 @@
+{
+  "id": "platform.connectivity",
+  "group": "platform",
+  "title": "Connectivity",
+  "description": "Combines multiple connectivity signals.",
+  "action": "any",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

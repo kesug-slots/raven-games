@@ -1,0 +1,10 @@
+{
+  "id": "energy.refill-rules",
+  "group": "energy",
+  "title": "Refill rules",
+  "description": "Calculates the amount required to refill energy.",
+  "action": "subtract",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

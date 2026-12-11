@@ -1,0 +1,10 @@
+{
+  "id": "persistence.save-integrity",
+  "group": "persistence",
+  "title": "Save integrity",
+  "description": "Checks a simple checksum field.",
+  "action": "checksum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

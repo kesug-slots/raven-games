@@ -1,0 +1,10 @@
+{
+  "id": "ui.toast-queue",
+  "group": "ui",
+  "title": "Toast queue",
+  "description": "Deduplicates queued toast messages.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

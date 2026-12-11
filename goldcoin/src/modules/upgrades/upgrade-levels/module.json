@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-levels",
+  "group": "upgrades",
+  "title": "Upgrade levels",
+  "description": "Clamps an upgrade level to its supported range.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

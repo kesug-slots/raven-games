@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.purchase-validation",
+  "group": "upgrades",
+  "title": "Purchase validation",
+  "description": "Validates available balance against a price.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

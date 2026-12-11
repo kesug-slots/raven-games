@@ -1,0 +1,10 @@
+{
+  "id": "social.social-feed",
+  "group": "social",
+  "title": "Social feed",
+  "description": "Sorts feed entries by timestamp.",
+  "action": "sortBy",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

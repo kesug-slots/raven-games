@@ -1,0 +1,10 @@
+{
+  "id": "performance.cache-policy",
+  "group": "performance",
+  "title": "Cache policy",
+  "description": "Checks whether an item is fresh.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

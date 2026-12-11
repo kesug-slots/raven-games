@@ -1,0 +1,10 @@
+{
+  "id": "energy.low-energy-alerts",
+  "group": "energy",
+  "title": "Low energy alerts",
+  "description": "Calculates energy remaining below a warning threshold.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.boost-duration",
+  "group": "upgrades",
+  "title": "Boost duration",
+  "description": "Calculates total duration from stacked seconds.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

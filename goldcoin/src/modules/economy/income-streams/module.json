@@ -1,0 +1,10 @@
+{
+  "id": "economy.income-streams",
+  "group": "economy",
+  "title": "Income streams",
+  "description": "Aggregates multiple income streams.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

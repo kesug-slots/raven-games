@@ -1,0 +1,10 @@
+{
+  "id": "social.reactions",
+  "group": "social",
+  "title": "Reactions",
+  "description": "Counts unique reaction types.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

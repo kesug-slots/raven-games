@@ -1,0 +1,10 @@
+{
+  "id": "persistence.snapshot-restore",
+  "group": "persistence",
+  "title": "Snapshot restore",
+  "description": "Creates a restored state from a snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

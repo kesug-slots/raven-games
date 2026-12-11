@@ -1,0 +1,10 @@
+{
+  "id": "platform.viewport-sync",
+  "group": "platform",
+  "title": "Viewport sync",
+  "description": "Clamps visual viewport height.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

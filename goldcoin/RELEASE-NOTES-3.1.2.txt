@@ -1,0 +1,8 @@
+GoldCoin 3.1.2 — Expanded Source Architecture
+
+- Preserved the 3.1.1 production game runtime and its tap/energy performance fixes.
+- Added 208 independent source modules across 13 domains, each with its own module folder, JavaScript entrypoint and JSON metadata.
+- Added a searchable module catalog and optional Node.js self-test runner.
+- Kept the established public website and Telegram Mini App URL unchanged: https://kesug-slots.github.io/raven-games/kesug%20slots.html
+- Preserved the GoldCoin PWA identity, scoped install entrypoint, save key and existing player progress format.
+- No Node.js, npm, build step or backend is required to play or publish the game.

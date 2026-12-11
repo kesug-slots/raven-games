@@ -1,0 +1,10 @@
+{
+  "id": "persistence.transaction-queue",
+  "group": "persistence",
+  "title": "Transaction queue",
+  "description": "Counts queued write operations.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

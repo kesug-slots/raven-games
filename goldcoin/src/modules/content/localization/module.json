@@ -1,0 +1,10 @@
+{
+  "id": "content.localization",
+  "group": "content",
+  "title": "Localization",
+  "description": "Normalizes a locale identifier.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

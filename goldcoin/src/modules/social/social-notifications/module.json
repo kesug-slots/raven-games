@@ -1,0 +1,10 @@
+{
+  "id": "social.social-notifications",
+  "group": "social",
+  "title": "Social notifications",
+  "description": "Deduplicates social notification IDs.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

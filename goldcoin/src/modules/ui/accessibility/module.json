@@ -1,0 +1,10 @@
+{
+  "id": "ui.accessibility",
+  "group": "ui",
+  "title": "Accessibility",
+  "description": "Checks required accessible labels.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

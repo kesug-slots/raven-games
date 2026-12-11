@@ -1,0 +1,10 @@
+{
+  "id": "persistence.quota-checks",
+  "group": "persistence",
+  "title": "Quota checks",
+  "description": "Calculates remaining storage quota.",
+  "action": "subtract",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

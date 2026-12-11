@@ -1,0 +1,10 @@
+{
+  "id": "economy.reward-claims",
+  "group": "economy",
+  "title": "Reward claims",
+  "description": "Calculates claimable reward totals.",
+  "action": "percentOf",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

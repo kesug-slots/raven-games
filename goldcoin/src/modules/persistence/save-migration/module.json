@@ -1,0 +1,10 @@
+{
+  "id": "persistence.save-migration",
+  "group": "persistence",
+  "title": "Save migration",
+  "description": "Merges migrated fields into defaults.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

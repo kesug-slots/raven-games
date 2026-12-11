@@ -1,0 +1,10 @@
+{
+  "id": "security.abuse-guards",
+  "group": "security",
+  "title": "Abuse guards",
+  "description": "Checks a configurable numeric threshold.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "progression.progression-snapshot",
+  "group": "progression",
+  "title": "Progression snapshot",
+  "description": "Creates a normalized progression snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

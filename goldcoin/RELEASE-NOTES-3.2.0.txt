@@ -1,0 +1,9 @@
+GoldCoin 3.2.0 — GoldCoin Studio
+
+- Added browser-based 3D scene editor using Three.js r187.
+- Added outliner, object selection, transform gizmos, inspector, material controls, primitive creation, GLB import/export.
+- Added interface, gameplay, animation and asset editing workspaces.
+- Added local autosave, undo/redo, JSON project import/export.
+- Added runtime bridge to apply same-origin Studio settings to the game.
+- Main game remains free of Three.js; heavy 3D engine loads only in the Studio.
+- No Node.js/npm/build step required for the project.

@@ -1,0 +1,10 @@
+{
+  "id": "platform.visibility-events",
+  "group": "platform",
+  "title": "Visibility events",
+  "description": "Checks whether page is visible.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "audio.audio-snapshot",
+  "group": "audio",
+  "title": "Audio snapshot",
+  "description": "Creates an audio preference snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

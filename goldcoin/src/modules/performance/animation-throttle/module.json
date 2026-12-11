@@ -1,0 +1,10 @@
+{
+  "id": "performance.animation-throttle",
+  "group": "performance",
+  "title": "Animation throttle",
+  "description": "Scales animation work based on visibility.",
+  "action": "multiply",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ui.input-validation",
+  "group": "ui",
+  "title": "Input validation",
+  "description": "Validates required input values.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

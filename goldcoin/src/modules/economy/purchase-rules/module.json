@@ -1,0 +1,10 @@
+{
+  "id": "economy.purchase-rules",
+  "group": "economy",
+  "title": "Purchase rules",
+  "description": "Checks whether a virtual purchase can be completed.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ui.theme-tokens",
+  "group": "ui",
+  "title": "Theme tokens",
+  "description": "Merges theme overrides with defaults.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

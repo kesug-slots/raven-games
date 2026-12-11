@@ -1,0 +1,10 @@
+{
+  "id": "economy.spending-limits",
+  "group": "economy",
+  "title": "Spending limits",
+  "description": "Caps spendable amounts to configured limits.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "persistence.recovery",
+  "group": "persistence",
+  "title": "Recovery",
+  "description": "Clamps recovered progress to valid bounds.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

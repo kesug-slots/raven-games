@@ -1,0 +1,10 @@
+{
+  "id": "profile.locale-settings",
+  "group": "profile",
+  "title": "Locale settings",
+  "description": "Normalizes locale tags.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

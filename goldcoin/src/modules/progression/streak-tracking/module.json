@@ -1,0 +1,10 @@
+{
+  "id": "progression.streak-tracking",
+  "group": "progression",
+  "title": "Streak tracking",
+  "description": "Calculates current streak progress.",
+  "action": "increment",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

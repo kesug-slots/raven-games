@@ -1,0 +1,10 @@
+{
+  "id": "performance.frame-scheduler",
+  "group": "performance",
+  "title": "Frame scheduler",
+  "description": "Normalizes a frame interval.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

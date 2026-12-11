@@ -1,0 +1,10 @@
+{
+  "id": "progression.next-level",
+  "group": "progression",
+  "title": "Next level",
+  "description": "Calculates remaining experience to a target.",
+  "action": "subtract",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "economy.price-curves",
+  "group": "economy",
+  "title": "Price curves",
+  "description": "Calculates a simple exponential price curve.",
+  "action": "costGrowth",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

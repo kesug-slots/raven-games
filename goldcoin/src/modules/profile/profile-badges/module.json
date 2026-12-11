@@ -1,0 +1,10 @@
+{
+  "id": "profile.profile-badges",
+  "group": "profile",
+  "title": "Profile badges",
+  "description": "Counts distinct profile badges.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

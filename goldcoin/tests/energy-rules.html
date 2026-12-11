@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GoldCoin · Energy tests</title>
+<style>body{font:16px system-ui;background:#101722;color:#edf4ff;padding:24px;max-width:760px;margin:auto}li{padding:7px 0}.ok{color:#69d7a8}.fail{color:#ff8585}</style></head>
+<body><h1>GoldCoin · проверка энергии</h1><p>Автоматическая проверка правил расхода энергии на тап.</p><ol id="results"></ol><script type="module">
+import { TAP_ENERGY_COST, canAffordTap, energyAfterTap } from '../js/game/energy-rules.js';
+const cases = [
+  ['1500 энергии — тап разрешён', canAffordTap(1500) === true],
+  ['4 энергии — последний тап разрешён', canAffordTap(4) === true],
+  ['3.99 энергии — тап запрещён', canAffordTap(3.99) === false],
+  ['0 энергии — тап запрещён', canAffordTap(0) === false],
+  ['стоимость тапа равна 4', TAP_ENERGY_COST === 4],
+  ['после тапа с 4 остаётся 0', energyAfterTap(4) === 0],
+  ['отрицательная энергия не возникает', energyAfterTap(2) === 0]
+];
+const root = document.getElementById('results');
+for (const [label, passed] of cases) { const li=document.createElement('li'); li.textContent=(passed?'PASS — ':'FAIL — ')+label; li.className=passed?'ok':'fail'; root.append(li); }
+const failed = cases.filter(([,passed])=>!passed).length;
+const summary = document.createElement('p'); summary.textContent = `${cases.length-failed}/${cases.length} проверок пройдено`; summary.className=failed?'fail':'ok'; root.after(summary);
+if (failed) throw new Error(`${failed} energy test(s) failed`);
+</script></body></html>

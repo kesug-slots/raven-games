@@ -1,0 +1,10 @@
+{
+  "id": "economy.earnings-summary",
+  "group": "economy",
+  "title": "Earnings summary",
+  "description": "Aggregates earnings over a list of entries.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

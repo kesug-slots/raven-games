@@ -1,0 +1,10 @@
+{
+  "id": "audio.sound-catalog",
+  "group": "audio",
+  "title": "Sound catalog",
+  "description": "Deduplicates sound identifiers.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "security.origin-policy",
+  "group": "security",
+  "title": "Origin policy",
+  "description": "Checks whether an origin is allowed.",
+  "action": "any",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "progression.unlock-checks",
+  "group": "progression",
+  "title": "Unlock checks",
+  "description": "Checks a numeric unlock requirement.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

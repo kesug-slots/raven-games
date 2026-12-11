@@ -1,0 +1,10 @@
+{
+  "id": "audio.sound-availability",
+  "group": "audio",
+  "title": "Sound availability",
+  "description": "Checks if a requested sound exists.",
+  "action": "any",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

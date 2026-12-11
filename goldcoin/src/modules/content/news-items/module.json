@@ -1,0 +1,10 @@
+{
+  "id": "content.news-items",
+  "group": "content",
+  "title": "News items",
+  "description": "Sorts news records by timestamp.",
+  "action": "sortBy",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

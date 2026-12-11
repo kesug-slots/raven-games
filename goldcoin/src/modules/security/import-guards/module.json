@@ -1,0 +1,10 @@
+{
+  "id": "security.import-guards",
+  "group": "security",
+  "title": "Import guards",
+  "description": "Checks imported file size limits.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

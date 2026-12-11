@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.effect-stacking",
+  "group": "upgrades",
+  "title": "Effect stacking",
+  "description": "Combines multiple additive effects.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

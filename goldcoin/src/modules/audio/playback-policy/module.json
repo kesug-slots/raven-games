@@ -1,0 +1,10 @@
+{
+  "id": "audio.playback-policy",
+  "group": "audio",
+  "title": "Playback policy",
+  "description": "Checks if playback is allowed.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ui.list-virtualization",
+  "group": "ui",
+  "title": "List virtualization",
+  "description": "Calculates a visible list window.",
+  "action": "window",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

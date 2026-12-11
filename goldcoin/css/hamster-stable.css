@@ -1,0 +1,28 @@
+/* GoldCoin 3.1.8 — stable lightweight hamster stage. No 3D transforms or pointer parallax. */
+.hamster-stage {
+  perspective: none !important;
+  transform-style: flat !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hamster-stage #hamster {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 80%;
+  height: 88%;
+  object-fit: contain;
+  object-position: center bottom;
+  margin: 0 auto;
+  filter: none !important;
+  transform: none !important;
+  transition: transform 110ms ease-out;
+  backface-visibility: visible;
+  will-change: auto;
+}
+.hamster-stage:active #hamster {
+  transform: scale(.985) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hamster-stage #hamster { transition: none !important; }
+}

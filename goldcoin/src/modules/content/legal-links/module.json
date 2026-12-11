@@ -1,0 +1,10 @@
+{
+  "id": "content.legal-links",
+  "group": "content",
+  "title": "Legal links",
+  "description": "Checks for required legal links.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

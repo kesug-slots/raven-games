@@ -1,0 +1,10 @@
+{
+  "id": "profile.profile-merge",
+  "group": "profile",
+  "title": "Profile merge",
+  "description": "Merges two profile records.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

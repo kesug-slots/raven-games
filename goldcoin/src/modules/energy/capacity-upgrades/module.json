@@ -1,0 +1,10 @@
+{
+  "id": "energy.capacity-upgrades",
+  "group": "energy",
+  "title": "Capacity upgrades",
+  "description": "Calculates a capacity increase.",
+  "action": "increment",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

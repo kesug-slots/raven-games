@@ -1,0 +1,10 @@
+{
+  "id": "audio.playback-queue",
+  "group": "audio",
+  "title": "Playback queue",
+  "description": "Counts pending audio entries.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-snapshots",
+  "group": "upgrades",
+  "title": "Upgrade snapshots",
+  "description": "Normalizes upgrade state.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

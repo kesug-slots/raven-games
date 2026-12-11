@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.quick-buy",
+  "group": "upgrades",
+  "title": "Quick buy",
+  "description": "Calculates how many levels are affordable.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

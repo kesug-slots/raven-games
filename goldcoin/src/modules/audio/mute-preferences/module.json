@@ -1,0 +1,10 @@
+{
+  "id": "audio.mute-preferences",
+  "group": "audio",
+  "title": "Mute preferences",
+  "description": "Resolves effective mute state.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

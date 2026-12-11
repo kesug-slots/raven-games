@@ -1,0 +1,10 @@
+{
+  "id": "progression.quest-progress",
+  "group": "progression",
+  "title": "Quest progress",
+  "description": "Calculates quest completion percentage.",
+  "action": "progress",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

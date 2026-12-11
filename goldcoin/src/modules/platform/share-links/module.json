@@ -1,0 +1,10 @@
+{
+  "id": "platform.share-links",
+  "group": "platform",
+  "title": "Share links",
+  "description": "Normalizes a share URL string.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

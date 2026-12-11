@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-refunds",
+  "group": "upgrades",
+  "title": "Upgrade refunds",
+  "description": "Calculates a percentage refund.",
+  "action": "percentOf",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

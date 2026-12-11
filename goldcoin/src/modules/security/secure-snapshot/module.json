@@ -1,0 +1,10 @@
+{
+  "id": "security.secure-snapshot",
+  "group": "security",
+  "title": "Secure snapshot",
+  "description": "Creates a filtered security snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

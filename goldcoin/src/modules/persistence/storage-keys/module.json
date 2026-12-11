@@ -1,0 +1,10 @@
+{
+  "id": "persistence.storage-keys",
+  "group": "persistence",
+  "title": "Storage keys",
+  "description": "Normalizes a storage key.",
+  "action": "sanitizeKey",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

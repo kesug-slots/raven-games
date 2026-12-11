@@ -1,0 +1,10 @@
+{
+  "id": "energy.cooldowns",
+  "group": "energy",
+  "title": "Cooldowns",
+  "description": "Calculates remaining cooldown time.",
+  "action": "cooldown",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

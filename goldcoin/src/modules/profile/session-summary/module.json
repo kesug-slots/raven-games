@@ -1,0 +1,10 @@
+{
+  "id": "profile.session-summary",
+  "group": "profile",
+  "title": "Session summary",
+  "description": "Calculates session duration per second rate.",
+  "action": "rate",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

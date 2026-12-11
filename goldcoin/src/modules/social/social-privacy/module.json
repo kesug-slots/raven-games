@@ -1,0 +1,10 @@
+{
+  "id": "social.social-privacy",
+  "group": "social",
+  "title": "Social privacy",
+  "description": "Resolves privacy visibility.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

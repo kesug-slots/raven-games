@@ -1,0 +1,10 @@
+{
+  "id": "energy.activity-gates",
+  "group": "energy",
+  "title": "Activity gates",
+  "description": "Checks whether enough energy is available.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

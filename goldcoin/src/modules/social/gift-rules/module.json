@@ -1,0 +1,10 @@
+{
+  "id": "social.gift-rules",
+  "group": "social",
+  "title": "Gift rules",
+  "description": "Checks whether a gift is affordable.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

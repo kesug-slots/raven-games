@@ -1,0 +1,10 @@
+{
+  "id": "persistence.storage-fallback",
+  "group": "persistence",
+  "title": "Storage fallback",
+  "description": "Selects the first available storage backend.",
+  "action": "selectFirst",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

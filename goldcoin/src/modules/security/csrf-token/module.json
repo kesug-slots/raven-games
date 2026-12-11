@@ -1,0 +1,10 @@
+{
+  "id": "security.csrf-token",
+  "group": "security",
+  "title": "Request token",
+  "description": "Compares submitted request token values.",
+  "action": "equalTokens",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

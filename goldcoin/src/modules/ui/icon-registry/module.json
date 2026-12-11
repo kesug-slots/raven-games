@@ -1,0 +1,10 @@
+{
+  "id": "ui.icon-registry",
+  "group": "ui",
+  "title": "Icon registry",
+  "description": "Deduplicates icon identifiers.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

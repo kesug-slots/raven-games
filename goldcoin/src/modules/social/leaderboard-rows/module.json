@@ -1,0 +1,10 @@
+{
+  "id": "social.leaderboard-rows",
+  "group": "social",
+  "title": "Leaderboard rows",
+  "description": "Sorts leaderboard values.",
+  "action": "sortBy",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

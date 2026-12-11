@@ -1,0 +1,10 @@
+{
+  "id": "energy.stamina-caps",
+  "group": "energy",
+  "title": "Stamina caps",
+  "description": "Applies the maximum energy capacity.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

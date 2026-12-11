@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-sort",
+  "group": "upgrades",
+  "title": "Upgrade sort",
+  "description": "Sorts numeric upgrade values.",
+  "action": "sortNumbers",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

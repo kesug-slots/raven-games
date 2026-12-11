@@ -1,0 +1,10 @@
+{
+  "id": "audio.sound-presets",
+  "group": "audio",
+  "title": "Sound presets",
+  "description": "Merges sound preset overrides.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

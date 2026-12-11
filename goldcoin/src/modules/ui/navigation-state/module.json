@@ -1,0 +1,10 @@
+{
+  "id": "ui.navigation-state",
+  "group": "ui",
+  "title": "Navigation state",
+  "description": "Normalizes the selected navigation index.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,11 @@
+GoldCoin 3.1.7 — In-Game Scroll-Driven Experience
+
+- Moved the cinematic scroll-driven scene into the actual Home screen, below the existing game dashboard.
+- The user now scrolls inside the game page to see the coin assemble, rotate, transition to the hamster mascot, and reveal the final GoldCoin composition.
+- Added live balance and level values to the scene.
+- Anime.js is loaded lazily to scrub decorative orbit/glint animation; native requestAnimationFrame scroll progress remains the fallback.
+- Updates are paused when the scene is outside the viewport or the document is hidden.
+- Added reduced-motion and Save-Data handling.
+- Kept the canonical game/PWA/Telegram URL unchanged: https://kesug-slots.github.io/raven-games/kesug%20slots.html
+- The previous /intro/ route now redirects into the in-game scene for compatibility; it is no longer a separate promo page.
+- No changes to coin balance, energy rules, economy, or save format.

@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.unlock-prerequisites",
+  "group": "upgrades",
+  "title": "Unlock prerequisites",
+  "description": "Checks whether all requirements are present.",
+  "action": "all",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

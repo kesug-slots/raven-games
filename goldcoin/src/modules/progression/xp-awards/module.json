@@ -1,0 +1,10 @@
+{
+  "id": "progression.xp-awards",
+  "group": "progression",
+  "title": "XP awards",
+  "description": "Totals experience awarded by activity.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "platform.webview-capabilities",
+  "group": "platform",
+  "title": "WebView capabilities",
+  "description": "Counts detected browser capabilities.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

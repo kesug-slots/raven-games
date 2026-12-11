@@ -1,0 +1,10 @@
+{
+  "id": "persistence.save-schema",
+  "group": "persistence",
+  "title": "Save schema",
+  "description": "Checks required save fields.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

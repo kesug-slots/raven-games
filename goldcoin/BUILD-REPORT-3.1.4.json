@@ -1,0 +1,18 @@
+{
+  "version": "3.1.4",
+  "canonical_url": "https://kesug-slots.github.io/raven-games/kesug%20slots.html",
+  "files_before_zip": 627,
+  "directories": 311,
+  "animation_engines": {
+    "gsap": "3.15.1",
+    "animejs": "5.0.1",
+    "popmotion": "11.0.5",
+    "motion": "15.0.2",
+    "motionThree": "15.0.2",
+    "mojs": "1.7.1",
+    "vivus": "0.4.6"
+  },
+  "hamster_renderer": "WebGL 1 procedural low-poly; no Three.js dependency; WebP fallback",
+  "third_party_bundles_vendored": false,
+  "note": "Pinned CDN adapters and lazy loaders are included; upstream bundles load on first use."
+}

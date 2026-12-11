@@ -1,0 +1,10 @@
+{
+  "id": "persistence.backup-export",
+  "group": "persistence",
+  "title": "Backup export",
+  "description": "Builds a backup metadata record.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

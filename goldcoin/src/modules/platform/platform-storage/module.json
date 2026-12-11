@@ -1,0 +1,10 @@
+{
+  "id": "platform.platform-storage",
+  "group": "platform",
+  "title": "Platform storage",
+  "description": "Merges platform storage capabilities.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

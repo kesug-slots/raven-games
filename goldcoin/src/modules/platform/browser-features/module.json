@@ -1,0 +1,10 @@
+{
+  "id": "platform.browser-features",
+  "group": "platform",
+  "title": "Browser features",
+  "description": "Counts supported browser features.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

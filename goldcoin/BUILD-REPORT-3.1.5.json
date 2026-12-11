@@ -1,0 +1,14 @@
+{
+  "version": "3.1.5",
+  "canonical_url": "https://kesug-slots.github.io/raven-games/kesug%20slots.html",
+  "file_count": 634,
+  "directory_count": 311,
+  "hamster_asset": "goldcoin/assets/hamster.webp",
+  "hamster_asset_dimensions": "960x1050 RGBA WebP",
+  "hamster_live_renderer": "3D-rendered transparent mascot with CSS perspective/parallax",
+  "hamster_motion": "pointer/tap event-driven, reduced-motion aware, no permanent loop",
+  "webgl_live": false,
+  "legacy_low_poly_prototype": "goldcoin/src/graphics/hamster3d/renderer-experimental-webgl.js (development reference only; not loaded or precached)",
+  "gameplay_changed": false,
+  "save_format_changed": false
+}

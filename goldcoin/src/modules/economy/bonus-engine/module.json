@@ -1,0 +1,10 @@
+{
+  "id": "economy.bonus-engine",
+  "group": "economy",
+  "title": "Bonus engine",
+  "description": "Combines additive rewards and limited bonus multipliers.",
+  "action": "add",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "profile.user-preferences",
+  "group": "profile",
+  "title": "User preferences",
+  "description": "Merges preference overrides.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

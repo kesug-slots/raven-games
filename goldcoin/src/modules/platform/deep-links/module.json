@@ -1,0 +1,10 @@
+{
+  "id": "platform.deep-links",
+  "group": "platform",
+  "title": "Deep links",
+  "description": "Checks required deep-link parameters.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

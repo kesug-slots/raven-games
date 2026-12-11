@@ -1,0 +1,10 @@
+{
+  "id": "security.audit-events",
+  "group": "security",
+  "title": "Audit events",
+  "description": "Counts audit event entries.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

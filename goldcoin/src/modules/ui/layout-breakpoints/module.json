@@ -1,0 +1,10 @@
+{
+  "id": "ui.layout-breakpoints",
+  "group": "ui",
+  "title": "Layout breakpoints",
+  "description": "Selects a breakpoint from viewport width.",
+  "action": "selectFirst",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

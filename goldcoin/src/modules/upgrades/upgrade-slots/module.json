@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-slots",
+  "group": "upgrades",
+  "title": "Upgrade slots",
+  "description": "Counts configured upgrade slots.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

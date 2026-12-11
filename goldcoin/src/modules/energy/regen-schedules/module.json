@@ -1,0 +1,10 @@
+{
+  "id": "energy.regen-schedules",
+  "group": "energy",
+  "title": "Regen schedules",
+  "description": "Calculates energy regeneration rate.",
+  "action": "rate",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

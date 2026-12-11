@@ -1,0 +1,10 @@
+{
+  "id": "content.announcement-rules",
+  "group": "content",
+  "title": "Announcement rules",
+  "description": "Checks announcement start and end windows.",
+  "action": "all",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

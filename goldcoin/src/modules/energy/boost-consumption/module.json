@@ -1,0 +1,10 @@
+{
+  "id": "energy.boost-consumption",
+  "group": "energy",
+  "title": "Boost consumption",
+  "description": "Calculates the total energy consumed by a boost.",
+  "action": "multiply",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

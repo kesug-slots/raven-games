@@ -1,0 +1,10 @@
+{
+  "id": "security.permission-checks",
+  "group": "security",
+  "title": "Permission checks",
+  "description": "Checks whether a permission is granted.",
+  "action": "all",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

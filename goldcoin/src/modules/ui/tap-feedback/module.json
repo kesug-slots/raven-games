@@ -1,0 +1,10 @@
+{
+  "id": "ui.tap-feedback",
+  "group": "ui",
+  "title": "Tap feedback",
+  "description": "Calculates a feedback strength percentage.",
+  "action": "percentOf",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

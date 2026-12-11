@@ -1,0 +1,10 @@
+{
+  "id": "social.friend-stats",
+  "group": "social",
+  "title": "Friend stats",
+  "description": "Totals friend activity values.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

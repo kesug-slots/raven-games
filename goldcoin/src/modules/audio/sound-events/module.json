@@ -1,0 +1,10 @@
+{
+  "id": "audio.sound-events",
+  "group": "audio",
+  "title": "Sound events",
+  "description": "Totals sound event counts.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

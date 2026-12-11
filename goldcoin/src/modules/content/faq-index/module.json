@@ -1,0 +1,10 @@
+{
+  "id": "content.faq-index",
+  "group": "content",
+  "title": "FAQ index",
+  "description": "Counts searchable FAQ entries.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

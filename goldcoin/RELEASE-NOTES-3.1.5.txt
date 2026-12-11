@@ -1,0 +1,10 @@
+GOLDCOIN 3.1.5 — HAMSTER MASCOT REDESIGN
+
+- Replaced the rough placeholder-like hamster with a polished 3D-rendered golden hamster mascot.
+- Added a transparent, locally bundled WebP asset; no external image CDN request is needed.
+- Added lightweight CSS perspective/parallax response to desktop pointer movement and short tap feedback.
+- Removed the low-poly WebGL prototype from the live page to avoid the awkward appearance and unnecessary GPU work; kept its source separately for development reference.
+- No continuous animation loop, model download or WebGL initialization is required by the live mascot.
+- Preserved the GoldCoin gameplay, energy rules, saves, Telegram Mini App URL and canonical address.
+
+The mascot remains visible offline because the transparent WebP is part of the Service Worker app shell.

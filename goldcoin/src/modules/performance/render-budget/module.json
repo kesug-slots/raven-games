@@ -1,0 +1,10 @@
+{
+  "id": "performance.render-budget",
+  "group": "performance",
+  "title": "Render budget",
+  "description": "Caps render work to a frame budget.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

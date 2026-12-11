@@ -1,0 +1,10 @@
+{
+  "id": "performance.visibility-pausing",
+  "group": "performance",
+  "title": "Visibility pausing",
+  "description": "Checks whether work should pause.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

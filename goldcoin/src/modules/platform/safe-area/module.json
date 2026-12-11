@@ -1,0 +1,10 @@
+{
+  "id": "platform.safe-area",
+  "group": "platform",
+  "title": "Safe area",
+  "description": "Calculates usable viewport after insets.",
+  "action": "subtract",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

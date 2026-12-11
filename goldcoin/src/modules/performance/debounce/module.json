@@ -1,0 +1,10 @@
+{
+  "id": "performance.debounce",
+  "group": "performance",
+  "title": "Debounce",
+  "description": "Calculates the next allowed execution time.",
+  "action": "cooldown",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

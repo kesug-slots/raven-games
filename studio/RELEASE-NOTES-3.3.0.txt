@@ -1,0 +1,14 @@
+GOLDCOIN STUDIO 3.3.0
+
+- Added live embedded game preview with a safe editor-selection mode.
+- Added per-element layout editing: background/text colours, width, padding, radius, font size, visibility, X/Y offsets.
+- Added Shift-drag positioning in the live preview and runtime layout rules via same-origin bridge.
+- Added page/text theme colours and strengthened runtime token application.
+- Added hierarchy drag-and-drop parenting and parent selector in the inspector.
+- Added cube, sphere, cylinder, cone, torus, plane, group, point light and directional light creation.
+- Added 3D scene background persistence in autosave, undo/redo and project JSON.
+- Added dedicated hamster GLB export and optional on-demand 3D hamster renderer with WebP fallback.
+- Added Three.js import map and service worker caching for the optional 3D runtime.
+- Expanded the live game design preview to 37 mapped elements across Exchange, Mine, Friends, Earn, News and Profile.
+- Navigation controls remain usable inside the editor preview, so each major game page can be opened and edited.
+- Studio now loads the published runtime preset before local browser overrides, so project-wide settings are visible in a fresh browser.

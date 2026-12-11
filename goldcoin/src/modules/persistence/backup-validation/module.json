@@ -1,0 +1,10 @@
+{
+  "id": "persistence.backup-validation",
+  "group": "persistence",
+  "title": "Backup validation",
+  "description": "Checks backup version and data fields.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "energy.energy-snapshots",
+  "group": "energy",
+  "title": "Energy snapshots",
+  "description": "Creates a normalized energy snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

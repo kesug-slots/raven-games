@@ -1,0 +1,10 @@
+{
+  "id": "economy.upgrade-pricing",
+  "group": "economy",
+  "title": "Upgrade pricing",
+  "description": "Calculates level-scaled upgrade prices.",
+  "action": "costGrowth",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

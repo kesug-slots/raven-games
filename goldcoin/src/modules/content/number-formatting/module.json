@@ -1,0 +1,10 @@
+{
+  "id": "content.number-formatting",
+  "group": "content",
+  "title": "Number formatting",
+  "description": "Rounds a value to display precision.",
+  "action": "round",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

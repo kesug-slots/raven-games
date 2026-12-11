@@ -1,0 +1,10 @@
+{
+  "id": "economy.tap-rewards",
+  "group": "economy",
+  "title": "Tap rewards",
+  "description": "Calculates base and bonus rewards from a tap.",
+  "action": "multiply",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

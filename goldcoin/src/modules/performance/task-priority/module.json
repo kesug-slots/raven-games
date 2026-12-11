@@ -1,0 +1,10 @@
+{
+  "id": "performance.task-priority",
+  "group": "performance",
+  "title": "Task priority",
+  "description": "Sorts tasks by priority.",
+  "action": "sortBy",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "economy.wallet-snapshot",
+  "group": "economy",
+  "title": "Wallet snapshot",
+  "description": "Builds a stable wallet snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

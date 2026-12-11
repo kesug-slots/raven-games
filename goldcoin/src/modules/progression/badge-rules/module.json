@@ -1,0 +1,10 @@
+{
+  "id": "progression.badge-rules",
+  "group": "progression",
+  "title": "Badge rules",
+  "description": "Checks required badge conditions.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

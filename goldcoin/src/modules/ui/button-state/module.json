@@ -1,0 +1,10 @@
+{
+  "id": "ui.button-state",
+  "group": "ui",
+  "title": "Button state",
+  "description": "Resolves enabled state from busy and disabled flags.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

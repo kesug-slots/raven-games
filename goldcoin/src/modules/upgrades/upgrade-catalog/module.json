@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-catalog",
+  "group": "upgrades",
+  "title": "Upgrade catalog",
+  "description": "Removes duplicate upgrade identifiers.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

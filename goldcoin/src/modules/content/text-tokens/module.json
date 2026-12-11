@@ -1,0 +1,10 @@
+{
+  "id": "content.text-tokens",
+  "group": "content",
+  "title": "Text tokens",
+  "description": "Replaces duplicate text-token names.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

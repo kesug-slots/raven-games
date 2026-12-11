@@ -1,0 +1,9 @@
+GoldCoin 3.1.3 — Canonical URL, runtime APIs and security foundations
+
+- The original public URL https://kesug-slots.github.io/raven-games/kesug%20slots.html is now the real game entrypoint and the PWA start URL.
+- PWA manifest, GoldCoin icons and root GoldCoin service worker now share one canonical identity and address.
+- /goldcoin/ remains only as a compatibility redirect; Telegram Mini App URL remains unchanged.
+- Added and wired production runtime APIs: event bus, local economy ledger, reward policy, save import validator, input guard, state/tap anomaly observer, frame batcher, local session metrics, Telegram bridge, device capability checks and PWA migration controller.
+- Import validation now rejects malformed/oversized saves before replacing the current save.
+- Anti-cheat is observe-only. GoldCoin has no authoritative server; local client-side checks cannot make local progress tamper-proof.
+- Existing save key and player data format remain unchanged.

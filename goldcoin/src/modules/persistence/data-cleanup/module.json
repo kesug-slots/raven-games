@@ -1,0 +1,10 @@
+{
+  "id": "persistence.data-cleanup",
+  "group": "persistence",
+  "title": "Data cleanup",
+  "description": "Removes duplicate data identifiers.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

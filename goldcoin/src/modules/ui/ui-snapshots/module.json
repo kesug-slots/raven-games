@@ -1,0 +1,10 @@
+{
+  "id": "ui.ui-snapshots",
+  "group": "ui",
+  "title": "UI snapshots",
+  "description": "Creates a stable UI snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

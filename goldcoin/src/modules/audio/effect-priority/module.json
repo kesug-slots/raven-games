@@ -1,0 +1,10 @@
+{
+  "id": "audio.effect-priority",
+  "group": "audio",
+  "title": "Effect priority",
+  "description": "Sorts audio effects by priority.",
+  "action": "sortBy",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "persistence.dirty-state",
+  "group": "persistence",
+  "title": "Dirty state",
+  "description": "Resolves whether state requires saving.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

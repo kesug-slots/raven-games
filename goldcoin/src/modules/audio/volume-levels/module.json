@@ -1,0 +1,10 @@
+{
+  "id": "audio.volume-levels",
+  "group": "audio",
+  "title": "Volume levels",
+  "description": "Clamps volume to the supported range.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

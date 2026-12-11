@@ -1,0 +1,10 @@
+{
+  "id": "energy.energy-forecast",
+  "group": "energy",
+  "title": "Energy forecast",
+  "description": "Estimates energy after a time interval.",
+  "action": "rate",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

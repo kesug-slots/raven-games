@@ -1,0 +1,10 @@
+GoldCoin 3.1.6 — Scroll-driven Intro
+
+- Added a standalone scroll-driven cinematic intro at /intro/.
+- The scene progresses with page scroll: particle assembly, coin reveal, mascot reveal, and final GoldCoin title.
+- Anime.js onScroll is loaded lazily from a pinned CDN for smooth scrubbing. A native requestAnimationFrame scroll-progress fallback remains available offline or if CDN loading fails.
+- Uses the existing locally bundled GoldCoin hamster WebP and local font files.
+- Added a small entry link from the game home screen to the intro page.
+- Added intro files to the root service worker app shell and offline navigation handling.
+- Kept the canonical game/PWA/Telegram URL unchanged: https://kesug-slots.github.io/raven-games/kesug%20slots.html
+- No changes to game balance, saves, or tap logic.

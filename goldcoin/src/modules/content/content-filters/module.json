@@ -1,0 +1,10 @@
+{
+  "id": "content.content-filters",
+  "group": "content",
+  "title": "Content filters",
+  "description": "Filters entries by enabled state.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

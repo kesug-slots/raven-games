@@ -1,0 +1,10 @@
+{
+  "id": "progression.level-curves",
+  "group": "progression",
+  "title": "Level curves",
+  "description": "Calculates the next level threshold.",
+  "action": "costGrowth",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

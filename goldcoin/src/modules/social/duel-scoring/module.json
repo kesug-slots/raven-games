@@ -1,0 +1,10 @@
+{
+  "id": "social.duel-scoring",
+  "group": "social",
+  "title": "Duel scoring",
+  "description": "Calculates score difference.",
+  "action": "difference",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ui.panel-state",
+  "group": "ui",
+  "title": "Panel state",
+  "description": "Toggles a panel state.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

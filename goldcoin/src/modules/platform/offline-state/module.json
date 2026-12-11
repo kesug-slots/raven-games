@@ -1,0 +1,10 @@
+{
+  "id": "platform.offline-state",
+  "group": "platform",
+  "title": "Offline state",
+  "description": "Normalizes connection state.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "performance.memory-budget",
+  "group": "performance",
+  "title": "Memory budget",
+  "description": "Calculates remaining memory budget.",
+  "action": "subtract",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "content.tutorial-steps",
+  "group": "content",
+  "title": "Tutorial steps",
+  "description": "Calculates tutorial completion percentage.",
+  "action": "progress",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

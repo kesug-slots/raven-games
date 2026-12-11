@@ -1,0 +1,10 @@
+{
+  "id": "content.content-versioning",
+  "group": "content",
+  "title": "Content versioning",
+  "description": "Compares content versions.",
+  "action": "difference",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

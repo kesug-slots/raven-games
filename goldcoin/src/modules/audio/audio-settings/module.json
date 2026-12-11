@@ -1,0 +1,10 @@
+{
+  "id": "audio.audio-settings",
+  "group": "audio",
+  "title": "Audio settings",
+  "description": "Normalizes audio settings.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

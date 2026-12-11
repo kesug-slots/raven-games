@@ -1,0 +1,10 @@
+{
+  "id": "profile.profile-import-validation",
+  "group": "profile",
+  "title": "Profile import validation",
+  "description": "Checks whether required profile fields exist.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

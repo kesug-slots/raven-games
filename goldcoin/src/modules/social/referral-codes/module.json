@@ -1,0 +1,10 @@
+{
+  "id": "social.referral-codes",
+  "group": "social",
+  "title": "Referral codes",
+  "description": "Normalizes referral codes.",
+  "action": "sanitizeKey",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

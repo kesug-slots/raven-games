@@ -1,0 +1,10 @@
+{
+  "id": "social.share-rewards",
+  "group": "social",
+  "title": "Share rewards",
+  "description": "Calculates a bounded share reward.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "content.date-formatting",
+  "group": "content",
+  "title": "Date formatting",
+  "description": "Normalizes a timestamp value.",
+  "action": "round",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

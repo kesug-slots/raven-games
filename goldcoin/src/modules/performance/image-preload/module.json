@@ -1,0 +1,10 @@
+{
+  "id": "performance.image-preload",
+  "group": "performance",
+  "title": "Image preload",
+  "description": "Deduplicates image preload paths.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "security.schema-validation",
+  "group": "security",
+  "title": "Schema validation",
+  "description": "Checks required schema properties.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "profile.profile-reset",
+  "group": "profile",
+  "title": "Profile reset",
+  "description": "Builds a reset profile from defaults.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

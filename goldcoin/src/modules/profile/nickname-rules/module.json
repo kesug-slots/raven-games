@@ -1,0 +1,10 @@
+{
+  "id": "profile.nickname-rules",
+  "group": "profile",
+  "title": "Nickname rules",
+  "description": "Checks required nickname fields.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

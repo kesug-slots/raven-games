@@ -1,0 +1,10 @@
+{
+  "id": "progression.rank-tiers",
+  "group": "progression",
+  "title": "Rank tiers",
+  "description": "Calculates percentage progress through a tier.",
+  "action": "progress",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

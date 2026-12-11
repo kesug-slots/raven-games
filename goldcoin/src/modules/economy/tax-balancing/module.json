@@ -1,0 +1,10 @@
+{
+  "id": "economy.tax-balancing",
+  "group": "economy",
+  "title": "Economy balancing",
+  "description": "Calculates a configurable virtual fee or deduction.",
+  "action": "percentOf",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

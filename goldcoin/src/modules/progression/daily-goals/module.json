@@ -1,0 +1,10 @@
+{
+  "id": "progression.daily-goals",
+  "group": "progression",
+  "title": "Daily goals",
+  "description": "Calculates goal completion progress.",
+  "action": "progress",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

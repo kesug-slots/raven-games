@@ -1,0 +1,10 @@
+{
+  "id": "security.input-sanitizer",
+  "group": "security",
+  "title": "Input sanitizer",
+  "description": "Trims and normalizes untrusted text.",
+  "action": "normalizeText",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

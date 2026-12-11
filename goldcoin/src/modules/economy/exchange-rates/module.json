@@ -1,0 +1,10 @@
+{
+  "id": "economy.exchange-rates",
+  "group": "economy",
+  "title": "Exchange rates",
+  "description": "Converts between virtual coin denominations.",
+  "action": "ratio",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

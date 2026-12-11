@@ -1,0 +1,10 @@
+{
+  "id": "profile.stat-counters",
+  "group": "profile",
+  "title": "Stat counters",
+  "description": "Totals profile statistic counters.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

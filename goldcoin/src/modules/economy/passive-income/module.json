@@ -1,0 +1,10 @@
+{
+  "id": "economy.passive-income",
+  "group": "economy",
+  "title": "Passive income",
+  "description": "Calculates passive coin production over time.",
+  "action": "rate",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

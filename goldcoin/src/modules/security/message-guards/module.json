@@ -1,0 +1,10 @@
+{
+  "id": "security.message-guards",
+  "group": "security",
+  "title": "Message guards",
+  "description": "Checks maximum message length.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

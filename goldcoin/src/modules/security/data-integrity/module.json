@@ -1,0 +1,10 @@
+{
+  "id": "security.data-integrity",
+  "group": "security",
+  "title": "Data integrity",
+  "description": "Compares expected and actual fingerprints.",
+  "action": "checksum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

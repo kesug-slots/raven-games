@@ -1,0 +1,10 @@
+{
+  "id": "profile.privacy-preferences",
+  "group": "profile",
+  "title": "Privacy preferences",
+  "description": "Applies a boolean privacy setting.",
+  "action": "toggle",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

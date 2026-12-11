@@ -1,0 +1,19 @@
+"use strict";
+
+// Independent GoldCoin source module. Not loaded by the production page yet.
+const { createFeatureModule } = require("../../module-core.js");
+
+module.exports = createFeatureModule({
+  "id": "content.help-search",
+  "group": "content",
+  "title": "Help search",
+  "description": "Normalizes a help search phrase.",
+  "action": "normalizeText",
+  "options": {},
+  "test": {
+    "input": {
+      "value": "  Gold   Coin "
+    },
+    "expected": "gold coin"
+  }
+});

@@ -1,0 +1,10 @@
+{
+  "id": "security.url-policy",
+  "group": "security",
+  "title": "URL policy",
+  "description": "Allows only configured URL schemes.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

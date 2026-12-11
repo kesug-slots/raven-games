@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.upgrade-presets",
+  "group": "upgrades",
+  "title": "Upgrade presets",
+  "description": "Merges a preset with user overrides.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "performance.idle-work",
+  "group": "performance",
+  "title": "Idle work",
+  "description": "Calculates remaining idle time.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "profile.profile-export",
+  "group": "profile",
+  "title": "Profile export",
+  "description": "Creates a portable profile snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

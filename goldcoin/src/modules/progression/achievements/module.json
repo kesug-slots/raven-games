@@ -1,0 +1,10 @@
+{
+  "id": "progression.achievements",
+  "group": "progression",
+  "title": "Achievements",
+  "description": "Counts distinct unlocked achievements.",
+  "action": "unique",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

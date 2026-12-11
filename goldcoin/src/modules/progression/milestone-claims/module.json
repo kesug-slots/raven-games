@@ -1,0 +1,10 @@
+{
+  "id": "progression.milestone-claims",
+  "group": "progression",
+  "title": "Milestone claims",
+  "description": "Checks whether a milestone is claimable.",
+  "action": "canAfford",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

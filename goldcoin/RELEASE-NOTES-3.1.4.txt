@@ -1,0 +1,9 @@
+GOLDCOIN 3.1.4 — ANIMATION STACK + LOW-POLY 3D HAMSTER
+
+- Added lazy animation adapters and pinned dependency registry for GSAP, Anime.js, Popmotion, Motion (Framer Motion successor), Motion/Three, mo.js and Vivus.
+- Engines load only when the related animation is used; the base game has CSS/WebGL fallbacks and does not wait for third-party code.
+- Added a procedural low-poly WebGL hamster with WebP fallback, reduced mobile geometry, capped DPR and interaction-driven rendering.
+- Updated Service Worker cache version and added optional CDN caching for the animation engines.
+- Kept the canonical URL, local save key and existing economy/gameplay unchanged.
+
+Note: the CDN versions are pinned but their upstream bundles are not vendored in this ZIP. First load of each optional engine requires internet. After a successful load the service worker/browser cache can keep it for later offline use.

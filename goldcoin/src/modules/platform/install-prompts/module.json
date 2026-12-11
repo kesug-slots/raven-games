@@ -1,0 +1,10 @@
+{
+  "id": "platform.install-prompts",
+  "group": "platform",
+  "title": "Install prompts",
+  "description": "Resolves install prompt availability.",
+  "action": "selectFirst",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

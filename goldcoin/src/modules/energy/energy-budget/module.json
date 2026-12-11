@@ -1,0 +1,10 @@
+{
+  "id": "energy.energy-budget",
+  "group": "energy",
+  "title": "Energy budget",
+  "description": "Clamps current energy to its allowed capacity.",
+  "action": "clamp",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

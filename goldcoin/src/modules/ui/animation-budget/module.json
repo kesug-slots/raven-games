@@ -1,0 +1,10 @@
+{
+  "id": "ui.animation-budget",
+  "group": "ui",
+  "title": "Animation budget",
+  "description": "Caps simultaneous animation work.",
+  "action": "max",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

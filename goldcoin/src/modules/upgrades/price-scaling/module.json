@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.price-scaling",
+  "group": "upgrades",
+  "title": "Price scaling",
+  "description": "Calculates an exponential upgrade price.",
+  "action": "costGrowth",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

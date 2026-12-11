@@ -1,0 +1,10 @@
+{
+  "id": "upgrades.multiplier-rules",
+  "group": "upgrades",
+  "title": "Multiplier rules",
+  "description": "Applies an upgrade multiplier.",
+  "action": "multiply",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

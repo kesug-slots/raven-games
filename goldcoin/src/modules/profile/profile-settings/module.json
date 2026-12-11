@@ -1,0 +1,10 @@
+{
+  "id": "profile.profile-settings",
+  "group": "profile",
+  "title": "Profile settings",
+  "description": "Merges profile settings with defaults.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

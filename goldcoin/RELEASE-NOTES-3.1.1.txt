@@ -1,0 +1,17 @@
+GoldCoin 3.1.1 — RAVEN Games
+11 December 2026
+
+FIXES
+- Fixed false low-energy warnings during fast repeated tapping.
+- Tapping now requires the real energy cost of 4 units.
+- Removed the short tap lock that rejected fast taps.
+- Coalesced UI refresh to one requestAnimationFrame callback.
+- Rate-limited tap haptic/audio feedback.
+- Removed forced-layout coin burst from the hamster tap path.
+- Reduced mascot rendering effects for smoother mobile and Telegram WebView performance.
+- Added separate GoldCoin PWA manifest, icons and worker scope at /goldcoin/.
+- Added a legacy route redirect to the new GoldCoin URL.
+
+COMPATIBILITY
+- Existing game save key and data format remain unchanged.
+- The root RAVEN Games homepage is not overwritten by this update.

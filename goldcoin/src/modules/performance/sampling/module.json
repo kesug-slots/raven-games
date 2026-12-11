@@ -1,0 +1,10 @@
+{
+  "id": "performance.sampling",
+  "group": "performance",
+  "title": "Sampling",
+  "description": "Selects every configured nth sample.",
+  "action": "selectFirst",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

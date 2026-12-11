@@ -1,0 +1,10 @@
+{
+  "id": "persistence.autosave-policy",
+  "group": "persistence",
+  "title": "Autosave policy",
+  "description": "Calculates whether autosave is due.",
+  "action": "cooldown",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

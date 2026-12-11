@@ -1,0 +1,10 @@
+{
+  "id": "security.feature-flags",
+  "group": "security",
+  "title": "Feature flags",
+  "description": "Resolves an enabled feature flag.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

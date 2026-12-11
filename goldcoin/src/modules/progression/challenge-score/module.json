@@ -1,0 +1,10 @@
+{
+  "id": "progression.challenge-score",
+  "group": "progression",
+  "title": "Challenge score",
+  "description": "Totals challenge score entries.",
+  "action": "sum",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

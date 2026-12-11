@@ -1,0 +1,10 @@
+{
+  "id": "content.content-snapshot",
+  "group": "content",
+  "title": "Content snapshot",
+  "description": "Creates a content metadata snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

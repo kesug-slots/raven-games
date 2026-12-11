@@ -1,0 +1,10 @@
+{
+  "id": "persistence.record-versioning",
+  "group": "persistence",
+  "title": "Record versioning",
+  "description": "Increments a stored record version.",
+  "action": "increment",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

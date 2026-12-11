@@ -1,0 +1,10 @@
+{
+  "id": "progression.reward-track",
+  "group": "progression",
+  "title": "Reward track",
+  "description": "Calculates position on a reward track.",
+  "action": "progress",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

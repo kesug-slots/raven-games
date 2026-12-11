@@ -1,0 +1,10 @@
+{
+  "id": "social.club-membership",
+  "group": "social",
+  "title": "Club membership",
+  "description": "Checks membership status.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

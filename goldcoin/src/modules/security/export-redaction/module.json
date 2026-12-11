@@ -1,0 +1,10 @@
+{
+  "id": "security.export-redaction",
+  "group": "security",
+  "title": "Export redaction",
+  "description": "Removes configured private fields.",
+  "action": "redact",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

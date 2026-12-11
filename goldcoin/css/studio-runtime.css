@@ -1,0 +1,11 @@
+/* GoldCoin Studio variables. Only affects selected visual tokens. */
+:root{--gc-motion-duration:110ms;--gc-tap-scale:.985;--gc-ui-scale:1}
+.hamster-stage #hamster{transition-duration:var(--gc-motion-duration)!important}
+.hamster-stage:active #hamster{transform:scale(var(--gc-tap-scale))!important}
+
+:root{--gc-density-factor:1}
+.stat-card,.balance-panel,.level-panel,.tap-card,.side-card,.profile-card,.daily-claim-card,.leaderboard-card{border-radius:var(--gc-radius-card,20px)!important}
+.stat-card,.balance-panel,.level-panel,.tap-card,.side-card,.profile-card,.daily-claim-card,.leaderboard-card{background-color:var(--gc-surface, #171c25)}
+
+.stat-cards{gap:calc(10px * var(--gc-density-factor,1))!important}
+.stat-card{padding:calc(13px * var(--gc-density-factor,1))!important}

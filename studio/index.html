@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <title>GoldCoin Studio 3.3 — редактор проекта</title>
+  <link rel="stylesheet" href="./css/studio.css?v=3.3.0">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+<div class="studio-app">
+  <header class="topbar">
+    <a class="brand" href="../kesug%20slots.html" title="Вернуться в GoldCoin"><span class="brand-mark">G</span><span><b>GOLDCOIN</b><small>STUDIO <i>3.3</i></small></span></a>
+    <div class="project-name"><span class="live-dot"></span><span>GoldCoin Main Project</span><em id="saveState">Локальная копия</em></div>
+    <div class="top-actions">
+      <button class="tool-btn" id="undoBtn" title="Отменить (Ctrl+Z)" disabled>↶</button>
+      <button class="tool-btn" id="redoBtn" title="Повторить (Ctrl+Y)" disabled>↷</button>
+      <button class="top-btn" id="saveBtn">Сохранить</button>
+      <button class="top-btn soft" id="importProjectBtn">Импорт проекта</button>
+      <button class="top-btn soft" id="exportProjectBtn">Экспорт проекта</button>
+      <button class="top-btn gold" id="exportGlbBtn">Экспорт GLB</button>
+      <a class="top-btn game-link" href="../kesug%20slots.html" target="_blank" rel="noopener">Открыть игру ↗</a>
+    </div>
+  </header>
+  <nav class="main-tabs" aria-label="Разделы редактора">
+    <button class="tab active" data-tab="scene"><span>◈</span> 3D Сцена</button>
+    <button class="tab" data-tab="interface"><span>▦</span> Дизайн игры</button>
+    <button class="tab" data-tab="gameplay"><span>◉</span> Игровые правила</button>
+    <button class="tab" data-tab="motion"><span>✳</span> Анимации</button>
+    <button class="tab" data-tab="assets"><span>▧</span> Ресурсы</button>
+    <button class="tab" data-tab="source"><span>⌘</span> Исходники</button>
+    <div class="tabs-spacer"></div><span class="status-pill" id="engineStatus">Загрузка 3D-движка…</span>
+  </nav>
+
+  <main class="main-area">
+    <section class="workspace scene-workspace active" data-workspace="scene">
+      <aside class="panel left-panel">
+        <div class="panel-heading"><div><small>PROJECT</small><h2>Иерархия</h2></div><div class="add-object-tools"><select id="newObjectType" aria-label="Тип нового объекта"><option value="cube">Куб</option><option value="sphere">Сфера</option><option value="cylinder">Цилиндр</option><option value="cone">Конус</option><option value="torus">Тор</option><option value="plane">Плоскость</option><option value="group">Группа</option><option value="light">Точечный свет</option><option value="directional">Направленный свет</option></select><button class="icon-btn" id="addObjectBtn" title="Добавить объект">＋</button></div></div>
+        <div class="tree-tools"><input id="treeSearch" placeholder="Найти объект…"><button id="expandTreeBtn" title="Обновить список">↻</button></div>
+        <div class="outliner" id="outliner"><div class="tree-loading">Создаём сцену…</div></div>
+        <div class="panel-foot"><span class="tiny-dot"></span><span id="objectCount">0 объектов</span></div>
+      </aside>
+
+      <section class="viewport-panel">
+        <div class="viewport-toolbar">
+          <div class="tool-group">
+            <button class="mode-btn active" data-mode="translate" title="Перемещение (W)">✥ <small>Move</small></button>
+            <button class="mode-btn" data-mode="rotate" title="Вращение (E)">⟳ <small>Rotate</small></button>
+            <button class="mode-btn" data-mode="scale" title="Масштаб (R)">⤢ <small>Scale</small></button>
+          </div>
+          <div class="tool-group view-tools">
+            <button class="mini-btn" data-view="perspective">Перспектива</button>
+            <button class="mini-btn" data-view="front">Спереди</button>
+            <button class="mini-btn" data-view="top">Сверху</button>
+            <button class="mini-btn" id="gridToggle">Сетка ✓</button><label class="scene-bg-control" title="Цвет фона 3D-сцены">Фон <input type="color" id="sceneBackground" value="#161d27"></label>
+          </div>
+          <div class="tool-group"><button class="mini-btn" id="focusBtn">В фокус</button><button class="mini-btn" id="resetViewBtn">Сброс камеры</button><button class="mini-btn gold-mini" id="exportHamsterGlbBtn">Экспорт хомяка для игры</button></div>
+        </div>
+        <div class="viewport-wrap" id="viewportWrap">
+          <div id="viewport" aria-label="3D-вид сцены"></div>
+          <div class="viewport-badge"><span class="live-dot"></span> LIVE VIEWPORT <span>•</span> PBR</div>
+          <div class="viewport-help">ЛКМ — вращение камеры · Колёсико — масштаб · Гизмо — трансформация объекта</div>
+          <div class="viewport-center-message" id="webglMessage" hidden>3D-движок не запустился. Открой студию через GitHub Pages по HTTPS и проверь подключение к интернету.</div>
+          <div class="axis-widget"><span>X</span><span>Y</span><span>Z</span></div>
+        </div>
+        <div class="viewport-bottom"><span id="selectionStatus">Ничего не выбрано</span><span>WORLD SPACE</span><span>Three.js r187</span></div>
+      </section>
+
+      <aside class="panel inspector-panel">
+        <div class="panel-heading"><div><small>PROPERTIES</small><h2>Инспектор</h2></div><button class="icon-btn" id="duplicateBtn" title="Дублировать">▢</button></div>
+        <div id="inspector" class="inspector-content"><div class="empty-inspector"><span>◈</span><b>Выбери объект</b><small>Нажми на объект в сцене или в иерархии, чтобы менять его параметры.</small></div></div>
+        <div class="inspector-footer"><button class="danger-btn" id="deleteBtn">Удалить выбранное</button></div>
+      </aside>
+    </section>
+
+    <section class="workspace settings-workspace" data-workspace="interface">
+      <div class="settings-layout">
+        <section class="panel settings-main">
+          <div class="section-title"><small>VISUAL DESIGN</small><h1>Редактор интерфейса</h1><p>Меняй внешний вид GoldCoin. Изменения применятся в игре на этом устройстве сразу после сохранения.</p></div>
+          <div class="setting-grid">
+            <label class="setting-card"><span>Главный акцент</span><small>Золото кнопок, акцентов и прогресс-бара</small><input type="color" id="uiAccent" value="#d8b66b"></label>
+            <label class="setting-card"><span>Фон карточек</span><small>Основная поверхность интерфейса</small><input type="color" id="uiSurface" value="#171c25"></label>
+            <label class="setting-card"><span>Приподнятые панели</span><small>Поля и вложенные блоки</small><input type="color" id="uiRaised" value="#1d2430"></label><label class="setting-card"><span>Цвет текста</span><small>Основные надписи</small><input type="color" id="uiText" value="#f5f7fb"></label><label class="setting-card"><span>Фон страницы</span><small>Общий фон игры</small><input type="color" id="uiPage" value="#0e121a"></label>
+            <label class="setting-card"><span>Скругление карточек</span><output id="radiusValue">20 px</output><input type="range" id="uiRadius" min="8" max="32" value="20"></label>
+            <label class="setting-card"><span>Масштаб интерфейса</span><output id="scaleValue">100%</output><input type="range" id="uiScale" min="85" max="115" value="100"></label>
+            <label class="setting-card"><span>Плотность карточек</span><output id="densityValue">Обычная</output><input type="range" id="uiDensity" min="0" max="2" value="1" step="1"></label>
+          </div>
+          <div class="custom-css-card"><div><b>Тексты главного экрана</b><small>Изменения применяются к экрану Exchange. Другие тексты остаются в исходниках.</small></div><label class="range-line"><span>Надзаголовок</span><input type="text" id="brandingEyebrow" value="ТВОЯ МОНЕТНАЯ ИМПЕРИЯ"></label><label class="range-line"><span>Подзаголовок</span><input type="text" id="brandingSubtitle" value="Нажимай, развивайся и поднимайся по лигам."></label><label class="range-line"><span>Текст кнопки тапа</span><input type="text" id="brandingTapLabel" value="Получить"></label><button class="top-btn soft" id="applyBrandingBtn">Применить тексты</button></div>
+          <div class="custom-css-card"><div><b>Дополнительный CSS</b><small>Для точечной настройки стилей. Скрипты сюда не вставляются.</small></div><textarea id="customCss" spellcheck="false" placeholder=".balance-panel { border-radius: 24px; }"></textarea><button class="top-btn soft" id="applyCssBtn">Применить CSS</button></div>
+        </section>
+        <section class="panel preview-panel live-preview-panel">
+          <div class="panel-heading"><div><small>LIVE GAME CANVAS</small><h2>Редактор макета</h2></div><span class="preview-tag">LIVE</span></div>
+          <div class="preview-frame-wrap"><iframe id="gamePreviewFrame" title="Живой предпросмотр GoldCoin" src="../kesug%20slots.html?studioPreview=1" loading="eager"></iframe><div class="preview-frame-note">Переключай разделы игры прямо в предпросмотре. Нажми на элемент для выбора, удерживай Shift и перетаскивай его для перемещения.</div></div>
+          <div class="layout-inspector">
+            <div class="layout-selected-head"><b id="layoutSelectionLabel">Элемент не выбран</b><button class="mini-btn" id="layoutResetBtn" type="button">Сбросить</button></div>
+            <div class="layout-fields">
+              <label>Фон <input type="color" id="layoutBackground" value="#171c25"></label>
+              <label>Текст <input type="color" id="layoutColor" value="#f5f7fb"></label>
+              <label>Радиус <input type="range" id="layoutRadius" min="0" max="48" value="18"><output id="layoutRadiusOut">18 px</output></label>
+              <label>Внутренний отступ <input type="range" id="layoutPadding" min="0" max="40" value="12"><output id="layoutPaddingOut">12 px</output></label>
+              <label>Ширина <input type="range" id="layoutWidth" min="40" max="100" value="100"><output id="layoutWidthOut">100%</output></label>
+              <label>Размер текста <input type="range" id="layoutFont" min="8" max="34" value="14"><output id="layoutFontOut">14 px</output></label>
+              <label>Сдвиг X <input type="range" id="layoutX" min="-180" max="180" value="0"><output id="layoutXOut">0 px</output></label>
+              <label>Сдвиг Y <input type="range" id="layoutY" min="-180" max="180" value="0"><output id="layoutYOut">0 px</output></label>
+              <label class="layout-hide-toggle"><span>Скрыть элемент</span><input type="checkbox" id="layoutHidden"></label>
+            </div>
+            <p class="muted-note">Изменения применяются сразу в предпросмотре и сохраняются локально. Для публикации экспортируй runtime-конфиг.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="workspace settings-workspace" data-workspace="gameplay">
+      <div class="settings-layout single">
+        <section class="panel settings-main">
+          <div class="section-title"><small>GAME DESIGN</small><h1>Игровые правила</h1><p>Меняй основные коэффициенты GoldCoin. Значения ограничены безопасным диапазоном и не изменяют сохранённые монеты игрока.</p></div>
+          <div class="setting-grid gameplay-grid">
+            <label class="setting-card"><span>Множитель дохода за тап</span><output id="tapMultiplierValue">1,00×</output><input type="range" id="tapMultiplier" min="0.25" max="5" step="0.05" value="1"></label>
+            <label class="setting-card"><span>Расход энергии за тап</span><output id="energyCostValue">4</output><input type="range" id="energyCost" min="0" max="20" step="0.5" value="4"></label>
+            <label class="setting-card"><span>Скорость восстановления энергии</span><output id="regenValue">1,00×</output><input type="range" id="regenMultiplier" min="0.25" max="4" step="0.05" value="1"></label>
+            <label class="setting-card"><span>Вместимость энергии</span><output id="capacityValue">1,00×</output><input type="range" id="energyCapacity" min="1" max="4" step="0.1" value="1"></label>
+            <label class="setting-card"><span>Множитель Boost</span><output id="boostValue">2,00×</output><input type="range" id="boostMultiplier" min="1" max="5" step="0.1" value="2"></label>
+          </div>
+          <div class="warning-card"><span>ⓘ</span><div><b>Важно про баланс</b><p>Изменения применяются локально в браузере. Чтобы одинаковые правила получили все игроки после публикации, нажми «Экспорт runtime-конфига» и добавь экспортированный файл в репозиторий. Изменение коэффициентов не выдаёт игрокам монеты и не редактирует их сохранения.</p></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="workspace settings-workspace" data-workspace="motion">
+      <div class="settings-layout single">
+        <section class="panel settings-main">
+          <div class="section-title"><small>MOTION DESIGN</small><h1>Анимации игры</h1><p>Настрой отдачу на тап и плавность интерфейса, не включая тяжёлую постоянную 3D-анимацию.</p></div>
+          <div class="setting-grid">
+            <label class="setting-card"><span>Сила сжатия хомяка</span><output id="tapScaleValue">98,5%</output><input type="range" id="tapScale" min="0.94" max="1" step="0.005" value="0.985"></label>
+            <label class="setting-card"><span>Длительность реакции</span><output id="tapDurationValue">110 мс</output><input type="range" id="tapDuration" min="60" max="300" step="5" value="110"></label>
+            <label class="setting-card"><span>Плавность интерфейса</span><output id="motionSpeedValue">1,00×</output><input type="range" id="motionSpeed" min="0.5" max="2" step="0.05" value="1"></label>
+          </div>
+          <div class="demo-stage"><div class="demo-orb" id="demoOrb">G</div><div><b>Проверка реакции</b><small>Нажми кнопку, чтобы посмотреть выбранную анимацию.</small><button class="top-btn gold" id="motionPreviewBtn">Предпросмотр</button></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="workspace settings-workspace" data-workspace="assets">
+      <div class="settings-layout single">
+        <section class="panel settings-main">
+          <div class="section-title"><small>ASSET MANAGER</small><h1>Ресурсы игры</h1><p>Загружай собственные изображения хомяка и экспортируй модель из 3D-сцены. Новые файлы не отправляются на сервер — они остаются в твоём браузере до экспорта.</p></div>
+          <div class="asset-layout"><div class="asset-preview"><img id="assetHamsterPreview" src="../goldcoin/assets/hamster.webp" alt="Текущий хомяк"><span>HAMSTER / MAIN CHARACTER</span></div><div class="asset-actions"><label class="upload-box"><input type="file" id="hamsterUpload" accept="image/png,image/jpeg,image/webp"><b>＋ Загрузить изображение</b><small>PNG, JPG или WebP · до 1,5 МБ для локального применения</small></label><label class="studio-enable-3d"><input type="checkbox" id="use3DHamster"> Использовать GLB-хомяка в игре</label><small class="muted-note">После экспорта модели скопируй <code>hamster-custom.glb</code> в <code>goldcoin/assets/</code>.</small><button class="top-btn soft" id="resetHamsterBtn">Вернуть оригинальный хомяк</button><button class="top-btn soft" id="exportRuntimeBtn">Экспорт runtime-конфига</button><button class="top-btn soft" id="importRuntimeBtn">Импорт runtime-конфига</button><input type="file" id="runtimeFile" accept="application/json" hidden></div></div>
+          <div class="warning-card"><span>ⓘ</span><div><b>Как изменения попадут в опубликованную игру</b><p>Студия умеет сохранять настройки в этом браузере и экспортировать переносимый конфиг. Для постоянного обновления GitHub Pages скачай runtime-конфиг, положи его в <code>goldcoin/studio/game-overrides.js</code> и отправь изменения через GitHub Desktop.</p></div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+    <section class="workspace settings-workspace" data-workspace="source">
+      <div class="settings-layout single">
+        <section class="panel settings-main source-editor-panel">
+          <div class="section-title"><small>PROJECT SOURCE</small><h1>Исходные файлы GoldCoin</h1><p>Открывай основные HTML, CSS и JavaScript-файлы, редактируй их и скачивай изменённую копию для замены в GitHub Desktop.</p></div>
+          <div class="source-toolbar"><select id="sourceFileSelect" class="source-select"><option value="../kesug%20slots.html">kesug slots.html — Главная страница</option><option value="../goldcoin/studio/game-bridge.js">goldcoin/studio/game-bridge.js — Runtime bridge</option><option value="../goldcoin/studio/game-overrides.js">goldcoin/studio/game-overrides.js — Настройки</option><option value="../goldcoin/css/studio-runtime.css">goldcoin/css/studio-runtime.css — Runtime стили</option><option value="../goldcoin/src/studio/hamster-3d-runtime.js">goldcoin/src/studio/hamster-3d-runtime.js — 3D-хомяк</option><option value="../goldcoin/js/bundle.js">goldcoin/js/bundle.js — Игровой движок</option><option value="../goldcoin/js/config.js">goldcoin/js/config.js — Баланс и данные</option><option value="../goldcoin/css/base.css">goldcoin/css/base.css — Базовые стили</option><option value="../goldcoin/css/components.css">goldcoin/css/components.css — Компоненты</option><option value="../goldcoin/css/responsive.css">goldcoin/css/responsive.css — Адаптивность</option><option value="../goldcoin/css/visual-polish.css">goldcoin/css/visual-polish.css — Визуальная отделка</option></select><button class="top-btn soft" id="loadSourceBtn">Открыть файл</button><button class="top-btn gold" id="downloadSourceBtn">Скачать изменённый файл</button></div>
+          <textarea class="code-editor" id="sourceEditor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Выбери файл и нажми «Открыть файл»…"></textarea>
+          <div class="source-status"><span id="sourceFileStatus">Файл не загружен</span><span>Ctrl+A · Ctrl+C · обычный текстовый редактор</span></div>
+          <div class="warning-card"><span>ⓘ</span><div><b>Сохранение файлов</b><p>GitHub Pages не разрешает веб-странице напрямую перезаписывать файлы репозитория. Поэтому студия скачивает отредактированный файл; затем замени им исходник в папке raven-games и отправь через GitHub Desktop.</p></div></div>
+        </section>
+      </div>
+    </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="projectFile" accept="application/json,.json" hidden>
+  <input type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+</div>
+<script>
+  window.addEventListener('error', function(event){
+    if (event && (String(event.message||'').includes('module') || String(event.filename||'').includes('editor.js'))) {
+      var box=document.getElementById('webglMessage'); if(box){box.hidden=false;box.textContent='Не удалось загрузить Three.js. Проверь интернет-соединение и открой студию повторно. Основная игра при этом продолжит работать.';}
+      var status=document.getElementById('engineStatus'); if(status)status.textContent='Ошибка загрузки 3D';
+    }
+  });
+</script>
+<script src="../goldcoin/studio/game-overrides.js?v=3.3.0"></script>
+<script type="module" src="./js/editor.js?v=3.3.0"></script>
+</body>
+</html>

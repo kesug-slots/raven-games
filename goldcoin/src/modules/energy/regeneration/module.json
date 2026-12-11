@@ -1,0 +1,10 @@
+{
+  "id": "energy.regeneration",
+  "group": "energy",
+  "title": "Regeneration",
+  "description": "Calculates regenerated energy over elapsed time.",
+  "action": "rate",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

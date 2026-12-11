@@ -1,0 +1,10 @@
+{
+  "id": "performance.performance-metrics",
+  "group": "performance",
+  "title": "Performance metrics",
+  "description": "Averages numeric performance samples.",
+  "action": "average",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "audio.sound-throttling",
+  "group": "audio",
+  "title": "Sound throttling",
+  "description": "Calculates the remaining sound cooldown.",
+  "action": "cooldown",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

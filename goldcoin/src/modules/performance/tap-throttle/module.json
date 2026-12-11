@@ -1,0 +1,10 @@
+{
+  "id": "performance.tap-throttle",
+  "group": "performance",
+  "title": "Tap throttle",
+  "description": "Calculates remaining tap throttle time.",
+  "action": "cooldown",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

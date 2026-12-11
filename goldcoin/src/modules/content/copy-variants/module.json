@@ -1,0 +1,10 @@
+{
+  "id": "content.copy-variants",
+  "group": "content",
+  "title": "Copy variants",
+  "description": "Selects a valid copy variant.",
+  "action": "selectFirst",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

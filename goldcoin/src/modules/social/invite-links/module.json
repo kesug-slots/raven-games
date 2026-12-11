@@ -1,0 +1,10 @@
+{
+  "id": "social.invite-links",
+  "group": "social",
+  "title": "Invite links",
+  "description": "Checks required invite link fields.",
+  "action": "required",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

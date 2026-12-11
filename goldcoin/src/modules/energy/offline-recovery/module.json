@@ -1,0 +1,10 @@
+{
+  "id": "energy.offline-recovery",
+  "group": "energy",
+  "title": "Offline recovery",
+  "description": "Calculates recovery during an offline interval.",
+  "action": "rate",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

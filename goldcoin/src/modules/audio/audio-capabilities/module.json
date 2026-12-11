@@ -1,0 +1,10 @@
+{
+  "id": "audio.audio-capabilities",
+  "group": "audio",
+  "title": "Audio capabilities",
+  "description": "Counts available audio capabilities.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

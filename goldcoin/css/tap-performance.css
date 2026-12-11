@@ -1,0 +1,22 @@
+/* GoldCoin 3.1.1 — low-cost tap feedback for mobile and Telegram WebView. */
+.tap-card { contain: layout paint; }
+.hamster-stage {
+  touch-action: manipulation;
+  contain: layout paint;
+  -webkit-tap-highlight-color: transparent;
+}
+.hamster-stage .stage-ring { box-shadow: none !important; }
+.hamster-stage .stage-glow { filter: none !important; opacity: .8; }
+.hamster-stage img {
+  filter: none !important;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: transform 90ms ease-out;
+  will-change: transform;
+}
+.hamster-stage:active img { transform: translateZ(0) scale(.975); }
+.hamster-stage.pressed img { transform: translateZ(0) scale(.975); }
+.tap-burst { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hamster-stage img { transition: none !important; }
+}

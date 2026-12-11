@@ -1,0 +1,10 @@
+{
+  "id": "profile.avatar-selection",
+  "group": "profile",
+  "title": "Avatar selection",
+  "description": "Chooses a valid avatar from available entries.",
+  "action": "selectFirst",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

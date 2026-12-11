@@ -1,0 +1,10 @@
+{
+  "id": "ui.modal-stack",
+  "group": "ui",
+  "title": "Modal stack",
+  "description": "Counts open modal entries.",
+  "action": "count",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

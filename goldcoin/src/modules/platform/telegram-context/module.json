@@ -1,0 +1,10 @@
+{
+  "id": "platform.telegram-context",
+  "group": "platform",
+  "title": "Telegram context",
+  "description": "Merges Telegram Web App context fields.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

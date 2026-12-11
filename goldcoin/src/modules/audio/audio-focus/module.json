@@ -1,0 +1,10 @@
+{
+  "id": "audio.audio-focus",
+  "group": "audio",
+  "title": "Audio focus",
+  "description": "Checks whether audio focus is available.",
+  "action": "enabled",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}

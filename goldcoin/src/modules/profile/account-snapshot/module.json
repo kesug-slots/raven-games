@@ -1,0 +1,10 @@
+{
+  "id": "profile.account-snapshot",
+  "group": "profile",
+  "title": "Account snapshot",
+  "description": "Creates a consistent account snapshot.",
+  "action": "merge",
+  "entrypoint": "index.js",
+  "status": "isolated-source-module",
+  "dependencies": []
+}
