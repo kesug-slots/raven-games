@@ -1,0 +1,10 @@
+GoldCoin Studio 3.3.2 — WebGL2 Startup Diagnostics
+
+- WebGL2 is requested explicitly before starting Three.js.
+- Reuses the tested WebGL2 context for renderer initialization.
+- Requests the high-performance GPU adapter rather than low-power.
+- Reduces antialiasing and device pixel ratio for older GPUs.
+- Shows WebGL2 availability and the concrete startup error.
+- Adds a safe full-page retry action and context-lost handling.
+- Updates module query versions and Service Worker cache name to avoid stale Studio files.
+- Keeps Three.js pinned to 0.187.0.

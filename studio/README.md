@@ -38,3 +38,11 @@ A static browser editor cannot directly write into a GitHub repository or arbitr
 - Delete: remove selected 3D object.
 - Drag a hierarchy row onto a group to re-parent an object.
 - In the live game preview, click an element to select it; Shift-drag to reposition it.
+
+
+## 3.3.2 — WebGL2 diagnostics
+
+- WebGL2 is probed explicitly before creating the Three.js renderer.
+- The editor requests the high-performance graphics adapter and reuses the tested WebGL2 context.
+- Startup errors now show a specific diagnostic and a safe retry action.
+- If WebGL2 is unavailable, enable browser hardware acceleration and restart the browser.

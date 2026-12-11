@@ -88,14 +88,46 @@ function buildDefaultScene(){
   addOutliner();
 }
 
+function inspectWebGL2(){
+  const canvas=document.createElement('canvas');
+  try{
+    const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
+    if(gl){const version=gl.getParameter(gl.VERSION);const rendererName=gl.getParameter(gl.RENDERER);return {available:true,version:String(version||'WebGL 2'),renderer:String(rendererName||'unknown')};}
+    const gl1=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+    return {available:false,webgl1:!!gl1,version:gl1?'WebGL 1 only':'WebGL unavailable'};
+  }catch(error){return {available:false,webgl1:false,version:'WebGL probe failed: '+(error?.message||error)};}
+}
+function showEngineFailure(error, diagnostic){
+  const box=$('#webglMessage');
+  const title=$('#engineErrorTitle');
+  const text=$('#engineErrorText');
+  const detail=$('#engineErrorDetail');
+  const retry=$('#retryEngineBtn');
+  const hasWebGL2=diagnostic?.available===true;
+  title.textContent=hasWebGL2?'WebGL 2 найден, но сцена не создалась':'Браузер не предоставил WebGL 2';
+  text.textContent=hasWebGL2
+    ?'Графический контекст доступен, но Three.js остановился во время создания сцены. Перезапусти редактор и проверь, не занято ли слишком много WebGL-контекстов в других вкладках.'
+    :'Для редактора нужен WebGL 2. Включи аппаратное ускорение в настройках Яндекс Браузера (Настройки → Системные → Использовать аппаратное ускорение, если возможно), полностью перезапусти браузер и открой Studio снова. Старый WebGL 1 не подходит.';
+  detail.textContent='Диагностика: '+(diagnostic?.version||'WebGL2 status unknown')+' · Ошибка: '+(error?.message||String(error||'неизвестная ошибка'));
+  retry.onclick=()=>window.location.reload();
+  box.hidden=false;
+  $('#engineStatus').textContent='3D недоступен';
+  $('#engineStatus').classList.remove('ready');
+}
 function init3D(){
   const host=$('#viewport');
   try{
+    // Probe and reuse a WebGL2 context. Request the discrete/high-performance adapter
+    // rather than low-power, which can select a limited integrated GPU on desktop PCs.
+    const engineCanvas=document.createElement('canvas');
+    const engineContext=engineCanvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false,preserveDrawingBuffer:false});
+    if(!engineContext) throw new Error('WEBGL2_CONTEXT_UNAVAILABLE');
     scene=new THREE.Scene(); scene.background=new THREE.Color('#161d27');
     camera=new THREE.PerspectiveCamera(42,1,.1,100); camera.position.set(5.3,4.1,8.2);
-    renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+    renderer=new THREE.WebGLRenderer({canvas:engineCanvas,context:engineContext,antialias:false,alpha:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25)); renderer.setSize(Math.max(1,host.clientWidth),Math.max(1,host.clientHeight)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
     host.appendChild(renderer.domElement);
+    renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();rendererReady=false;showEngineFailure(new Error('WebGL context lost. Close other 3D tabs and reload Studio.'),inspectWebGL2());});
     orbit=new OrbitControls(camera,renderer.domElement); orbit.enableDamping=false; orbit.target.set(0,1.45,0); orbit.maxDistance=18; orbit.minDistance=2.2; orbit.addEventListener('change',render);
     transform=new TransformControls(camera,renderer.domElement); transform.setSize(.75); scene.add(transform.getHelper());
     transform.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value; if(e.value)checkpoint();});
@@ -105,10 +137,16 @@ function init3D(){
     raycaster=new THREE.Raycaster(); pointer=new THREE.Vector2();
     host.addEventListener('pointerdown',onViewportPointer);
     const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);render();}); resize.observe(host);
-    rendererReady=true; $('#engineStatus').textContent='Three.js r187 · готов'; $('#engineStatus').classList.add('ready');
+    rendererReady=true; $('#engineStatus').textContent='Three.js r187 · WebGL2 · готов'; $('#engineStatus').classList.add('ready');
     buildDefaultScene(); restoreScene(); renderTree(); renderInspector();
     render();
-  }catch(err){console.error(err);$('#webglMessage').hidden=false;$('#engineStatus').textContent='3D недоступен';toast('Не удалось создать WebGL-сцену. Проверь браузер и аппаратное ускорение.');}
+  }catch(err){
+    console.error('GoldCoin Studio 3D startup failed:',err);
+    try{renderer?.dispose();}catch{}
+    renderer=null; rendererReady=false;
+    showEngineFailure(err,inspectWebGL2());
+    toast('3D-среда недоступна. Смотри диагностику в окне сцены.');
+  }
 }
 function render(){ if(rendererReady) renderer.render(scene,camera); }
 function allEditorObjects(){const out=[];world.traverse(o=>{if(o.userData?.editorId)out.push(o)});return out;}

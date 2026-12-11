@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101318">
-  <title>GoldCoin Studio 3.3 — редактор проекта</title>
-  <link rel="stylesheet" href="./css/studio.css?v=3.3.0">
+  <title>GoldCoin Studio 3.3.2 — диагностика WebGL2</title>
+  <link rel="stylesheet" href="./css/studio.css?v=3.3.2">
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
   </script>
@@ -13,7 +13,7 @@
 <body>
 <div class="studio-app">
   <header class="topbar">
-    <a class="brand" href="../kesug%20slots.html" title="Вернуться в GoldCoin"><span class="brand-mark">G</span><span><b>GOLDCOIN</b><small>STUDIO <i>3.3</i></small></span></a>
+    <a class="brand" href="../kesug%20slots.html" title="Вернуться в GoldCoin"><span class="brand-mark">G</span><span><b>GOLDCOIN</b><small>STUDIO <i>3.3.2</i></small></span></a>
     <div class="project-name"><span class="live-dot"></span><span>GoldCoin Main Project</span><em id="saveState">Локальная копия</em></div>
     <div class="top-actions">
       <button class="tool-btn" id="undoBtn" title="Отменить (Ctrl+Z)" disabled>↶</button>
@@ -63,7 +63,16 @@
           <div id="viewport" aria-label="3D-вид сцены"></div>
           <div class="viewport-badge"><span class="live-dot"></span> LIVE VIEWPORT <span>•</span> PBR</div>
           <div class="viewport-help">ЛКМ — вращение камеры · Колёсико — масштаб · Гизмо — трансформация объекта</div>
-          <div class="viewport-center-message" id="webglMessage" hidden>3D-движок не запустился. Открой студию через GitHub Pages по HTTPS и проверь подключение к интернету.</div>
+          <div class="viewport-center-message" id="webglMessage" hidden role="alert" aria-live="assertive">
+            <div class="engine-error-card">
+              <div class="engine-error-mark">3D</div>
+              <b id="engineErrorTitle">Не удалось запустить 3D-движок</b>
+              <p id="engineErrorText">Проверяем WebGL 2 и подключение к графическому адаптеру…</p>
+              <code id="engineErrorDetail"></code>
+              <button class="top-btn gold" id="retryEngineBtn" type="button">Повторить запуск</button>
+              <small>GoldCoin Studio использует WebGL 2. В Яндекс Браузере проверь аппаратное ускорение в настройках системы и перезапусти браузер.</small>
+            </div>
+          </div>
           <div class="axis-widget"><span>X</span><span>Y</span><span>Z</span></div>
         </div>
         <div class="viewport-bottom"><span id="selectionStatus">Ничего не выбрано</span><span>WORLD SPACE</span><span>Three.js r187</span></div>
@@ -172,12 +181,19 @@
 <script>
   window.addEventListener('error', function(event){
     if (event && (String(event.message||'').includes('module') || String(event.filename||'').includes('editor.js'))) {
-      var box=document.getElementById('webglMessage'); if(box){box.hidden=false;box.textContent='Не удалось загрузить Three.js. Проверь интернет-соединение и открой студию повторно. Основная игра при этом продолжит работать.';}
+      var box=document.getElementById('webglMessage');
+      var title=document.getElementById('engineErrorTitle');
+      var text=document.getElementById('engineErrorText');
+      var detail=document.getElementById('engineErrorDetail');
+      if(box){box.hidden=false;}
+      if(title)title.textContent='Не удалось загрузить модуль редактора';
+      if(text)text.textContent='Проверь загрузку editor.js и подключение к CDN. Основная игра при этом продолжит работать.';
+      if(detail)detail.textContent=String(event.message||'Ошибка загрузки модуля')+' · '+String(event.filename||'');
       var status=document.getElementById('engineStatus'); if(status)status.textContent='Ошибка загрузки 3D';
     }
   });
 </script>
-<script src="../goldcoin/studio/game-overrides.js?v=3.3.0"></script>
-<script type="module" src="./js/editor.js?v=3.3.0"></script>
+<script src="../goldcoin/studio/game-overrides.js?v=3.3.2"></script>
+<script type="module" src="./js/editor.js?v=3.3.2"></script>
 </body>
 </html>
