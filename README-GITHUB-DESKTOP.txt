@@ -28,3 +28,9 @@ Studio settings are saved locally in the browser and are live in the embedded pr
 A static browser editor cannot directly write to GitHub or arbitrary disk locations. Exported files must be added to the repository and pushed with GitHub Desktop. No build step, Node.js, npm, or backend is required to publish.
 
 The 3D editor loads Three.js r187 from jsDelivr on first use, so its first launch requires an internet connection. The main GoldCoin game remains independent of the editor's Three.js runtime.
+
+ANDROID / WINDOWS APP PACKAGING
+See `PACKAGING-QUICKSTART-RU.md`.
+- Android APK/AAB: `packaging/pwabuilder/android/README-PWABUILDER-RU.md`.
+- Windows MSIX/MSIXBundle: `packaging/pwabuilder/windows/README-PWABUILDER-WINDOWS-RU.md`.
+Both packages are generated online by PWABuilder from the published HTTPS PWA. No Rust, Visual Studio, C++ Build Tools, Android Studio, Node.js or npm are required locally. The repository does not contain prebuilt APK/AAB/MSIX files. Windows output is MSIX/MSIXBundle, not a standalone EXE.
